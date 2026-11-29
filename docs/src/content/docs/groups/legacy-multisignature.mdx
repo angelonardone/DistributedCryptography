@@ -249,3 +249,8 @@ declined on Ruby*, and nothing is signed or sent.
   from their words, or through a [Consensus Backup](/groups/consensus-backup/), can sign again.
 - **Do not lose too many members.** If fewer than the minimum can still sign, the money is locked. Choose N and
   K with that in mind: 2-of-3 survives the loss of one member, 3-of-5 the loss of two.
+- **One wallet per person, and one group per set of members.** Two wallets made from the same words (for example the BIP84 and the BIP86 wallets of one Trezor or Jade, or a wallet
+  restored twice) have the same keys for the group, so they can not both be in it: one device must
+  not give two of the K signatures. The app also refuses a second group with the same members and the same
+  minimum: it would have the same addresses, that is, it would be the same wallet. In both cases
+  the message says which wallets or which group, and what to change.
