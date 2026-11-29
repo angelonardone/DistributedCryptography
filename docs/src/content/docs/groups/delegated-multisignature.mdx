@@ -270,10 +270,9 @@ of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-
   2 of 3 survives the loss of one member, 3 of 5 the loss of two.
 - **Backups.** Each person's keys for the group come from their own wallet. Someone who restores their wallet
   from their words can sign again.
-- **One wallet per person, and one group per set of members.** Two wallets made from the same words (a wallet restored twice, or a wallet and its Ruby) have the same keys for the group, so they can not both be in it: one device must
-  not give two of the K signatures. The app also refuses a second group with the same members and the same
-  minimum and the same owner: it would have the same addresses, that is, it would be the same wallet. In both cases
-  the message says which wallets or which group, and what to change.
+- **One group per set of members.** The app refuses a second group with the same members and the same minimum and the same owner:
+  it would have the same addresses, that is, it would be the same wallet. The message names the older
+  group: delete it in Smart Groups, or choose other members or another minimum.
 - **The BLAKE2b fork (BTCB2).** That chain enforces BIP-110, which would limit a group to 128 combinations of K
   signers. On Bitcoin nothing changes. See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
 

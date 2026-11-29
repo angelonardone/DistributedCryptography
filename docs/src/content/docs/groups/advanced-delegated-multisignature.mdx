@@ -233,10 +233,9 @@ same for both Advanced wallets) and [Smart Groups with Ruby](/wallet/ruby/#smart
 - **Nothing secret travels.** A session only carries the payment, the public nonces and the partial signatures,
   encrypted for each member.
 - **Back up your own wallet** as usual: your keys of the group come from it.
-- **One wallet per person, and one group per set of members.** Two wallets made from the same words (a wallet restored twice, or a wallet and its Ruby) have the same keys for the group, so they can not both be in it: one device must
-  not give two of the K signatures. The app also refuses a second group with the same members and the same
-  minimum and the same owner: it would have the same addresses, that is, it would be the same wallet. In both cases
-  the message says which wallets or which group, and what to change.
+- **One group per set of members.** The app refuses a second group with the same members and the same minimum and the same owner:
+  it would have the same addresses, that is, it would be the same wallet. The message names the older
+  group: delete it in Smart Groups, or choose other members or another minimum.
 
 ## Related
 
