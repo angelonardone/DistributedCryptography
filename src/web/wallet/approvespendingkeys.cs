@@ -73,7 +73,7 @@ namespace GeneXus.Programs.wallet {
          GXt_SdtWallet1 = AV12wallet;
          new GeneXus.Programs.wallet.readwallet(context ).execute(  AV12wallet.gxTpr_Walletfilename, out  GXt_SdtWallet1) ;
          AV12wallet = GXt_SdtWallet1;
-         if ( StringUtil.StrCmp(AV12wallet.gxTpr_Keystorage, "Ruby") == 0 )
+         if ( ( StringUtil.StrCmp(AV12wallet.gxTpr_Keystorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV12wallet.gxTpr_Keystorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV12wallet.gxTpr_Keystorage, "Jade") == 0 ) )
          {
             GXt_char2 = AV8error;
             new GeneXus.Programs.distributedcrypto.argon2encryption(context ).execute(  20,  AV11password,  AV12wallet.gxTpr_Encryptedsecret, out  AV13clearText, ref  GXt_char2) ;

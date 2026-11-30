@@ -24,6 +24,8 @@ namespace GeneXus.Programs.wallet {
       {
          domain["Software"] = "Software (the password protects the keys)";
          domain["Ruby"] = "Ruby hardware key";
+         domain["Trezor"] = "Trezor hardware wallet";
+         domain["Jade"] = "Jade hardware wallet (Blockstream)";
       }
 
       public static string getDescription( IGxContext context ,
@@ -55,6 +57,8 @@ namespace GeneXus.Programs.wallet {
             domainMap = new Hashtable();
             domainMap["Software"] = "Software";
             domainMap["Ruby"] = "Ruby";
+            domainMap["Trezor"] = "Trezor";
+            domainMap["Jade"] = "Jade";
          }
          return (string)domainMap[key] ;
       }

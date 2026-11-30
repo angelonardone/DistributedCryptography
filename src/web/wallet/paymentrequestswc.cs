@@ -170,9 +170,9 @@ namespace GeneXus.Programs.wallet {
 
       protected void gxnrRequestsgrid_newrow_invoke( )
       {
-         nRC_GXsfl_34 = (int)(Math.Round(NumberUtil.Val( GetPar( "nRC_GXsfl_34"), "."), 18, MidpointRounding.ToEven));
-         nGXsfl_34_idx = (int)(Math.Round(NumberUtil.Val( GetPar( "nGXsfl_34_idx"), "."), 18, MidpointRounding.ToEven));
-         sGXsfl_34_idx = GetPar( "sGXsfl_34_idx");
+         nRC_GXsfl_32 = (int)(Math.Round(NumberUtil.Val( GetPar( "nRC_GXsfl_32"), "."), 18, MidpointRounding.ToEven));
+         nGXsfl_32_idx = (int)(Math.Round(NumberUtil.Val( GetPar( "nGXsfl_32_idx"), "."), 18, MidpointRounding.ToEven));
+         sGXsfl_32_idx = GetPar( "sGXsfl_32_idx");
          sPrefix = GetPar( "sPrefix");
          setAjaxCallMode();
          if ( ! IsValidAjaxCall( true) )
@@ -220,23 +220,23 @@ namespace GeneXus.Programs.wallet {
                edtavRequesturi_Enabled = 0;
                AssignProp(sPrefix, false, edtavRequesturi_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavRequesturi_Enabled), 5, 0), true);
                edtavCtlcreatedat_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlcreatedat_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlcreatedat_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlcreatedat_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlcreatedat_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtllabel_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtllabel_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtllabel_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtllabel_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtllabel_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtlamount_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlamount_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlamount_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlamount_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlamount_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtlstatus_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlstatus_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlstatus_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlstatus_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlstatus_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtlreceivedamount_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlreceivedamount_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlreceivedamount_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlreceivedamount_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlreceivedamount_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtlexpiresat_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlexpiresat_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlexpiresat_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlexpiresat_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlexpiresat_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavGridaddress_Enabled = 0;
-               AssignProp(sPrefix, false, edtavGridaddress_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavGridaddress_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavGridaddress_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavGridaddress_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCanceltext_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCanceltext_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCanceltext_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCanceltext_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCanceltext_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                edtavCtlrequestid_Enabled = 0;
-               AssignProp(sPrefix, false, edtavCtlrequestid_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlrequestid_Enabled), 5, 0), !bGXsfl_34_Refreshing);
+               AssignProp(sPrefix, false, edtavCtlrequestid_Internalname, "Enabled", StringUtil.LTrimStr( (decimal)(edtavCtlrequestid_Enabled), 5, 0), !bGXsfl_32_Refreshing);
                WS3M2( ) ;
                if ( ! isAjaxCallMode( ) )
                {
@@ -396,7 +396,7 @@ namespace GeneXus.Programs.wallet {
          {
             context.httpAjaxContext.ajax_rsp_assign_hidden_sdt(sPrefix+"Requests", AV13requests);
          }
-         GxWebStd.gx_hidden_field( context, sPrefix+"nRC_GXsfl_34", StringUtil.LTrim( StringUtil.NToC( (decimal)(nRC_GXsfl_34), 8, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, sPrefix+"nRC_GXsfl_32", StringUtil.LTrim( StringUtil.NToC( (decimal)(nRC_GXsfl_32), 8, 0, ".", "")));
          GxWebStd.gx_hidden_field( context, sPrefix+"wcpOAV16groupId", wcpOAV16groupId.ToString());
          GxWebStd.gx_hidden_field( context, sPrefix+"vGROUPID", AV16groupId.ToString());
          if ( context.isAjaxRequest( ) )
@@ -510,7 +510,7 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 11,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 11,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',0)\"";
             GxWebStd.gx_single_line_edit( context, edtavRequestlabel_Internalname, AV12requestLabel, StringUtil.RTrim( context.localUtil.Format( AV12requestLabel, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,11);\"", "'"+sPrefix+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavRequestlabel_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavRequestlabel_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/PaymentRequestsWC.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -524,7 +524,7 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 15,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 15,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',0)\"";
             GxWebStd.gx_single_line_edit( context, edtavRequestamount_Internalname, StringUtil.LTrim( StringUtil.NToC( AV11requestAmount, 16, 8, ".", "")), StringUtil.LTrim( ((edtavRequestamount_Enabled!=0) ? context.localUtil.Format( AV11requestAmount, "ZZZZZZ9.99999999") : context.localUtil.Format( AV11requestAmount, "ZZZZZZ9.99999999"))), TempTags+" onchange=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onblur(this,15);\"", "'"+sPrefix+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavRequestamount_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavRequestamount_Enabled, 0, "text", "", 16, "chr", 1, "row", 16, 0, 0, 0, 0, -1, 0, true, "NBitcoin\\BTC", "end", false, "", "HLP_Wallet/PaymentRequestsWC.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -537,7 +537,7 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_label_element( context, cmbavExpiresinhours_Internalname, "Expires", "col-sm-3 AttributeLabel", 1, true, "");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 19,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 19,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',0)\"";
             /* ComboBox */
             GxWebStd.gx_combobox_ctrl1( context, cmbavExpiresinhours, cmbavExpiresinhours_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV8expiresInHours), 5, 0)), 1, cmbavExpiresinhours_Jsonclick, 0, "'"+sPrefix+"'"+",false,"+"'"+""+"'", "int", "", 1, cmbavExpiresinhours.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,19);\"", "", true, 0, "HLP_Wallet/PaymentRequestsWC.htm");
             cmbavExpiresinhours.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV8expiresInHours), 5, 0));
@@ -549,19 +549,12 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             TempTags = "  onfocus=\"gx.evt.onfocus(this, 22,'" + sPrefix + "',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
-            GxWebStd.gx_button_ctrl( context, bttCreaterequest_Internalname, "gx.evt.setGridEvt("+StringUtil.Str( (decimal)(34), 2, 0)+","+"null"+");", "Create Request", bttCreaterequest_Jsonclick, 5, "Create Request", "", StyleString, ClassString, 1, 1, "standard", "'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'CREATE REQUEST\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/PaymentRequestsWC.htm");
+            GxWebStd.gx_button_ctrl( context, bttCreaterequest_Internalname, "gx.evt.setGridEvt("+StringUtil.Str( (decimal)(32), 2, 0)+","+"null"+");", "Create Request", bttCreaterequest_Jsonclick, 5, "Create Request", "", StyleString, ClassString, 1, 1, "standard", "'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'CREATE REQUEST\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/PaymentRequestsWC.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "end", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 24,'" + sPrefix + "',false,'',0)\"";
-            ClassString = "Button";
-            StyleString = "";
-            GxWebStd.gx_button_ctrl( context, bttReload_Internalname, "gx.evt.setGridEvt("+StringUtil.Str( (decimal)(34), 2, 0)+","+"null"+");", "Reload", bttReload_Jsonclick, 5, "Reload", "", StyleString, ClassString, 1, 1, "standard", "'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'RELOAD\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/PaymentRequestsWC.htm");
-            GxWebStd.gx_div_end( context, "end", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
@@ -574,12 +567,12 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Multiple line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 29,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 27,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',0)\"";
             ClassString = "Attribute";
             StyleString = "";
             ClassString = "Attribute";
             StyleString = "";
-            GxWebStd.gx_html_textarea( context, edtavRequesturi_Internalname, AV14requestUri, "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,29);\"", 0, edtavRequesturi_Visible, edtavRequesturi_Enabled, 0, 80, "chr", 5, "row", 0, StyleString, ClassString, "", "", "400", -1, 0, "", "", -1, true, "", "'"+sPrefix+"'"+",false,"+"'"+""+"'", 0, "", "HLP_Wallet/PaymentRequestsWC.htm");
+            GxWebStd.gx_html_textarea( context, edtavRequesturi_Internalname, AV14requestUri, "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,27);\"", 0, edtavRequesturi_Visible, edtavRequesturi_Enabled, 0, 80, "chr", 5, "row", 0, StyleString, ClassString, "", "", "400", -1, 0, "", "", -1, true, "", "'"+sPrefix+"'"+",false,"+"'"+""+"'", 0, "", "HLP_Wallet/PaymentRequestsWC.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -595,12 +588,12 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /*  Grid Control  */
             RequestsgridContainer.SetWrapped(nGXWrapped);
-            StartGridControl34( ) ;
+            StartGridControl32( ) ;
          }
-         if ( wbEnd == 34 )
+         if ( wbEnd == 32 )
          {
             wbEnd = 0;
-            nRC_GXsfl_34 = (int)(nGXsfl_34_idx-1);
+            nRC_GXsfl_32 = (int)(nGXsfl_32_idx-1);
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "</table>") ;
@@ -610,7 +603,7 @@ namespace GeneXus.Programs.wallet {
             {
                RequestsgridContainer.AddObjectProperty("REQUESTSGRID_nEOF", REQUESTSGRID_nEOF);
                RequestsgridContainer.AddObjectProperty("REQUESTSGRID_nFirstRecordOnPage", REQUESTSGRID_nFirstRecordOnPage);
-               AV17GXV1 = nGXsfl_34_idx;
+               AV17GXV1 = nGXsfl_32_idx;
                sStyleString = "";
                context.WriteHtmlText( "<div id=\""+sPrefix+"RequestsgridContainer"+"Div\" "+sStyleString+">"+"</div>") ;
                context.httpAjaxContext.ajax_rsp_assign_grid(sPrefix+"_"+"Requestsgrid", RequestsgridContainer, subRequestsgrid_Internalname);
@@ -632,7 +625,7 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
          }
-         if ( wbEnd == 34 )
+         if ( wbEnd == 32 )
          {
             wbEnd = 0;
             if ( isFullAjaxMode( ) )
@@ -646,7 +639,7 @@ namespace GeneXus.Programs.wallet {
                {
                   RequestsgridContainer.AddObjectProperty("REQUESTSGRID_nEOF", REQUESTSGRID_nEOF);
                   RequestsgridContainer.AddObjectProperty("REQUESTSGRID_nFirstRecordOnPage", REQUESTSGRID_nFirstRecordOnPage);
-                  AV17GXV1 = nGXsfl_34_idx;
+                  AV17GXV1 = nGXsfl_32_idx;
                   sStyleString = "";
                   context.WriteHtmlText( "<div id=\""+sPrefix+"RequestsgridContainer"+"Div\" "+sStyleString+">"+"</div>") ;
                   context.httpAjaxContext.ajax_rsp_assign_grid(sPrefix+"_"+"Requestsgrid", RequestsgridContainer, subRequestsgrid_Internalname);
@@ -768,23 +761,6 @@ namespace GeneXus.Programs.wallet {
                                  }
                               }
                            }
-                           else if ( StringUtil.StrCmp(sEvt, "'RELOAD'") == 0 )
-                           {
-                              if ( ( StringUtil.Len( sPrefix) != 0 ) && ( nDoneStart == 0 ) )
-                              {
-                                 STRUP3M0( ) ;
-                              }
-                              if ( ! context.WillRedirect( ) && ( context.nUserReturn != 1 ) )
-                              {
-                                 context.wbHandled = 1;
-                                 if ( ! wbErr )
-                                 {
-                                    dynload_actions( ) ;
-                                    /* Execute user event: 'Reload' */
-                                    E123M2 ();
-                                 }
-                              }
-                           }
                            else if ( StringUtil.StrCmp(sEvt, "LSCR") == 0 )
                            {
                               if ( ( StringUtil.Len( sPrefix) != 0 ) && ( nDoneStart == 0 ) )
@@ -839,10 +815,10 @@ namespace GeneXus.Programs.wallet {
                               {
                                  STRUP3M0( ) ;
                               }
-                              nGXsfl_34_idx = (int)(Math.Round(NumberUtil.Val( sEvtType, "."), 18, MidpointRounding.ToEven));
-                              sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-                              SubsflControlProps_342( ) ;
-                              AV17GXV1 = (int)(nGXsfl_34_idx+REQUESTSGRID_nFirstRecordOnPage);
+                              nGXsfl_32_idx = (int)(Math.Round(NumberUtil.Val( sEvtType, "."), 18, MidpointRounding.ToEven));
+                              sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+                              SubsflControlProps_322( ) ;
+                              AV17GXV1 = (int)(nGXsfl_32_idx+REQUESTSGRID_nFirstRecordOnPage);
                               if ( ( AV13requests.Count >= AV17GXV1 ) && ( AV17GXV1 > 0 ) )
                               {
                                  AV13requests.CurrentItem = ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1));
@@ -866,7 +842,7 @@ namespace GeneXus.Programs.wallet {
                                           GX_FocusControl = edtavCtlcreatedat_Internalname;
                                           AssignAttri(sPrefix, false, "GX_FocusControl", GX_FocusControl);
                                           /* Execute user event: Start */
-                                          E133M2 ();
+                                          E123M2 ();
                                        }
                                     }
                                  }
@@ -881,7 +857,7 @@ namespace GeneXus.Programs.wallet {
                                           GX_FocusControl = edtavCtlcreatedat_Internalname;
                                           AssignAttri(sPrefix, false, "GX_FocusControl", GX_FocusControl);
                                           /* Execute user event: Refresh */
-                                          E143M2 ();
+                                          E133M2 ();
                                        }
                                     }
                                  }
@@ -896,7 +872,7 @@ namespace GeneXus.Programs.wallet {
                                           GX_FocusControl = edtavCtlcreatedat_Internalname;
                                           AssignAttri(sPrefix, false, "GX_FocusControl", GX_FocusControl);
                                           /* Execute user event: Requestsgrid.Load */
-                                          E153M2 ();
+                                          E143M2 ();
                                        }
                                     }
                                  }
@@ -911,7 +887,7 @@ namespace GeneXus.Programs.wallet {
                                           GX_FocusControl = edtavCtlcreatedat_Internalname;
                                           AssignAttri(sPrefix, false, "GX_FocusControl", GX_FocusControl);
                                           /* Execute user event: 'Show Request' */
-                                          E163M2 ();
+                                          E153M2 ();
                                        }
                                     }
                                  }
@@ -926,7 +902,7 @@ namespace GeneXus.Programs.wallet {
                                           GX_FocusControl = edtavCtlcreatedat_Internalname;
                                           AssignAttri(sPrefix, false, "GX_FocusControl", GX_FocusControl);
                                           /* Execute user event: 'Cancel Request' */
-                                          E173M2 ();
+                                          E163M2 ();
                                        }
                                     }
                                  }
@@ -1045,13 +1021,13 @@ namespace GeneXus.Programs.wallet {
       protected void gxnrRequestsgrid_newrow( )
       {
          GxWebStd.set_html_headers( context, 0, "", "");
-         SubsflControlProps_342( ) ;
-         while ( nGXsfl_34_idx <= nRC_GXsfl_34 )
+         SubsflControlProps_322( ) ;
+         while ( nGXsfl_32_idx <= nRC_GXsfl_32 )
          {
-            sendrow_342( ) ;
-            nGXsfl_34_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_34_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_34_idx+1);
-            sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-            SubsflControlProps_342( ) ;
+            sendrow_322( ) ;
+            nGXsfl_32_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_32_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_32_idx+1);
+            sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+            SubsflControlProps_322( ) ;
          }
          AddString( context.httpAjaxContext.getJSONContainerResponse( RequestsgridContainer)) ;
          /* End function gxnrRequestsgrid_newrow */
@@ -1133,13 +1109,13 @@ namespace GeneXus.Programs.wallet {
          {
             RequestsgridContainer.ClearRows();
          }
-         wbStart = 34;
+         wbStart = 32;
          /* Execute user event: Refresh */
-         E143M2 ();
-         nGXsfl_34_idx = 1;
-         sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-         SubsflControlProps_342( ) ;
-         bGXsfl_34_Refreshing = true;
+         E133M2 ();
+         nGXsfl_32_idx = 1;
+         sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+         SubsflControlProps_322( ) ;
+         bGXsfl_32_Refreshing = true;
          RequestsgridContainer.AddObjectProperty("GridName", "Requestsgrid");
          RequestsgridContainer.AddObjectProperty("CmpContext", sPrefix);
          RequestsgridContainer.AddObjectProperty("InMasterPage", "false");
@@ -1153,21 +1129,21 @@ namespace GeneXus.Programs.wallet {
          gxdyncontrolsrefreshing = false;
          if ( ! context.WillRedirect( ) && ( context.nUserReturn != 1 ) )
          {
-            SubsflControlProps_342( ) ;
+            SubsflControlProps_322( ) ;
             /* Execute user event: Requestsgrid.Load */
-            E153M2 ();
-            if ( ( subRequestsgrid_Islastpage == 0 ) && ( REQUESTSGRID_nCurrentRecord > 0 ) && ( REQUESTSGRID_nGridOutOfScope == 0 ) && ( nGXsfl_34_idx == 1 ) )
+            E143M2 ();
+            if ( ( subRequestsgrid_Islastpage == 0 ) && ( REQUESTSGRID_nCurrentRecord > 0 ) && ( REQUESTSGRID_nGridOutOfScope == 0 ) && ( nGXsfl_32_idx == 1 ) )
             {
                REQUESTSGRID_nCurrentRecord = 0;
                REQUESTSGRID_nGridOutOfScope = 1;
                subrequestsgrid_firstpage( ) ;
                /* Execute user event: Requestsgrid.Load */
-               E153M2 ();
+               E143M2 ();
             }
-            wbEnd = 34;
+            wbEnd = 32;
             WB3M0( ) ;
          }
-         bGXsfl_34_Refreshing = true;
+         bGXsfl_32_Refreshing = true;
       }
 
       protected void send_integrity_lvl_hashes3M2( )
@@ -1320,7 +1296,7 @@ namespace GeneXus.Programs.wallet {
          /* Execute Start event if defined. */
          context.wbGlbDoneStart = 0;
          /* Execute user event: Start */
-         E133M2 ();
+         E123M2 ();
          context.wbGlbDoneStart = 1;
          nDoneStart = 1;
          /* After Start, stand alone formulas. */
@@ -1331,18 +1307,18 @@ namespace GeneXus.Programs.wallet {
             ajax_req_read_hidden_sdt(cgiGet( sPrefix+"Requests"), AV13requests);
             ajax_req_read_hidden_sdt(cgiGet( sPrefix+"vREQUESTS"), AV13requests);
             /* Read saved values. */
-            nRC_GXsfl_34 = (int)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"nRC_GXsfl_34"), ".", ","), 18, MidpointRounding.ToEven));
+            nRC_GXsfl_32 = (int)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"nRC_GXsfl_32"), ".", ","), 18, MidpointRounding.ToEven));
             wcpOAV16groupId = StringUtil.StrToGuid( cgiGet( sPrefix+"wcpOAV16groupId"));
             REQUESTSGRID_nFirstRecordOnPage = (long)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"REQUESTSGRID_nFirstRecordOnPage"), ".", ","), 18, MidpointRounding.ToEven));
             REQUESTSGRID_nEOF = (short)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"REQUESTSGRID_nEOF"), ".", ","), 18, MidpointRounding.ToEven));
-            nRC_GXsfl_34 = (int)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"nRC_GXsfl_34"), ".", ","), 18, MidpointRounding.ToEven));
-            nGXsfl_34_fel_idx = 0;
-            while ( nGXsfl_34_fel_idx < nRC_GXsfl_34 )
+            nRC_GXsfl_32 = (int)(Math.Round(context.localUtil.CToN( cgiGet( sPrefix+"nRC_GXsfl_32"), ".", ","), 18, MidpointRounding.ToEven));
+            nGXsfl_32_fel_idx = 0;
+            while ( nGXsfl_32_fel_idx < nRC_GXsfl_32 )
             {
-               nGXsfl_34_fel_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_34_fel_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_34_fel_idx+1);
-               sGXsfl_34_fel_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_fel_idx), 4, 0), 4, "0");
-               SubsflControlProps_fel_342( ) ;
-               AV17GXV1 = (int)(nGXsfl_34_fel_idx+REQUESTSGRID_nFirstRecordOnPage);
+               nGXsfl_32_fel_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_32_fel_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_32_fel_idx+1);
+               sGXsfl_32_fel_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_fel_idx), 4, 0), 4, "0");
+               SubsflControlProps_fel_322( ) ;
+               AV17GXV1 = (int)(nGXsfl_32_fel_idx+REQUESTSGRID_nFirstRecordOnPage);
                if ( ( AV13requests.Count >= AV17GXV1 ) && ( AV17GXV1 > 0 ) )
                {
                   AV13requests.CurrentItem = ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1));
@@ -1350,13 +1326,13 @@ namespace GeneXus.Programs.wallet {
                   AV6cancelText = cgiGet( edtavCanceltext_Internalname);
                }
             }
-            if ( nGXsfl_34_fel_idx == 0 )
+            if ( nGXsfl_32_fel_idx == 0 )
             {
-               nGXsfl_34_idx = 1;
-               sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-               SubsflControlProps_342( ) ;
+               nGXsfl_32_idx = 1;
+               sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+               SubsflControlProps_322( ) ;
             }
-            nGXsfl_34_fel_idx = 1;
+            nGXsfl_32_fel_idx = 1;
             /* Read variables values. */
             AV12requestLabel = cgiGet( edtavRequestlabel_Internalname);
             AssignAttri(sPrefix, false, "AV12requestLabel", AV12requestLabel);
@@ -1394,11 +1370,11 @@ namespace GeneXus.Programs.wallet {
       protected void GXStart( )
       {
          /* Execute user event: Start */
-         E133M2 ();
+         E123M2 ();
          if (returnInSub) return;
       }
 
-      protected void E133M2( )
+      protected void E123M2( )
       {
          /* Start Routine */
          returnInSub = false;
@@ -1420,7 +1396,7 @@ namespace GeneXus.Programs.wallet {
          }
       }
 
-      protected void E143M2( )
+      protected void E133M2( )
       {
          if ( gx_refresh_fired )
          {
@@ -1430,7 +1406,7 @@ namespace GeneXus.Programs.wallet {
          /* Refresh Routine */
          returnInSub = false;
          new GeneXus.Programs.wallet.getpaymentrequests(context ).execute(  AV16groupId, out  AV13requests, out  AV7error) ;
-         gx_BV34 = true;
+         gx_BV32 = true;
          if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV7error)) )
          {
             this.executeExternalObjectMethod(sPrefix, false, "GlobalEvents", "ShowMsg", new Object[] {(string)"error",(string)"The payment requests can not be read",(string)AV7error}, true);
@@ -1439,7 +1415,7 @@ namespace GeneXus.Programs.wallet {
          context.httpAjaxContext.ajax_rsp_assign_sdt_attri(sPrefix, false, "AV13requests", AV13requests);
       }
 
-      private void E153M2( )
+      private void E143M2( )
       {
          /* Requestsgrid_Load Routine */
          returnInSub = false;
@@ -1468,18 +1444,18 @@ namespace GeneXus.Programs.wallet {
             /* Load Method */
             if ( wbStart != -1 )
             {
-               wbStart = 34;
+               wbStart = 32;
             }
             if ( ( subRequestsgrid_Islastpage == 1 ) || ( 50 == 0 ) || ( ( REQUESTSGRID_nCurrentRecord >= REQUESTSGRID_nFirstRecordOnPage ) && ( REQUESTSGRID_nCurrentRecord < REQUESTSGRID_nFirstRecordOnPage + subRequestsgrid_fnc_Recordsperpage( ) ) ) )
             {
-               sendrow_342( ) ;
+               sendrow_322( ) ;
             }
             REQUESTSGRID_nEOF = (short)(((subRequestsgrid_Rows==0)||(REQUESTSGRID_nCurrentRecord<REQUESTSGRID_nFirstRecordOnPage+subRequestsgrid_fnc_Recordsperpage( )) ? 1 : 0));
             GxWebStd.gx_hidden_field( context, sPrefix+"REQUESTSGRID_nEOF", StringUtil.LTrim( StringUtil.NToC( (decimal)(REQUESTSGRID_nEOF), 1, 0, ".", "")));
             REQUESTSGRID_nCurrentRecord = (long)(REQUESTSGRID_nCurrentRecord+1);
-            if ( isFullAjaxMode( ) && ! bGXsfl_34_Refreshing )
+            if ( isFullAjaxMode( ) && ! bGXsfl_32_Refreshing )
             {
-               DoAjaxLoad(34, RequestsgridRow);
+               DoAjaxLoad(32, RequestsgridRow);
             }
             AV17GXV1 = (int)(AV17GXV1+1);
          }
@@ -1521,20 +1497,20 @@ namespace GeneXus.Programs.wallet {
          /*  Sending Event outputs  */
          cmbavExpiresinhours.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV8expiresInHours), 5, 0));
          AssignProp(sPrefix, false, cmbavExpiresinhours_Internalname, "Values", cmbavExpiresinhours.ToJavascriptSource(), true);
-         if ( gx_BV34 )
+         if ( gx_BV32 )
          {
             context.httpAjaxContext.ajax_rsp_assign_sdt_attri(sPrefix, false, "AV13requests", AV13requests);
-            nGXsfl_34_bak_idx = nGXsfl_34_idx;
+            nGXsfl_32_bak_idx = nGXsfl_32_idx;
             gxgrRequestsgrid_refresh( subRequestsgrid_Rows, AV16groupId, AV13requests, sPrefix) ;
-            nGXsfl_34_idx = nGXsfl_34_bak_idx;
-            sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-            SubsflControlProps_342( ) ;
+            nGXsfl_32_idx = nGXsfl_32_bak_idx;
+            sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+            SubsflControlProps_322( ) ;
          }
       }
 
-      protected void E163M2( )
+      protected void E153M2( )
       {
-         AV17GXV1 = (int)(nGXsfl_34_idx+REQUESTSGRID_nFirstRecordOnPage);
+         AV17GXV1 = (int)(nGXsfl_32_idx+REQUESTSGRID_nFirstRecordOnPage);
          if ( ( AV17GXV1 > 0 ) && ( AV13requests.Count >= AV17GXV1 ) )
          {
             AV13requests.CurrentItem = ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1));
@@ -1549,9 +1525,9 @@ namespace GeneXus.Programs.wallet {
          /*  Sending Event outputs  */
       }
 
-      protected void E173M2( )
+      protected void E163M2( )
       {
-         AV17GXV1 = (int)(nGXsfl_34_idx+REQUESTSGRID_nFirstRecordOnPage);
+         AV17GXV1 = (int)(nGXsfl_32_idx+REQUESTSGRID_nFirstRecordOnPage);
          if ( ( AV17GXV1 > 0 ) && ( AV13requests.Count >= AV17GXV1 ) )
          {
             AV13requests.CurrentItem = ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1));
@@ -1577,28 +1553,11 @@ namespace GeneXus.Programs.wallet {
          }
          /*  Sending Event outputs  */
          context.httpAjaxContext.ajax_rsp_assign_sdt_attri(sPrefix, false, "AV13requests", AV13requests);
-         nGXsfl_34_bak_idx = nGXsfl_34_idx;
+         nGXsfl_32_bak_idx = nGXsfl_32_idx;
          gxgrRequestsgrid_refresh( subRequestsgrid_Rows, AV16groupId, AV13requests, sPrefix) ;
-         nGXsfl_34_idx = nGXsfl_34_bak_idx;
-         sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-         SubsflControlProps_342( ) ;
-      }
-
-      protected void E123M2( )
-      {
-         /* 'Reload' Routine */
-         returnInSub = false;
-         context.DoAjaxRefreshCmp(sPrefix);
-         /*  Sending Event outputs  */
-         if ( gx_BV34 )
-         {
-            context.httpAjaxContext.ajax_rsp_assign_sdt_attri(sPrefix, false, "AV13requests", AV13requests);
-            nGXsfl_34_bak_idx = nGXsfl_34_idx;
-            gxgrRequestsgrid_refresh( subRequestsgrid_Rows, AV16groupId, AV13requests, sPrefix) ;
-            nGXsfl_34_idx = nGXsfl_34_bak_idx;
-            sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-            SubsflControlProps_342( ) ;
-         }
+         nGXsfl_32_idx = nGXsfl_32_bak_idx;
+         sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+         SubsflControlProps_322( ) ;
       }
 
       protected void S112( )
@@ -1813,7 +1772,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261123854157", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309182196", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1829,42 +1788,42 @@ namespace GeneXus.Programs.wallet {
 
       protected void include_jscripts( )
       {
-         context.AddJavascriptSource("wallet/paymentrequestswc.js", "?20261123854157", false, true, false);
+         context.AddJavascriptSource("wallet/paymentrequestswc.js", "?202611309182197", false, true, false);
          /* End function include_jscripts */
       }
 
-      protected void SubsflControlProps_342( )
+      protected void SubsflControlProps_322( )
       {
-         edtavCtlcreatedat_Internalname = sPrefix+"CTLCREATEDAT_"+sGXsfl_34_idx;
-         edtavCtllabel_Internalname = sPrefix+"CTLLABEL_"+sGXsfl_34_idx;
-         edtavCtlamount_Internalname = sPrefix+"CTLAMOUNT_"+sGXsfl_34_idx;
-         edtavCtlstatus_Internalname = sPrefix+"CTLSTATUS_"+sGXsfl_34_idx;
-         edtavCtlreceivedamount_Internalname = sPrefix+"CTLRECEIVEDAMOUNT_"+sGXsfl_34_idx;
-         edtavCtlexpiresat_Internalname = sPrefix+"CTLEXPIRESAT_"+sGXsfl_34_idx;
-         edtavGridaddress_Internalname = sPrefix+"vGRIDADDRESS_"+sGXsfl_34_idx;
-         edtavCanceltext_Internalname = sPrefix+"vCANCELTEXT_"+sGXsfl_34_idx;
-         edtavCtlrequestid_Internalname = sPrefix+"CTLREQUESTID_"+sGXsfl_34_idx;
+         edtavCtlcreatedat_Internalname = sPrefix+"CTLCREATEDAT_"+sGXsfl_32_idx;
+         edtavCtllabel_Internalname = sPrefix+"CTLLABEL_"+sGXsfl_32_idx;
+         edtavCtlamount_Internalname = sPrefix+"CTLAMOUNT_"+sGXsfl_32_idx;
+         edtavCtlstatus_Internalname = sPrefix+"CTLSTATUS_"+sGXsfl_32_idx;
+         edtavCtlreceivedamount_Internalname = sPrefix+"CTLRECEIVEDAMOUNT_"+sGXsfl_32_idx;
+         edtavCtlexpiresat_Internalname = sPrefix+"CTLEXPIRESAT_"+sGXsfl_32_idx;
+         edtavGridaddress_Internalname = sPrefix+"vGRIDADDRESS_"+sGXsfl_32_idx;
+         edtavCanceltext_Internalname = sPrefix+"vCANCELTEXT_"+sGXsfl_32_idx;
+         edtavCtlrequestid_Internalname = sPrefix+"CTLREQUESTID_"+sGXsfl_32_idx;
       }
 
-      protected void SubsflControlProps_fel_342( )
+      protected void SubsflControlProps_fel_322( )
       {
-         edtavCtlcreatedat_Internalname = sPrefix+"CTLCREATEDAT_"+sGXsfl_34_fel_idx;
-         edtavCtllabel_Internalname = sPrefix+"CTLLABEL_"+sGXsfl_34_fel_idx;
-         edtavCtlamount_Internalname = sPrefix+"CTLAMOUNT_"+sGXsfl_34_fel_idx;
-         edtavCtlstatus_Internalname = sPrefix+"CTLSTATUS_"+sGXsfl_34_fel_idx;
-         edtavCtlreceivedamount_Internalname = sPrefix+"CTLRECEIVEDAMOUNT_"+sGXsfl_34_fel_idx;
-         edtavCtlexpiresat_Internalname = sPrefix+"CTLEXPIRESAT_"+sGXsfl_34_fel_idx;
-         edtavGridaddress_Internalname = sPrefix+"vGRIDADDRESS_"+sGXsfl_34_fel_idx;
-         edtavCanceltext_Internalname = sPrefix+"vCANCELTEXT_"+sGXsfl_34_fel_idx;
-         edtavCtlrequestid_Internalname = sPrefix+"CTLREQUESTID_"+sGXsfl_34_fel_idx;
+         edtavCtlcreatedat_Internalname = sPrefix+"CTLCREATEDAT_"+sGXsfl_32_fel_idx;
+         edtavCtllabel_Internalname = sPrefix+"CTLLABEL_"+sGXsfl_32_fel_idx;
+         edtavCtlamount_Internalname = sPrefix+"CTLAMOUNT_"+sGXsfl_32_fel_idx;
+         edtavCtlstatus_Internalname = sPrefix+"CTLSTATUS_"+sGXsfl_32_fel_idx;
+         edtavCtlreceivedamount_Internalname = sPrefix+"CTLRECEIVEDAMOUNT_"+sGXsfl_32_fel_idx;
+         edtavCtlexpiresat_Internalname = sPrefix+"CTLEXPIRESAT_"+sGXsfl_32_fel_idx;
+         edtavGridaddress_Internalname = sPrefix+"vGRIDADDRESS_"+sGXsfl_32_fel_idx;
+         edtavCanceltext_Internalname = sPrefix+"vCANCELTEXT_"+sGXsfl_32_fel_idx;
+         edtavCtlrequestid_Internalname = sPrefix+"CTLREQUESTID_"+sGXsfl_32_fel_idx;
       }
 
-      protected void sendrow_342( )
+      protected void sendrow_322( )
       {
-         sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-         SubsflControlProps_342( ) ;
+         sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+         SubsflControlProps_322( ) ;
          WB3M0( ) ;
-         if ( ( 50 * 1 == 0 ) || ( nGXsfl_34_idx <= subRequestsgrid_fnc_Recordsperpage( ) * 1 ) )
+         if ( ( 50 * 1 == 0 ) || ( nGXsfl_32_idx <= subRequestsgrid_fnc_Recordsperpage( ) * 1 ) )
          {
             RequestsgridRow = GXWebRow.GetNew(context,RequestsgridContainer);
             if ( subRequestsgrid_Backcolorstyle == 0 )
@@ -1900,7 +1859,7 @@ namespace GeneXus.Programs.wallet {
             {
                /* Report style subfile background logic. */
                subRequestsgrid_Backstyle = 1;
-               if ( ((int)((nGXsfl_34_idx) % (2))) == 0 )
+               if ( ((int)((nGXsfl_32_idx) % (2))) == 0 )
                {
                   subRequestsgrid_Backcolor = (int)(0x0);
                   if ( StringUtil.StrCmp(subRequestsgrid_Class, "") != 0 )
@@ -1921,7 +1880,7 @@ namespace GeneXus.Programs.wallet {
             {
                context.WriteHtmlText( "<tr ") ;
                context.WriteHtmlText( " class=\""+"Grid"+"\" style=\""+""+"\"") ;
-               context.WriteHtmlText( " gxrow=\""+sGXsfl_34_idx+"\">") ;
+               context.WriteHtmlText( " gxrow=\""+sGXsfl_32_idx+"\">") ;
             }
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
@@ -1929,72 +1888,72 @@ namespace GeneXus.Programs.wallet {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"end"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 35,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 33,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlcreatedat_Internalname,context.localUtil.TToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Createdat, 10, 8, 1, 2, "/", ":", " "),context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Createdat, "99/99/99 99:99"),TempTags+" onchange=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onblur(this,35);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlcreatedat_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlcreatedat_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)17,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlcreatedat_Internalname,context.localUtil.TToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Createdat, 10, 8, 1, 2, "/", ":", " "),context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Createdat, "99/99/99 99:99"),TempTags+" onchange=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onblur(this,33);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlcreatedat_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlcreatedat_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)17,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"start"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 36,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 34,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtllabel_Internalname,((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Label,(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,36);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtllabel_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtllabel_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)100,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtllabel_Internalname,((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Label,(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,34);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtllabel_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtllabel_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)100,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"end"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 37,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 35,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlamount_Internalname,StringUtil.LTrim( StringUtil.NToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, 16, 8, ".", "")),StringUtil.LTrim( ((edtavCtlamount_Enabled!=0) ? context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, "ZZZZZZ9.99999999") : context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, "ZZZZZZ9.99999999"))),TempTags+" onchange=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onblur(this,37);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlamount_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlamount_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)16,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlamount_Internalname,StringUtil.LTrim( StringUtil.NToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, 16, 8, ".", "")),StringUtil.LTrim( ((edtavCtlamount_Enabled!=0) ? context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, "ZZZZZZ9.99999999") : context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Amount, "ZZZZZZ9.99999999"))),TempTags+" onchange=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onblur(this,35);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlamount_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlamount_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)16,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"start"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 38,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 36,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlstatus_Internalname,StringUtil.RTrim( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Status),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,38);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlstatus_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlstatus_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)20,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlstatus_Internalname,StringUtil.RTrim( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Status),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,36);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlstatus_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlstatus_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)20,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"end"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 39,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 37,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlreceivedamount_Internalname,StringUtil.LTrim( StringUtil.NToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, 16, 8, ".", "")),StringUtil.LTrim( ((edtavCtlreceivedamount_Enabled!=0) ? context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, "ZZZZZZ9.99999999") : context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, "ZZZZZZ9.99999999"))),TempTags+" onchange=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onblur(this,39);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlreceivedamount_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlreceivedamount_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)16,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlreceivedamount_Internalname,StringUtil.LTrim( StringUtil.NToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, 16, 8, ".", "")),StringUtil.LTrim( ((edtavCtlreceivedamount_Enabled!=0) ? context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, "ZZZZZZ9.99999999") : context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Receivedamount, "ZZZZZZ9.99999999"))),TempTags+" onchange=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.num.valid_decimal( this, ',','.','8');"+";gx.evt.onblur(this,37);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlreceivedamount_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlreceivedamount_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)16,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"end"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 40,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 38,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlexpiresat_Internalname,context.localUtil.TToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Expiresat, 10, 8, 1, 2, "/", ":", " "),context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Expiresat, "99/99/99 99:99"),TempTags+" onchange=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onblur(this,40);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlexpiresat_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlexpiresat_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)17,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlexpiresat_Internalname,context.localUtil.TToC( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Expiresat, 10, 8, 1, 2, "/", ":", " "),context.localUtil.Format( ((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Expiresat, "99/99/99 99:99"),TempTags+" onchange=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onchange(this, event)\" "+" onblur=\""+"gx.date.valid_date(this, 8,'MDY',5,12,'eng',false,1);"+";gx.evt.onblur(this,38);\"",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlexpiresat_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCtlexpiresat_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)17,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)0,(bool)true,(string)"",(string)"end",(bool)false,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"start"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 41,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 39,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavGridaddress_Internalname,StringUtil.RTrim( AV9gridAddress),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,41);\"","'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'SHOW REQUEST\\'."+sGXsfl_34_idx+"'",(string)"",(string)"",(string)edtavGridaddress_Tooltiptext,(string)"",(string)edtavGridaddress_Jsonclick,(short)5,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavGridaddress_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)250,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavGridaddress_Internalname,StringUtil.RTrim( AV9gridAddress),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,39);\"","'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'SHOW REQUEST\\'."+sGXsfl_32_idx+"'",(string)"",(string)"",(string)edtavGridaddress_Tooltiptext,(string)"",(string)edtavGridaddress_Jsonclick,(short)5,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavGridaddress_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)250,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
                context.WriteHtmlText( "<td valign=\"middle\" align=\""+"start"+"\""+" style=\""+""+"\">") ;
             }
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 42,'" + sPrefix + "',false,'" + sGXsfl_34_idx + "',34)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 40,'" + sPrefix + "',false,'" + sGXsfl_32_idx + "',32)\"";
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCanceltext_Internalname,StringUtil.RTrim( AV6cancelText),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,42);\"","'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'CANCEL REQUEST\\'."+sGXsfl_34_idx+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCanceltext_Jsonclick,(short)5,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCanceltext_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)20,(short)0,(short)0,(short)34,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCanceltext_Internalname,StringUtil.RTrim( AV6cancelText),(string)"",TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,40);\"","'"+sPrefix+"'"+",false,"+"'"+sPrefix+"E\\'CANCEL REQUEST\\'."+sGXsfl_32_idx+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCanceltext_Jsonclick,(short)5,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)-1,(int)edtavCanceltext_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)20,(short)0,(short)0,(short)32,(short)0,(short)-1,(short)-1,(bool)true,(string)"",(string)"start",(bool)true,(string)""});
             /* Subfile cell */
             if ( RequestsgridContainer.GetWrapped() == 1 )
             {
@@ -2002,14 +1961,14 @@ namespace GeneXus.Programs.wallet {
             }
             /* Single line edit */
             ROClassString = "Attribute";
-            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlrequestid_Internalname,((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Requestid.ToString(),((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Requestid.ToString(),""+" onchange=\""+""+";gx.evt.onchange(this, event)\" ",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlrequestid_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)0,(int)edtavCtlrequestid_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)36,(short)0,(short)0,(short)34,(short)0,(short)0,(short)0,(bool)true,(string)"",(string)"",(bool)false,(string)""});
+            RequestsgridRow.AddColumnProperties("edit", 1, isAjaxCallMode( ), new Object[] {(string)edtavCtlrequestid_Internalname,((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Requestid.ToString(),((GeneXus.Programs.wallet.SdtPaymentRequest)AV13requests.Item(AV17GXV1)).gxTpr_Requestid.ToString(),""+" onchange=\""+""+";gx.evt.onchange(this, event)\" ",(string)"'"+sPrefix+"'"+",false,"+"'"+""+"'",(string)"",(string)"",(string)"",(string)"",(string)edtavCtlrequestid_Jsonclick,(short)0,(string)"Attribute",(string)"",(string)ROClassString,(string)"",(string)"",(short)0,(int)edtavCtlrequestid_Enabled,(short)0,(string)"text",(string)"",(short)0,(string)"px",(short)17,(string)"px",(short)36,(short)0,(short)0,(short)32,(short)0,(short)0,(short)0,(bool)true,(string)"",(string)"",(bool)false,(string)""});
             send_integrity_lvl_hashes3M2( ) ;
             RequestsgridContainer.AddRow(RequestsgridRow);
-            nGXsfl_34_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_34_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_34_idx+1);
-            sGXsfl_34_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_34_idx), 4, 0), 4, "0");
-            SubsflControlProps_342( ) ;
+            nGXsfl_32_idx = ((subRequestsgrid_Islastpage==1)&&(nGXsfl_32_idx+1>subRequestsgrid_fnc_Recordsperpage( )) ? 1 : nGXsfl_32_idx+1);
+            sGXsfl_32_idx = StringUtil.PadL( StringUtil.LTrimStr( (decimal)(nGXsfl_32_idx), 4, 0), 4, "0");
+            SubsflControlProps_322( ) ;
          }
-         /* End function sendrow_342 */
+         /* End function sendrow_322 */
       }
 
       protected void init_web_controls( )
@@ -2022,11 +1981,11 @@ namespace GeneXus.Programs.wallet {
          /* End function init_web_controls */
       }
 
-      protected void StartGridControl34( )
+      protected void StartGridControl32( )
       {
          if ( RequestsgridContainer.GetWrapped() == 1 )
          {
-            context.WriteHtmlText( "<div id=\""+sPrefix+"RequestsgridContainer"+"DivS\" data-gxgridid=\"34\">") ;
+            context.WriteHtmlText( "<div id=\""+sPrefix+"RequestsgridContainer"+"DivS\" data-gxgridid=\"32\">") ;
             sStyleString = "";
             GxWebStd.gx_table_start( context, subRequestsgrid_Internalname, subRequestsgrid_Internalname, "", "Grid", 0, "", "", 1, 2, sStyleString, "", "", 0);
             /* Subfile titles */
@@ -2146,7 +2105,6 @@ namespace GeneXus.Programs.wallet {
          edtavRequestamount_Internalname = sPrefix+"vREQUESTAMOUNT";
          cmbavExpiresinhours_Internalname = sPrefix+"vEXPIRESINHOURS";
          bttCreaterequest_Internalname = sPrefix+"CREATEREQUEST";
-         bttReload_Internalname = sPrefix+"RELOAD";
          edtavRequesturi_Internalname = sPrefix+"vREQUESTURI";
          lblTbrequestqr_Internalname = sPrefix+"TBREQUESTQR";
          edtavCtlcreatedat_Internalname = sPrefix+"CTLCREATEDAT";
@@ -2235,26 +2193,24 @@ namespace GeneXus.Programs.wallet {
 
       public override void InitializeDynEvents( )
       {
-         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
-         setEventMetadata("REFRESH",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("REQUESTSGRID.LOAD","""{"handler":"E153M2","iparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]""");
+         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
+         setEventMetadata("REFRESH",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("REQUESTSGRID.LOAD","""{"handler":"E143M2","iparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]""");
          setEventMetadata("REQUESTSGRID.LOAD",""","oparms":[{"av":"AV9gridAddress","fld":"vGRIDADDRESS","type":"char"},{"av":"edtavGridaddress_Tooltiptext","ctrl":"vGRIDADDRESS","prop":"Tooltiptext"},{"av":"AV6cancelText","fld":"vCANCELTEXT","type":"char"}]}""");
-         setEventMetadata("'CREATE REQUEST'","""{"handler":"E113M2","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV12requestLabel","fld":"vREQUESTLABEL","type":"svchar"},{"av":"AV11requestAmount","fld":"vREQUESTAMOUNT","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavExpiresinhours"},{"av":"AV8expiresInHours","fld":"vEXPIRESINHOURS","pic":"ZZZZ9","type":"int"},{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"}]""");
-         setEventMetadata("'CREATE REQUEST'",""","oparms":[{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"},{"av":"AV12requestLabel","fld":"vREQUESTLABEL","type":"svchar"},{"av":"AV11requestAmount","fld":"vREQUESTAMOUNT","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavExpiresinhours"},{"av":"AV8expiresInHours","fld":"vEXPIRESINHOURS","pic":"ZZZZ9","type":"int"},{"av":"AV14requestUri","fld":"vREQUESTURI","type":"svchar"},{"av":"lblTbrequestqr_Caption","ctrl":"TBREQUESTQR","prop":"Caption"},{"av":"edtavRequesturi_Visible","ctrl":"vREQUESTURI","prop":"Visible"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("'SHOW REQUEST'","""{"handler":"E163M2","iparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"}]""");
+         setEventMetadata("'CREATE REQUEST'","""{"handler":"E113M2","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV12requestLabel","fld":"vREQUESTLABEL","type":"svchar"},{"av":"AV11requestAmount","fld":"vREQUESTAMOUNT","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavExpiresinhours"},{"av":"AV8expiresInHours","fld":"vEXPIRESINHOURS","pic":"ZZZZ9","type":"int"},{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"}]""");
+         setEventMetadata("'CREATE REQUEST'",""","oparms":[{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"},{"av":"AV12requestLabel","fld":"vREQUESTLABEL","type":"svchar"},{"av":"AV11requestAmount","fld":"vREQUESTAMOUNT","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavExpiresinhours"},{"av":"AV8expiresInHours","fld":"vEXPIRESINHOURS","pic":"ZZZZ9","type":"int"},{"av":"AV14requestUri","fld":"vREQUESTURI","type":"svchar"},{"av":"lblTbrequestqr_Caption","ctrl":"TBREQUESTQR","prop":"Caption"},{"av":"edtavRequesturi_Visible","ctrl":"vREQUESTURI","prop":"Visible"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("'SHOW REQUEST'","""{"handler":"E153M2","iparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"}]""");
          setEventMetadata("'SHOW REQUEST'",""","oparms":[{"av":"AV15shownUri","fld":"vSHOWNURI","type":"svchar"},{"av":"AV14requestUri","fld":"vREQUESTURI","type":"svchar"},{"av":"lblTbrequestqr_Caption","ctrl":"TBREQUESTQR","prop":"Caption"},{"av":"edtavRequesturi_Visible","ctrl":"vREQUESTURI","prop":"Visible"}]}""");
-         setEventMetadata("'CANCEL REQUEST'","""{"handler":"E173M2","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"}]""");
-         setEventMetadata("'CANCEL REQUEST'",""","oparms":[{"av":"lblTbrequestqr_Caption","ctrl":"TBREQUESTQR","prop":"Caption"},{"av":"edtavRequesturi_Visible","ctrl":"vREQUESTURI","prop":"Visible"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("'RELOAD'","""{"handler":"E123M2","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"}]""");
-         setEventMetadata("'RELOAD'",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("REQUESTSGRID_FIRSTPAGE","""{"handler":"subrequestsgrid_firstpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
-         setEventMetadata("REQUESTSGRID_FIRSTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("REQUESTSGRID_PREVPAGE","""{"handler":"subrequestsgrid_previouspage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
-         setEventMetadata("REQUESTSGRID_PREVPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("REQUESTSGRID_NEXTPAGE","""{"handler":"subrequestsgrid_nextpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
-         setEventMetadata("REQUESTSGRID_NEXTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
-         setEventMetadata("REQUESTSGRID_LASTPAGE","""{"handler":"subrequestsgrid_lastpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
-         setEventMetadata("REQUESTSGRID_LASTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":34,"type":""},{"av":"nGXsfl_34_idx","ctrl":"GRID","prop":"GridCurrRow","grid":34},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_34","ctrl":"REQUESTSGRID","prop":"GridRC","grid":34,"type":"int"}]}""");
+         setEventMetadata("'CANCEL REQUEST'","""{"handler":"E163M2","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"}]""");
+         setEventMetadata("'CANCEL REQUEST'",""","oparms":[{"av":"lblTbrequestqr_Caption","ctrl":"TBREQUESTQR","prop":"Caption"},{"av":"edtavRequesturi_Visible","ctrl":"vREQUESTURI","prop":"Visible"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("REQUESTSGRID_FIRSTPAGE","""{"handler":"subrequestsgrid_firstpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
+         setEventMetadata("REQUESTSGRID_FIRSTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("REQUESTSGRID_PREVPAGE","""{"handler":"subrequestsgrid_previouspage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
+         setEventMetadata("REQUESTSGRID_PREVPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("REQUESTSGRID_NEXTPAGE","""{"handler":"subrequestsgrid_nextpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
+         setEventMetadata("REQUESTSGRID_NEXTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
+         setEventMetadata("REQUESTSGRID_LASTPAGE","""{"handler":"subrequestsgrid_lastpage","iparms":[{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"REQUESTSGRID_nEOF","type":"int"},{"av":"subRequestsgrid_Rows","ctrl":"REQUESTSGRID","prop":"Rows"},{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"},{"av":"sPrefix","type":"char"},{"av":"AV16groupId","fld":"vGROUPID","type":"guid"}]""");
+         setEventMetadata("REQUESTSGRID_LASTPAGE",""","oparms":[{"av":"AV13requests","fld":"vREQUESTS","grid":32,"type":""},{"av":"nGXsfl_32_idx","ctrl":"GRID","prop":"GridCurrRow","grid":32},{"av":"REQUESTSGRID_nFirstRecordOnPage","type":"int"},{"av":"nRC_GXsfl_32","ctrl":"REQUESTSGRID","prop":"GridRC","grid":32,"type":"int"}]}""");
          setEventMetadata("VALIDV_GXV8","""{"handler":"Validv_Gxv8","iparms":[]}""");
          return  ;
       }
@@ -2287,7 +2243,6 @@ namespace GeneXus.Programs.wallet {
          ClassString = "";
          StyleString = "";
          bttCreaterequest_Jsonclick = "";
-         bttReload_Jsonclick = "";
          AV14requestUri = "";
          lblTbrequestqr_Jsonclick = "";
          RequestsgridContainer = new GXWebGrid( context);
@@ -2342,9 +2297,9 @@ namespace GeneXus.Programs.wallet {
       private short subRequestsgrid_Allowhovering ;
       private short subRequestsgrid_Allowcollapsing ;
       private short subRequestsgrid_Collapsed ;
-      private int nRC_GXsfl_34 ;
+      private int nRC_GXsfl_32 ;
       private int subRequestsgrid_Rows ;
-      private int nGXsfl_34_idx=1 ;
+      private int nGXsfl_32_idx=1 ;
       private int edtavRequesturi_Enabled ;
       private int edtavCtlcreatedat_Enabled ;
       private int edtavCtllabel_Enabled ;
@@ -2362,8 +2317,8 @@ namespace GeneXus.Programs.wallet {
       private int AV17GXV1 ;
       private int subRequestsgrid_Islastpage ;
       private int REQUESTSGRID_nGridOutOfScope ;
-      private int nGXsfl_34_fel_idx=1 ;
-      private int nGXsfl_34_bak_idx=1 ;
+      private int nGXsfl_32_fel_idx=1 ;
+      private int nGXsfl_32_bak_idx=1 ;
       private int idxLst ;
       private int subRequestsgrid_Backcolor ;
       private int subRequestsgrid_Allbackcolor ;
@@ -2380,7 +2335,7 @@ namespace GeneXus.Programs.wallet {
       private string sPrefix ;
       private string sCompPrefix ;
       private string sSFPrefix ;
-      private string sGXsfl_34_idx="0001" ;
+      private string sGXsfl_32_idx="0001" ;
       private string edtavRequesturi_Internalname ;
       private string edtavCtlcreatedat_Internalname ;
       private string edtavCtllabel_Internalname ;
@@ -2411,8 +2366,6 @@ namespace GeneXus.Programs.wallet {
       private string StyleString ;
       private string bttCreaterequest_Internalname ;
       private string bttCreaterequest_Jsonclick ;
-      private string bttReload_Internalname ;
-      private string bttReload_Jsonclick ;
       private string lblTbrequestqr_Internalname ;
       private string lblTbrequestqr_Caption ;
       private string lblTbrequestqr_Jsonclick ;
@@ -2425,7 +2378,7 @@ namespace GeneXus.Programs.wallet {
       private string sEvtType ;
       private string AV9gridAddress ;
       private string AV6cancelText ;
-      private string sGXsfl_34_fel_idx="0001" ;
+      private string sGXsfl_32_fel_idx="0001" ;
       private string AV7error ;
       private string edtavGridaddress_Tooltiptext ;
       private string GXt_char1 ;
@@ -2445,14 +2398,14 @@ namespace GeneXus.Programs.wallet {
       private string subRequestsgrid_Header ;
       private bool entryPointCalled ;
       private bool toggleJsOutput ;
-      private bool bGXsfl_34_Refreshing=false ;
+      private bool bGXsfl_32_Refreshing=false ;
       private bool wbLoad ;
       private bool Rfr0gs ;
       private bool wbErr ;
       private bool gxdyncontrolsrefreshing ;
       private bool returnInSub ;
       private bool gx_refresh_fired ;
-      private bool gx_BV34 ;
+      private bool gx_BV32 ;
       private string AV5addresImageText ;
       private string AV15shownUri ;
       private string AV12requestLabel ;

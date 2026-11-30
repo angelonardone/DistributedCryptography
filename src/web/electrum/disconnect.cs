@@ -65,16 +65,23 @@ namespace GeneXus.Programs.electrum {
          GXt_SdtConnection1 = AV15Connection;
          new GeneXus.Programs.electrum.getelectrumconnid(context ).execute( out  GXt_SdtConnection1) ;
          AV15Connection = GXt_SdtConnection1;
-         AV19OperationResult = GxInternetLibTcp.disconnect(AV15Connection.gxTpr_Connectionid);
-         if ( AV19OperationResult.gxTpr_Success )
+         if ( ! (Guid.Empty==AV15Connection.gxTpr_Connectionid) )
          {
-            AV15Connection = new GeneXus.Programs.electrum.SdtConnection(context);
-            new GeneXus.Programs.electrum.setelectrumconnid(context ).execute(  AV15Connection) ;
+            if ( StringUtil.StrCmp(AV15Connection.gxTpr_Connectiontype, "ws") == 0 )
+            {
+               AV19OperationResult = GxInternetLibWs.disconnect(AV15Connection.gxTpr_Connectionid);
+            }
+            else
+            {
+               AV19OperationResult = GxInternetLibTcp.disconnect(AV15Connection.gxTpr_Connectionid);
+            }
+            if ( ! AV19OperationResult.gxTpr_Success && ( StringUtil.StringSearch( AV19OperationResult.gxTpr_Errormessage, "not found", 1) == 0 ) )
+            {
+               AV16error = AV19OperationResult.gxTpr_Errormessage;
+            }
          }
-         else
-         {
-            AV16error = AV19OperationResult.gxTpr_Errormessage;
-         }
+         AV15Connection = new GeneXus.Programs.electrum.SdtConnection(context);
+         new GeneXus.Programs.electrum.setelectrumconnid(context ).execute(  AV15Connection) ;
          cleanup();
       }
 
@@ -94,6 +101,7 @@ namespace GeneXus.Programs.electrum {
          AV15Connection = new GeneXus.Programs.electrum.SdtConnection(context);
          GXt_SdtConnection1 = new GeneXus.Programs.electrum.SdtConnection(context);
          AV19OperationResult = new GeneXus.Programs.gxinternetlib.SdtOperationResult(context);
+         GxInternetLibWs = new GeneXus.Programs.gxinternetlib.SdtGxInternetLibWs(context);
          GxInternetLibTcp = new GeneXus.Programs.gxinternetlib.SdtGxInternetLibTcp(context);
          /* GeneXus formulas. */
       }
@@ -102,6 +110,7 @@ namespace GeneXus.Programs.electrum {
       private GeneXus.Programs.electrum.SdtConnection AV15Connection ;
       private GeneXus.Programs.electrum.SdtConnection GXt_SdtConnection1 ;
       private GeneXus.Programs.gxinternetlib.SdtOperationResult AV19OperationResult ;
+      private GeneXus.Programs.gxinternetlib.SdtGxInternetLibWs GxInternetLibWs ;
       private GeneXus.Programs.gxinternetlib.SdtGxInternetLibTcp GxInternetLibTcp ;
       private string aP0_error ;
    }

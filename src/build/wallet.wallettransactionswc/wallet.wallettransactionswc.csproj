@@ -43,18 +43,26 @@
 	</ItemGroup>
 
 	<ItemGroup>
-		<Compile Include = "$(WebDirectory)\nbitcoin\eccenctrypt.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\createexpubtkey.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\parse_serialized_extended_key.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\encryptjson.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getaddresscontext.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getwallettransactions.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getwallet.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjson.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\eccenctrypt.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccdecrypt.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\gettransactionvsize.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\deriveoneaddressfromextpubkey.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getextkey.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\findchangeaddress.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\searchinalladdress.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getalladdress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\walletfilepath.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getdfaultjasonkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\readjsonencfile.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\gettransactionvsize.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setlastjasonencritpedkey.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\getwallettransactions.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\iswalletaddress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\wallettransactionswc.cs" />
 
 	</ItemGroup>

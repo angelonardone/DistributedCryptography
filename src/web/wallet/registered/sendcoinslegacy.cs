@@ -1231,6 +1231,16 @@ namespace GeneXus.Programs.wallet.registered {
             bttSendcoins_Caption = "Send Coins (confirm on Ruby)";
             AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
          }
+         if ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Trezor") == 0 )
+         {
+            bttSendcoins_Caption = "Send Coins (confirm on the Trezor)";
+            AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
+         }
+         if ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Jade") == 0 )
+         {
+            bttSendcoins_Caption = "Send Coins (confirm on the Jade)";
+            AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
+         }
          new GeneXus.Programs.wallet.clearselectedcoins(context ).execute( ) ;
          /* Execute user subroutine: 'SHOW COIN SELECTION' */
          S112 ();
@@ -1285,10 +1295,10 @@ namespace GeneXus.Programs.wallet.registered {
             edtavManaulfee_Visible = 1;
             AssignProp("", false, edtavManaulfee_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavManaulfee_Visible), 5, 0), true);
             AV70feeOptionsText = "";
-            AV91GXV1 = 1;
-            while ( AV91GXV1 <= AV85spendInfo.gxTpr_Levels.Count )
+            AV92GXV1 = 1;
+            while ( AV92GXV1 <= AV85spendInfo.gxTpr_Levels.Count )
             {
-               AV73oneLevel = ((GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem)AV85spendInfo.gxTpr_Levels.Item(AV91GXV1));
+               AV73oneLevel = ((GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem)AV85spendInfo.gxTpr_Levels.Item(AV92GXV1));
                if ( AV73oneLevel.gxTpr_Percent == 0 )
                {
                   AV72levelCaption = "Calculated fee: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 16, 8)) + " BTC";
@@ -1303,7 +1313,7 @@ namespace GeneXus.Programs.wallet.registered {
                   AV70feeOptionsText += " | ";
                }
                AV70feeOptionsText += AV72levelCaption;
-               AV91GXV1 = (int)(AV91GXV1+1);
+               AV92GXV1 = (int)(AV92GXV1+1);
             }
             if ( AV71isLastSigner )
             {
@@ -1533,8 +1543,17 @@ namespace GeneXus.Programs.wallet.registered {
                GXt_SdtWalletInfo2 = AV90walletInfo;
                new GeneXus.Programs.wallet.getwalletinfo(context ).execute( out  GXt_SdtWalletInfo2) ;
                AV90walletInfo = GXt_SdtWalletInfo2;
-               if ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Ruby") == 0 )
+               if ( ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Jade") == 0 ) )
                {
+                  AV91deviceName = "Ruby";
+                  if ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Trezor") == 0 )
+                  {
+                     AV91deviceName = "the Trezor";
+                  }
+                  if ( StringUtil.StrCmp(AV90walletInfo.gxTpr_Keystorage, "Jade") == 0 )
+                  {
+                     AV91deviceName = "the Jade";
+                  }
                   GXt_char3 = AV12error;
                   new GeneXus.Programs.wallet.registered.sendlegacyspend(context ).execute(  AV28sendAllCoins,  AV29sendCoins,  AV30sendTo,  AV11description,  AV21manaulFee,  AV84percentages,  AV68percentToSend, out  AV59broadcast, out  AV60errorTitle, out  GXt_char3) ;
                   AV12error = GXt_char3;
@@ -1543,11 +1562,11 @@ namespace GeneXus.Programs.wallet.registered {
                   {
                      if ( AV59broadcast )
                      {
-                        this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"success",(string)"Transaction broadcast",(string)"The transaction was signed on Ruby and submitted to the network"}, true);
+                        this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"success",(string)"Transaction broadcast",(string)"The transaction was signed on "+AV91deviceName+" and submitted to the network"}, true);
                      }
                      else
                      {
-                        this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"success",(string)"Signature added",(string)"Your signature was made on Ruby and forwarded to the other signers"}, true);
+                        this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"success",(string)"Signature added",(string)"Your signature was made on "+AV91deviceName+" and forwarded to the other signers"}, true);
                      }
                      AV39websession.Set("MuSign_ONE", "");
                      new GeneXus.Programs.wallet.clearselectedcoins(context ).execute( ) ;
@@ -1817,7 +1836,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261123856314", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026113092138", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1834,7 +1853,7 @@ namespace GeneXus.Programs.wallet.registered {
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
          context.AddJavascriptSource("gxdec.js", "?"+context.GetBuildNumber( 1450520), false, true, false);
-         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?20261123856315", false, true, false);
+         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?2026113092138", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }
@@ -2113,6 +2132,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV73oneLevel = new GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem(context);
          AV72levelCaption = "";
          GXt_SdtWalletInfo2 = new GeneXus.Programs.wallet.SdtWalletInfo(context);
+         AV91deviceName = "";
          AV60errorTitle = "";
          AV39websession = context.GetSession();
          AV7ApproveSpendingPopupName = "";
@@ -2157,7 +2177,7 @@ namespace GeneXus.Programs.wallet.registered {
       private int lblTbfeeoptions_Visible ;
       private int bttNext_Visible ;
       private int bttSendcoins_Visible ;
-      private int AV91GXV1 ;
+      private int AV92GXV1 ;
       private int idxLst ;
       private long AV89selectedCount ;
       private long AV55virtualSize ;
@@ -2270,6 +2290,7 @@ namespace GeneXus.Programs.wallet.registered {
       private string AV11description ;
       private string AV70feeOptionsText ;
       private string AV72levelCaption ;
+      private string AV91deviceName ;
       private Guid AV63pendingSpendId ;
       private IGxSession AV39websession ;
       private GXWebForm Form ;

@@ -159,6 +159,17 @@ namespace GeneXus.Programs.wallet.registered {
                }
             }
          }
+         if ( ( AV14group_sdt.gxTpr_Grouptype == 50 ) || ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
+         {
+            GXt_char5 = AV9error;
+            new GeneXus.Programs.wallet.registered.checkmultisiggroupkeys(context ).execute(  AV14group_sdt,  true, out  GXt_char5) ;
+            AV9error = GXt_char5;
+            if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV9error)) )
+            {
+               cleanup();
+               if (true) return;
+            }
+         }
          AV14group_sdt.gxTpr_Isactive = true;
          AV14group_sdt.gxTpr_Othergroup.gxTpr_Extpubkeymultisigreceiving = AV14group_sdt.gxTpr_Extpubkeymultisigreceiving;
          AV14group_sdt.gxTpr_Othergroup.gxTpr_Extpubkeymultisigchange = AV14group_sdt.gxTpr_Extpubkeymultisigchange;

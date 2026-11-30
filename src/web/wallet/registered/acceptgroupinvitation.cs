@@ -84,6 +84,12 @@ namespace GeneXus.Programs.wallet.registered {
             cleanup();
             if (true) return;
          }
+         new GeneXus.Programs.wallet.registered.checkdevicewalletgroup(context ).execute(  AV18group_sdt.gxTpr_Grouptype,  AV18group_sdt.gxTpr_Subgrouptype,  false, out  AV13error) ;
+         if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV13error)) )
+         {
+            cleanup();
+            if (true) return;
+         }
          AV20group_sdt_temp = new GeneXus.Programs.wallet.registered.SdtGroup_SDT(context);
          AV20group_sdt_temp.gxTpr_Othergroup.gxTpr_Referencegroupid = AV18group_sdt.gxTpr_Othergroup.gxTpr_Referencegroupid;
          AV20group_sdt_temp.gxTpr_Othergroup.gxTpr_Referenceusernname = StringUtil.Trim( AV14externalUser.gxTpr_Userinfo.gxTpr_Username);

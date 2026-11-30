@@ -55,6 +55,11 @@ namespace GeneXus.Programs.wallet {
          cmbavNetworktype = new GXCombobox();
          radavKeystorage = new GXRadio();
          cmbavRubydevice = new GXCombobox();
+         cmbavTrezordevice = new GXCombobox();
+         cmbavTrezorwallettype = new GXCombobox();
+         cmbavJadedevice = new GXCombobox();
+         cmbavJadewallettype = new GXCombobox();
+         cmbavJadeoraclemode = new GXCombobox();
          chkavAuthenticator = new GXCheckbox();
          chkavShowauthenticatorcode = new GXCheckbox();
          cmbavMnemoniclanguage = new GXCombobox();
@@ -262,6 +267,7 @@ namespace GeneXus.Programs.wallet {
          /* Send hidden variables. */
          /* Send saved values. */
          send_integrity_footer_hashes( ) ;
+         GxWebStd.gx_hidden_field( context, "vFIRSTDEVICE", AV48firstDevice);
          GxWebStd.gx_boolean_hidden_field( context, "vCREATED", AV34created);
       }
 
@@ -436,8 +442,192 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", edtavRubyemulator_Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+edtavRubyemulator_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, edtavRubyemulator_Internalname, "Ruby emulator (RegTest), host:port", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            /* Single line edit */
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 30,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavRubyemulator_Internalname, AV46rubyEmulator, StringUtil.RTrim( context.localUtil.Format( AV46rubyEmulator, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,30);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavRubyemulator_Jsonclick, 0, "Attribute", "", "", "", "", edtavRubyemulator_Visible, edtavRubyemulator_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Text block */
             GxWebStd.gx_label_ctrl( context, lblRubyhelp_Internalname, "When you press Create Wallet, Ruby pairs with this wallet (its PIN oracle lives in this wallet) and asks you to create new words (write them down) or restore yours, and to choose its PIN. The words alone restore this wallet (no passphrase). The password protects this wallet file.", "", "", lblRubyhelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblRubyhelp_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", cmbavTrezordevice.Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavTrezordevice_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, cmbavTrezordevice_Internalname, "Trezor", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 38,'',false,'',0)\"";
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavTrezordevice, cmbavTrezordevice_Internalname, StringUtil.RTrim( AV40trezorDevice), 1, cmbavTrezordevice_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "svchar", "", cmbavTrezordevice.Visible, cmbavTrezordevice.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,38);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+            AssignProp("", false, cmbavTrezordevice_Internalname, "Values", (string)(cmbavTrezordevice.ToJavascriptSource()), true);
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 40,'',false,'',0)\"";
+            ClassString = "Button";
+            StyleString = "";
+            GxWebStd.gx_button_ctrl( context, bttFindtrezor_Internalname, "", "Find Trezor", bttFindtrezor_Jsonclick, 5, "Find Trezor", "", StyleString, ClassString, bttFindtrezor_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'FIND TREZOR\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", edtavTrezoremulator_Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+edtavTrezoremulator_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, edtavTrezoremulator_Internalname, "Trezor emulator Bridge (RegTest), host:port", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            /* Single line edit */
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 45,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavTrezoremulator_Internalname, AV44trezorEmulator, StringUtil.RTrim( context.localUtil.Format( AV44trezorEmulator, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,45);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavTrezoremulator_Jsonclick, 0, "Attribute", "", "", "", "", edtavTrezoremulator_Visible, edtavTrezoremulator_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", cmbavTrezorwallettype.Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavTrezorwallettype_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, cmbavTrezorwallettype_Internalname, "Type of wallet", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 50,'',false,'',0)\"";
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavTrezorwallettype, cmbavTrezorwallettype_Internalname, StringUtil.RTrim( AV43trezorWalletType), 1, cmbavTrezorwallettype_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "char", "", cmbavTrezorwallettype.Visible, cmbavTrezorwallettype.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,50);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            cmbavTrezorwallettype.CurrentValue = StringUtil.RTrim( AV43trezorWalletType);
+            AssignProp("", false, cmbavTrezorwallettype_Internalname, "Values", (string)(cmbavTrezorwallettype.ToJavascriptSource()), true);
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Text block */
+            GxWebStd.gx_label_ctrl( context, lblTrezorhelp_Internalname, "Set up the Trezor first in Trezor Suite (its words and its PIN), connect it and keep Trezor Suite (or the Trezor Bridge) running. When you press Create Wallet this wallet reads the account of the chosen type from the Trezor: if it is locked, enter its PIN on the Trezor. Every payment is confirmed on the Trezor. The words alone restore this wallet (no passphrase). The password protects this wallet file.", "", "", lblTrezorhelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblTrezorhelp_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", cmbavJadedevice.Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavJadedevice_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, cmbavJadedevice_Internalname, "Jade", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 58,'',false,'',0)\"";
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavJadedevice, cmbavJadedevice_Internalname, StringUtil.RTrim( AV50jadeDevice), 1, cmbavJadedevice_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "svchar", "", cmbavJadedevice.Visible, cmbavJadedevice.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,58);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+            AssignProp("", false, cmbavJadedevice_Internalname, "Values", (string)(cmbavJadedevice.ToJavascriptSource()), true);
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 60,'',false,'',0)\"";
+            ClassString = "Button";
+            StyleString = "";
+            GxWebStd.gx_button_ctrl( context, bttFindjade_Internalname, "", "Find Jade", bttFindjade_Jsonclick, 5, "Find Jade", "", StyleString, ClassString, bttFindjade_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'FIND JADE\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", edtavJadeemulator_Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+edtavJadeemulator_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, edtavJadeemulator_Internalname, "Jade emulator (RegTest), host:port", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            /* Single line edit */
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 65,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavJadeemulator_Internalname, AV51jadeEmulator, StringUtil.RTrim( context.localUtil.Format( AV51jadeEmulator, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,65);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavJadeemulator_Jsonclick, 0, "Attribute", "", "", "", "", edtavJadeemulator_Visible, edtavJadeemulator_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", cmbavJadewallettype.Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavJadewallettype_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, cmbavJadewallettype_Internalname, "Type of wallet", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 70,'',false,'',0)\"";
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavJadewallettype, cmbavJadewallettype_Internalname, StringUtil.RTrim( AV56jadeWalletType), 1, cmbavJadewallettype_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "char", "", cmbavJadewallettype.Visible, cmbavJadewallettype.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,70);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            cmbavJadewallettype.CurrentValue = StringUtil.RTrim( AV56jadeWalletType);
+            AssignProp("", false, cmbavJadewallettype_Internalname, "Values", (string)(cmbavJadewallettype.ToJavascriptSource()), true);
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", cmbavJadeoraclemode.Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavJadeoraclemode_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, cmbavJadeoraclemode_Internalname, "PIN oracle of the Jade", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 75,'',false,'',0)\"";
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavJadeoraclemode, cmbavJadeoraclemode_Internalname, StringUtil.RTrim( AV53jadeOracleMode), 1, cmbavJadeoraclemode_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "char", "", cmbavJadeoraclemode.Visible, cmbavJadeoraclemode.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,75);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            cmbavJadeoraclemode.CurrentValue = StringUtil.RTrim( AV53jadeOracleMode);
+            AssignProp("", false, cmbavJadeoraclemode_Internalname, "Values", (string)(cmbavJadeoraclemode.ToJavascriptSource()), true);
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Text block */
+            GxWebStd.gx_label_ctrl( context, lblJadeoraclewarning_Internalname, "The oracle of this wallet: the Jade checks its PIN with this wallet, without internet. The Jade accepts a new oracle only when it has no PIN: if your Jade is already set up, first reset it on the Jade (Options > Device > Factory Reset) - make sure you have its recovery words - then press Create Wallet and restore the Jade from its words. Then only this wallet file can unlock this Jade: keep a backup of the file.", "", "", lblJadeoraclewarning_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblJadeoraclewarning_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Text block */
+            GxWebStd.gx_label_ctrl( context, lblJadehelp_Internalname, "An official Jade (Blockstream firmware), connected by USB; close Blockstream Green while you use it. When you press Create Wallet: on a new Jade, create its words (write them down) or restore yours and choose its PIN; then enter the PIN on the Jade, and confirm once the Key Export (BIP85 index 17475): the utility keys of this wallet (login, chat, files) come from it and are kept in this wallet file, protected by the password. Every payment is confirmed on the Jade. The words alone restore this wallet (no passphrase).", "", "", lblJadehelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblJadehelp_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
@@ -451,8 +641,8 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 33,'',false,'',0)\"";
-            GxWebStd.gx_single_line_edit( context, edtavNewpass_Internalname, StringUtil.RTrim( AV16newPass), StringUtil.RTrim( context.localUtil.Format( AV16newPass, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,33);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpass_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpass_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 86,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavNewpass_Internalname, StringUtil.RTrim( AV16newPass), StringUtil.RTrim( context.localUtil.Format( AV16newPass, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,86);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpass_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpass_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -468,8 +658,8 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 38,'',false,'',0)\"";
-            GxWebStd.gx_single_line_edit( context, edtavNewpassconfirm_Internalname, StringUtil.RTrim( AV17newPassConfirm), StringUtil.RTrim( context.localUtil.Format( AV17newPassConfirm, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,38);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpassconfirm_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpassconfirm_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 91,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavNewpassconfirm_Internalname, StringUtil.RTrim( AV17newPassConfirm), StringUtil.RTrim( context.localUtil.Format( AV17newPassConfirm, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,91);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpassconfirm_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpassconfirm_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -485,10 +675,10 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 43,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 96,'',false,'',0)\"";
             ClassString = "Attribute";
             StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavAuthenticator_Internalname, StringUtil.BoolToStr( AV23authenticator), "", "Use 2FA (authenticator) for extra security", 1, chkavAuthenticator.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(43, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,43);\"");
+            GxWebStd.gx_checkbox_ctrl( context, chkavAuthenticator_Internalname, StringUtil.BoolToStr( AV23authenticator), "", "Use 2FA (authenticator) for extra security", 1, chkavAuthenticator.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(96, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,96);\"");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -506,8 +696,8 @@ namespace GeneXus.Programs.wallet {
             /* Static Bitmap Variable */
             ClassString = "Image" + " " + ((StringUtil.StrCmp(imgavQrcode_gximage, "")==0) ? "" : "GX_Image_"+imgavQrcode_gximage+"_Class");
             StyleString = "";
-            AV24qrcode_IsBlob = (bool)((String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode))&&String.IsNullOrEmpty(StringUtil.RTrim( AV40Qrcode_GXI)))||!String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)));
-            sImgUrl = (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV40Qrcode_GXI : context.PathToRelativeUrl( AV24qrcode));
+            AV24qrcode_IsBlob = (bool)((String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode))&&String.IsNullOrEmpty(StringUtil.RTrim( AV57Qrcode_GXI)))||!String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)));
+            sImgUrl = (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV57Qrcode_GXI : context.PathToRelativeUrl( AV24qrcode));
             GxWebStd.gx_bitmap( context, imgavQrcode_Internalname, sImgUrl, "", "", "", context.GetTheme( ), imgavQrcode_Visible, 0, "", "", 0, -1, 0, "", 0, "", 0, 0, 0, "", "", StyleString, ClassString, "", "", "", "", "", "", "", 1, AV24qrcode_IsBlob, false, context.GetImageSrcSet( sImgUrl), "none", "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -524,10 +714,10 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 53,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 106,'',false,'',0)\"";
             ClassString = "Attribute";
             StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavShowauthenticatorcode_Internalname, StringUtil.BoolToStr( AV28showAuthenticatorCode), "", "Show Authenticator Code", chkavShowauthenticatorcode.Visible, chkavShowauthenticatorcode.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(53, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,53);\"");
+            GxWebStd.gx_checkbox_ctrl( context, chkavShowauthenticatorcode_Internalname, StringUtil.BoolToStr( AV28showAuthenticatorCode), "", "Show Authenticator Code", chkavShowauthenticatorcode.Visible, chkavShowauthenticatorcode.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(106, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,106);\"");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -541,8 +731,8 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 58,'',false,'',0)\"";
-            GxWebStd.gx_single_line_edit( context, edtavBase32string_Internalname, StringUtil.RTrim( AV27base32String), StringUtil.RTrim( context.localUtil.Format( AV27base32String, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,58);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavBase32string_Jsonclick, 0, "Attribute", "", "", "", "", edtavBase32string_Visible, edtavBase32string_Enabled, 0, "text", "", 80, "chr", 1, "row", 120, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 111,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavBase32string_Internalname, StringUtil.RTrim( AV27base32String), StringUtil.RTrim( context.localUtil.Format( AV27base32String, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,111);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavBase32string_Jsonclick, 0, "Attribute", "", "", "", "", edtavBase32string_Visible, edtavBase32string_Enabled, 0, "text", "", 80, "chr", 1, "row", 120, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -557,9 +747,9 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_label_element( context, cmbavMnemoniclanguage_Internalname, "Select you Language", "col-sm-3 AttributeLabel", 1, true, "");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 63,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 116,'',false,'',0)\"";
             /* ComboBox */
-            GxWebStd.gx_combobox_ctrl1( context, cmbavMnemoniclanguage, cmbavMnemoniclanguage_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV12mnemonicLanguage), 4, 0)), 1, cmbavMnemoniclanguage_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavMnemoniclanguage.Visible, cmbavMnemoniclanguage.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,63);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_combobox_ctrl1( context, cmbavMnemoniclanguage, cmbavMnemoniclanguage_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV12mnemonicLanguage), 4, 0)), 1, cmbavMnemoniclanguage_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavMnemoniclanguage.Visible, cmbavMnemoniclanguage.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,116);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
             cmbavMnemoniclanguage.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV12mnemonicLanguage), 4, 0));
             AssignProp("", false, cmbavMnemoniclanguage_Internalname, "Values", (string)(cmbavMnemoniclanguage.ToJavascriptSource()), true);
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -576,9 +766,9 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_label_element( context, cmbavMnemonicnumberwords_Internalname, "Number of Mnemonic Words", "col-sm-3 AttributeLabel", 1, true, "");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 68,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 121,'',false,'',0)\"";
             /* ComboBox */
-            GxWebStd.gx_combobox_ctrl1( context, cmbavMnemonicnumberwords, cmbavMnemonicnumberwords_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV13mnemonicNumberWords), 4, 0)), 1, cmbavMnemonicnumberwords_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavMnemonicnumberwords.Visible, cmbavMnemonicnumberwords.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,68);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_combobox_ctrl1( context, cmbavMnemonicnumberwords, cmbavMnemonicnumberwords_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV13mnemonicNumberWords), 4, 0)), 1, cmbavMnemonicnumberwords_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavMnemonicnumberwords.Visible, cmbavMnemonicnumberwords.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,121);\"", "", true, 0, "HLP_Wallet/CreateWallet.htm");
             cmbavMnemonicnumberwords.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV13mnemonicNumberWords), 4, 0));
             AssignProp("", false, cmbavMnemonicnumberwords_Internalname, "Values", (string)(cmbavMnemonicnumberwords.ToJavascriptSource()), true);
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -596,12 +786,12 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Multiple line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 73,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 126,'',false,'',0)\"";
             ClassString = "AttSubTitle";
             StyleString = "";
             ClassString = "AttSubTitle";
             StyleString = "";
-            GxWebStd.gx_html_textarea( context, edtavMnemonictext_Internalname, AV14MnemonicText, "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,73);\"", 0, edtavMnemonictext_Visible, edtavMnemonictext_Enabled, 0, 80, "chr", 10, "row", 0, StyleString, ClassString, "", "", "2097152", -1, 0, "", "", -1, true, "", "'"+""+"'"+",false,"+"'"+""+"'", 0, "", "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_html_textarea( context, edtavMnemonictext_Internalname, AV14MnemonicText, "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,126);\"", 0, edtavMnemonictext_Visible, edtavMnemonictext_Enabled, 0, 80, "chr", 10, "row", 0, StyleString, ClassString, "", "", "2097152", -1, 0, "", "", -1, true, "", "'"+""+"'"+",false,"+"'"+""+"'", 0, "", "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -618,14 +808,14 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 79,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 132,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttCreatewallet_Internalname, "", "Create Wallet", bttCreatewallet_Jsonclick, 5, "Create Wallet", "", StyleString, ClassString, bttCreatewallet_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'CREATE WALLET\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "end", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 81,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 134,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttCancel_Internalname, "", "Cancel and close", bttCancel_Jsonclick, 5, "Cancel and close", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'CANCEL AND CLOSE\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/CreateWallet.htm");
@@ -700,51 +890,89 @@ namespace GeneXus.Programs.wallet {
                               /* Execute user event: Start */
                               E110K2 ();
                            }
-                           else if ( StringUtil.StrCmp(sEvt, "VKEYSTORAGE.CONTROLVALUECHANGED") == 0 )
+                           else if ( StringUtil.StrCmp(sEvt, "VNETWORKTYPE.CONTROLVALUECHANGED") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               E120K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "VRUBYEMULATOR.CONTROLVALUECHANGED") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              E130K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "VTREZOREMULATOR.CONTROLVALUECHANGED") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              E140K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "VJADEEMULATOR.CONTROLVALUECHANGED") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              E150K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "VKEYSTORAGE.CONTROLVALUECHANGED") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              E160K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'FIND RUBY'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Find Ruby' */
-                              E130K2 ();
+                              E170K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "'FIND TREZOR'") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              /* Execute user event: 'Find Trezor' */
+                              E180K2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "'FIND JADE'") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              /* Execute user event: 'Find Jade' */
+                              E190K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "VMNEMONICNUMBERWORDS.CONTROLVALUECHANGED") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
-                              E140K2 ();
+                              E200K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'CREATE WALLET'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Create Wallet' */
-                              E150K2 ();
+                              E210K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'CANCEL AND CLOSE'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Cancel and close' */
-                              E160K2 ();
+                              E220K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "VAUTHENTICATOR.CONTROLVALUECHANGED") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
-                              E170K2 ();
+                              E230K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "LOAD") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: Load */
-                              E180K2 ();
+                              E240K2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "ENTER") == 0 )
                            {
@@ -866,6 +1094,56 @@ namespace GeneXus.Programs.wallet {
             cmbavRubydevice.CurrentValue = StringUtil.RTrim( AV37rubyDevice);
             AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
          }
+         if ( cmbavTrezordevice.ItemCount > 0 )
+         {
+            AV40trezorDevice = cmbavTrezordevice.getValidValue(AV40trezorDevice);
+            AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+            AssignProp("", false, cmbavTrezordevice_Internalname, "Values", cmbavTrezordevice.ToJavascriptSource(), true);
+         }
+         if ( cmbavTrezorwallettype.ItemCount > 0 )
+         {
+            AV43trezorWalletType = cmbavTrezorwallettype.getValidValue(AV43trezorWalletType);
+            AssignAttri("", false, "AV43trezorWalletType", AV43trezorWalletType);
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavTrezorwallettype.CurrentValue = StringUtil.RTrim( AV43trezorWalletType);
+            AssignProp("", false, cmbavTrezorwallettype_Internalname, "Values", cmbavTrezorwallettype.ToJavascriptSource(), true);
+         }
+         if ( cmbavJadedevice.ItemCount > 0 )
+         {
+            AV50jadeDevice = cmbavJadedevice.getValidValue(AV50jadeDevice);
+            AssignAttri("", false, "AV50jadeDevice", AV50jadeDevice);
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+            AssignProp("", false, cmbavJadedevice_Internalname, "Values", cmbavJadedevice.ToJavascriptSource(), true);
+         }
+         if ( cmbavJadewallettype.ItemCount > 0 )
+         {
+            AV56jadeWalletType = cmbavJadewallettype.getValidValue(AV56jadeWalletType);
+            AssignAttri("", false, "AV56jadeWalletType", AV56jadeWalletType);
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavJadewallettype.CurrentValue = StringUtil.RTrim( AV56jadeWalletType);
+            AssignProp("", false, cmbavJadewallettype_Internalname, "Values", cmbavJadewallettype.ToJavascriptSource(), true);
+         }
+         if ( cmbavJadeoraclemode.ItemCount > 0 )
+         {
+            AV53jadeOracleMode = cmbavJadeoraclemode.getValidValue(AV53jadeOracleMode);
+            AssignAttri("", false, "AV53jadeOracleMode", AV53jadeOracleMode);
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavJadeoraclemode.CurrentValue = StringUtil.RTrim( AV53jadeOracleMode);
+            AssignProp("", false, cmbavJadeoraclemode_Internalname, "Values", cmbavJadeoraclemode.ToJavascriptSource(), true);
+         }
          AV23authenticator = StringUtil.StrToBool( StringUtil.BoolToStr( AV23authenticator));
          AssignAttri("", false, "AV23authenticator", AV23authenticator);
          AV28showAuthenticatorCode = StringUtil.StrToBool( StringUtil.BoolToStr( AV28showAuthenticatorCode));
@@ -921,7 +1199,7 @@ namespace GeneXus.Programs.wallet {
          if ( ! context.WillRedirect( ) && ( context.nUserReturn != 1 ) )
          {
             /* Execute user event: Load */
-            E180K2 ();
+            E240K2 ();
             WB0K0( ) ;
          }
       }
@@ -964,6 +1242,27 @@ namespace GeneXus.Programs.wallet {
             cmbavRubydevice.CurrentValue = cgiGet( cmbavRubydevice_Internalname);
             AV37rubyDevice = cgiGet( cmbavRubydevice_Internalname);
             AssignAttri("", false, "AV37rubyDevice", AV37rubyDevice);
+            AV46rubyEmulator = cgiGet( edtavRubyemulator_Internalname);
+            AssignAttri("", false, "AV46rubyEmulator", AV46rubyEmulator);
+            cmbavTrezordevice.CurrentValue = cgiGet( cmbavTrezordevice_Internalname);
+            AV40trezorDevice = cgiGet( cmbavTrezordevice_Internalname);
+            AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
+            AV44trezorEmulator = cgiGet( edtavTrezoremulator_Internalname);
+            AssignAttri("", false, "AV44trezorEmulator", AV44trezorEmulator);
+            cmbavTrezorwallettype.CurrentValue = cgiGet( cmbavTrezorwallettype_Internalname);
+            AV43trezorWalletType = cgiGet( cmbavTrezorwallettype_Internalname);
+            AssignAttri("", false, "AV43trezorWalletType", AV43trezorWalletType);
+            cmbavJadedevice.CurrentValue = cgiGet( cmbavJadedevice_Internalname);
+            AV50jadeDevice = cgiGet( cmbavJadedevice_Internalname);
+            AssignAttri("", false, "AV50jadeDevice", AV50jadeDevice);
+            AV51jadeEmulator = cgiGet( edtavJadeemulator_Internalname);
+            AssignAttri("", false, "AV51jadeEmulator", AV51jadeEmulator);
+            cmbavJadewallettype.CurrentValue = cgiGet( cmbavJadewallettype_Internalname);
+            AV56jadeWalletType = cgiGet( cmbavJadewallettype_Internalname);
+            AssignAttri("", false, "AV56jadeWalletType", AV56jadeWalletType);
+            cmbavJadeoraclemode.CurrentValue = cgiGet( cmbavJadeoraclemode_Internalname);
+            AV53jadeOracleMode = cgiGet( cmbavJadeoraclemode_Internalname);
+            AssignAttri("", false, "AV53jadeOracleMode", AV53jadeOracleMode);
             AV16newPass = cgiGet( edtavNewpass_Internalname);
             AssignAttri("", false, "AV16newPass", AV16newPass);
             AV17newPassConfirm = cgiGet( edtavNewpassconfirm_Internalname);
@@ -1018,12 +1317,88 @@ namespace GeneXus.Programs.wallet {
          AssignProp("", false, edtavBase32string_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavBase32string_Visible), 5, 0), true);
          AV36keyStorage = "Software";
          AssignAttri("", false, "AV36keyStorage", AV36keyStorage);
+         AV46rubyEmulator = "127.0.0.1:30121";
+         AssignAttri("", false, "AV46rubyEmulator", AV46rubyEmulator);
+         AV44trezorEmulator = "127.0.0.1:21328";
+         AssignAttri("", false, "AV44trezorEmulator", AV44trezorEmulator);
+         AV51jadeEmulator = "127.0.0.1:30160";
+         AssignAttri("", false, "AV51jadeEmulator", AV51jadeEmulator);
          /* Execute user subroutine: 'SHOW KEY STORAGE' */
          S112 ();
          if (returnInSub) return;
       }
 
       protected void E120K2( )
+      {
+         /* Networktype_Controlvaluechanged Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'SHOW KEY STORAGE' */
+         S112 ();
+         if (returnInSub) return;
+         if ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 )
+         {
+            /* Execute user subroutine: 'FIND RUBY' */
+            S122 ();
+            if (returnInSub) return;
+         }
+         if ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 )
+         {
+            /* Execute user subroutine: 'FIND TREZOR' */
+            S132 ();
+            if (returnInSub) return;
+         }
+         if ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 )
+         {
+            /* Execute user subroutine: 'FIND JADE' */
+            S142 ();
+            if (returnInSub) return;
+         }
+         /*  Sending Event outputs  */
+         cmbavRubydevice.CurrentValue = StringUtil.RTrim( AV37rubyDevice);
+         AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
+         cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+         AssignProp("", false, cmbavTrezordevice_Internalname, "Values", cmbavTrezordevice.ToJavascriptSource(), true);
+         cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+         AssignProp("", false, cmbavJadedevice_Internalname, "Values", cmbavJadedevice.ToJavascriptSource(), true);
+      }
+
+      protected void E130K2( )
+      {
+         /* Rubyemulator_Controlvaluechanged Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND RUBY' */
+         S122 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavRubydevice.CurrentValue = StringUtil.RTrim( AV37rubyDevice);
+         AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
+      }
+
+      protected void E140K2( )
+      {
+         /* Trezoremulator_Controlvaluechanged Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND TREZOR' */
+         S132 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+         AssignProp("", false, cmbavTrezordevice_Internalname, "Values", cmbavTrezordevice.ToJavascriptSource(), true);
+      }
+
+      protected void E150K2( )
+      {
+         /* Jadeemulator_Controlvaluechanged Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND JADE' */
+         S142 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+         AssignProp("", false, cmbavJadedevice_Internalname, "Values", cmbavJadedevice.ToJavascriptSource(), true);
+      }
+
+      protected void E160K2( )
       {
          /* Keystorage_Controlvaluechanged Routine */
          returnInSub = false;
@@ -1036,12 +1411,40 @@ namespace GeneXus.Programs.wallet {
             S122 ();
             if (returnInSub) return;
          }
+         if ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 )
+         {
+            /* Execute user subroutine: 'TREZOR TYPES' */
+            S152 ();
+            if (returnInSub) return;
+            /* Execute user subroutine: 'FIND TREZOR' */
+            S132 ();
+            if (returnInSub) return;
+         }
+         if ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 )
+         {
+            /* Execute user subroutine: 'JADE TYPES' */
+            S162 ();
+            if (returnInSub) return;
+            /* Execute user subroutine: 'FIND JADE' */
+            S142 ();
+            if (returnInSub) return;
+         }
          /*  Sending Event outputs  */
          cmbavRubydevice.CurrentValue = StringUtil.RTrim( AV37rubyDevice);
          AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
+         cmbavTrezorwallettype.CurrentValue = StringUtil.RTrim( AV43trezorWalletType);
+         AssignProp("", false, cmbavTrezorwallettype_Internalname, "Values", cmbavTrezorwallettype.ToJavascriptSource(), true);
+         cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+         AssignProp("", false, cmbavTrezordevice_Internalname, "Values", cmbavTrezordevice.ToJavascriptSource(), true);
+         cmbavJadewallettype.CurrentValue = StringUtil.RTrim( AV56jadeWalletType);
+         AssignProp("", false, cmbavJadewallettype_Internalname, "Values", cmbavJadewallettype.ToJavascriptSource(), true);
+         cmbavJadeoraclemode.CurrentValue = StringUtil.RTrim( AV53jadeOracleMode);
+         AssignProp("", false, cmbavJadeoraclemode_Internalname, "Values", cmbavJadeoraclemode.ToJavascriptSource(), true);
+         cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+         AssignProp("", false, cmbavJadedevice_Internalname, "Values", cmbavJadedevice.ToJavascriptSource(), true);
       }
 
-      protected void E130K2( )
+      protected void E170K2( )
       {
          /* 'Find Ruby' Routine */
          returnInSub = false;
@@ -1053,11 +1456,61 @@ namespace GeneXus.Programs.wallet {
          AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
       }
 
+      protected void E180K2( )
+      {
+         /* 'Find Trezor' Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND TREZOR' */
+         S132 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavTrezordevice.CurrentValue = StringUtil.RTrim( AV40trezorDevice);
+         AssignProp("", false, cmbavTrezordevice_Internalname, "Values", cmbavTrezordevice.ToJavascriptSource(), true);
+      }
+
+      protected void E190K2( )
+      {
+         /* 'Find Jade' Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND JADE' */
+         S142 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavJadedevice.CurrentValue = StringUtil.RTrim( AV50jadeDevice);
+         AssignProp("", false, cmbavJadedevice_Internalname, "Values", cmbavJadedevice.ToJavascriptSource(), true);
+      }
+
       protected void S112( )
       {
          /* 'SHOW KEY STORAGE' Routine */
          returnInSub = false;
-         if ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 )
+         edtavRubyemulator_Visible = 0;
+         AssignProp("", false, edtavRubyemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavRubyemulator_Visible), 5, 0), true);
+         edtavTrezoremulator_Visible = 0;
+         AssignProp("", false, edtavTrezoremulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavTrezoremulator_Visible), 5, 0), true);
+         cmbavTrezordevice.Visible = 0;
+         AssignProp("", false, cmbavTrezordevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavTrezordevice.Visible), 5, 0), true);
+         cmbavTrezorwallettype.Visible = 0;
+         AssignProp("", false, cmbavTrezorwallettype_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavTrezorwallettype.Visible), 5, 0), true);
+         bttFindtrezor_Visible = 0;
+         AssignProp("", false, bttFindtrezor_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindtrezor_Visible), 5, 0), true);
+         lblTrezorhelp_Visible = 0;
+         AssignProp("", false, lblTrezorhelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblTrezorhelp_Visible), 5, 0), true);
+         edtavJadeemulator_Visible = 0;
+         AssignProp("", false, edtavJadeemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavJadeemulator_Visible), 5, 0), true);
+         cmbavJadedevice.Visible = 0;
+         AssignProp("", false, cmbavJadedevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadedevice.Visible), 5, 0), true);
+         cmbavJadewallettype.Visible = 0;
+         AssignProp("", false, cmbavJadewallettype_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadewallettype.Visible), 5, 0), true);
+         cmbavJadeoraclemode.Visible = 0;
+         AssignProp("", false, cmbavJadeoraclemode_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadeoraclemode.Visible), 5, 0), true);
+         bttFindjade_Visible = 0;
+         AssignProp("", false, bttFindjade_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindjade_Visible), 5, 0), true);
+         lblJadehelp_Visible = 0;
+         AssignProp("", false, lblJadehelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblJadehelp_Visible), 5, 0), true);
+         lblJadeoraclewarning_Visible = 0;
+         AssignProp("", false, lblJadeoraclewarning_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblJadeoraclewarning_Visible), 5, 0), true);
+         if ( ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 ) )
          {
             cmbavMnemoniclanguage.Visible = 0;
             AssignProp("", false, cmbavMnemoniclanguage_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavMnemoniclanguage.Visible), 5, 0), true);
@@ -1067,12 +1520,65 @@ namespace GeneXus.Programs.wallet {
             AssignProp("", false, edtavMnemonictext_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavMnemonictext_Visible), 5, 0), true);
             lblTxt1_Visible = 0;
             AssignProp("", false, lblTxt1_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblTxt1_Visible), 5, 0), true);
-            cmbavRubydevice.Visible = 1;
+            cmbavRubydevice.Visible = 0;
             AssignProp("", false, cmbavRubydevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavRubydevice.Visible), 5, 0), true);
-            bttFindruby_Visible = 1;
+            bttFindruby_Visible = 0;
             AssignProp("", false, bttFindruby_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindruby_Visible), 5, 0), true);
-            lblRubyhelp_Visible = 1;
+            lblRubyhelp_Visible = 0;
             AssignProp("", false, lblRubyhelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhelp_Visible), 5, 0), true);
+            if ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 )
+            {
+               cmbavRubydevice.Visible = 1;
+               AssignProp("", false, cmbavRubydevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavRubydevice.Visible), 5, 0), true);
+               bttFindruby_Visible = 1;
+               AssignProp("", false, bttFindruby_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindruby_Visible), 5, 0), true);
+               lblRubyhelp_Visible = 1;
+               AssignProp("", false, lblRubyhelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhelp_Visible), 5, 0), true);
+               if ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 )
+               {
+                  edtavRubyemulator_Visible = 1;
+                  AssignProp("", false, edtavRubyemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavRubyemulator_Visible), 5, 0), true);
+               }
+            }
+            if ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 )
+            {
+               cmbavTrezordevice.Visible = 1;
+               AssignProp("", false, cmbavTrezordevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavTrezordevice.Visible), 5, 0), true);
+               cmbavTrezorwallettype.Visible = 1;
+               AssignProp("", false, cmbavTrezorwallettype_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavTrezorwallettype.Visible), 5, 0), true);
+               bttFindtrezor_Visible = 1;
+               AssignProp("", false, bttFindtrezor_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindtrezor_Visible), 5, 0), true);
+               lblTrezorhelp_Visible = 1;
+               AssignProp("", false, lblTrezorhelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblTrezorhelp_Visible), 5, 0), true);
+               if ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 )
+               {
+                  edtavTrezoremulator_Visible = 1;
+                  AssignProp("", false, edtavTrezoremulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavTrezoremulator_Visible), 5, 0), true);
+               }
+            }
+            if ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 )
+            {
+               cmbavJadedevice.Visible = 1;
+               AssignProp("", false, cmbavJadedevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadedevice.Visible), 5, 0), true);
+               cmbavJadewallettype.Visible = 1;
+               AssignProp("", false, cmbavJadewallettype_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadewallettype.Visible), 5, 0), true);
+               cmbavJadeoraclemode.Visible = 1;
+               AssignProp("", false, cmbavJadeoraclemode_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavJadeoraclemode.Visible), 5, 0), true);
+               bttFindjade_Visible = 1;
+               AssignProp("", false, bttFindjade_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttFindjade_Visible), 5, 0), true);
+               lblJadehelp_Visible = 1;
+               AssignProp("", false, lblJadehelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblJadehelp_Visible), 5, 0), true);
+               if ( StringUtil.StrCmp(StringUtil.Trim( AV53jadeOracleMode), "wallet") == 0 )
+               {
+                  lblJadeoraclewarning_Visible = 1;
+                  AssignProp("", false, lblJadeoraclewarning_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblJadeoraclewarning_Visible), 5, 0), true);
+               }
+               if ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 )
+               {
+                  edtavJadeemulator_Visible = 1;
+                  AssignProp("", false, edtavJadeemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavJadeemulator_Visible), 5, 0), true);
+               }
+            }
             bttCreatewallet_Visible = 1;
             AssignProp("", false, bttCreatewallet_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttCreatewallet_Visible), 5, 0), true);
          }
@@ -1104,6 +1610,162 @@ namespace GeneXus.Programs.wallet {
          }
       }
 
+      protected void S152( )
+      {
+         /* 'TREZOR TYPES' Routine */
+         returnInSub = false;
+         cmbavTrezorwallettype.removeAllItems();
+         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavTrezorwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavTrezorwallettype.addItem("BIP49", "BIP49 (Segwit P2SH)", 0);
+         cmbavTrezorwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV43trezorWalletType)) )
+         {
+            AV43trezorWalletType = "BIP86";
+            AssignAttri("", false, "AV43trezorWalletType", AV43trezorWalletType);
+         }
+      }
+
+      protected void S162( )
+      {
+         /* 'JADE TYPES' Routine */
+         returnInSub = false;
+         cmbavJadewallettype.removeAllItems();
+         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavJadewallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavJadewallettype.addItem("BIP49", "BIP49 (Segwit P2SH)", 0);
+         cmbavJadewallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV56jadeWalletType)) )
+         {
+            AV56jadeWalletType = "BIP86";
+            AssignAttri("", false, "AV56jadeWalletType", AV56jadeWalletType);
+         }
+         cmbavJadeoraclemode.removeAllItems();
+         cmbavJadeoraclemode.addItem("blockstream", "Blockstream's PIN oracle (needs internet; the Jade as it is)", 0);
+         cmbavJadeoraclemode.addItem("wallet", "The PIN oracle of this wallet (no internet; the Jade must be reset first)", 0);
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV53jadeOracleMode)) )
+         {
+            AV53jadeOracleMode = "blockstream";
+            AssignAttri("", false, "AV53jadeOracleMode", AV53jadeOracleMode);
+         }
+      }
+
+      protected void S142( )
+      {
+         /* 'FIND JADE' Routine */
+         returnInSub = false;
+         cmbavJadedevice.removeAllItems();
+         AV49found = 0;
+         AV55jadeResult.FromJSonString(AV54jadeProcessor.finddevices(), null);
+         AV52jadeError = StringUtil.Trim( AV55jadeResult.gxTpr_Error);
+         AV35i = 1;
+         while ( AV35i <= AV55jadeResult.gxTpr_Devices.Count )
+         {
+            cmbavJadedevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device), StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Version)+" on "+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_State)+")", 0);
+            if ( AV49found == 0 )
+            {
+               AV48firstDevice = StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device);
+               AssignAttri("", false, "AV48firstDevice", AV48firstDevice);
+            }
+            AV49found = (short)(AV49found+1);
+            AV35i = (short)(AV35i+1);
+         }
+         if ( ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 ) && ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV51jadeEmulator))) )
+         {
+            AV55jadeResult.FromJSonString(AV54jadeProcessor.findemulators(StringUtil.Trim( AV51jadeEmulator)), null);
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV52jadeError)) )
+            {
+               AV52jadeError = StringUtil.Trim( AV55jadeResult.gxTpr_Error);
+            }
+            AV35i = 1;
+            while ( AV35i <= AV55jadeResult.gxTpr_Devices.Count )
+            {
+               cmbavJadedevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device), StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Version)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_State)+")", 0);
+               if ( AV49found == 0 )
+               {
+                  AV48firstDevice = StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV55jadeResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device);
+                  AssignAttri("", false, "AV48firstDevice", AV48firstDevice);
+               }
+               AV49found = (short)(AV49found+1);
+               AV35i = (short)(AV35i+1);
+            }
+         }
+         if ( AV49found == 0 )
+         {
+            AV50jadeDevice = "";
+            AssignAttri("", false, "AV50jadeDevice", AV50jadeDevice);
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV52jadeError)) )
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Jade found",(string)"Connect the Jade by USB (close Blockstream Green if it is open) and press Find Jade"}, true);
+            }
+            else
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Jade found",(string)AV52jadeError}, true);
+            }
+         }
+         else
+         {
+            AV50jadeDevice = AV48firstDevice;
+            AssignAttri("", false, "AV50jadeDevice", AV50jadeDevice);
+         }
+      }
+
+      protected void S132( )
+      {
+         /* 'FIND TREZOR' Routine */
+         returnInSub = false;
+         cmbavTrezordevice.removeAllItems();
+         AV49found = 0;
+         AV42trezorResult.FromJSonString(AV41trezorProcessor.finddevices(), null);
+         AV45trezorError = StringUtil.Trim( AV42trezorResult.gxTpr_Error);
+         AV35i = 1;
+         while ( AV35i <= AV42trezorResult.gxTpr_Devices.Count )
+         {
+            cmbavTrezordevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device), StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Version)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_State)+")", 0);
+            if ( AV49found == 0 )
+            {
+               AV48firstDevice = StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device);
+               AssignAttri("", false, "AV48firstDevice", AV48firstDevice);
+            }
+            AV49found = (short)(AV49found+1);
+            AV35i = (short)(AV35i+1);
+         }
+         if ( ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 ) && ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV44trezorEmulator))) )
+         {
+            AV42trezorResult.FromJSonString(AV41trezorProcessor.findemulators(StringUtil.Trim( AV44trezorEmulator)), null);
+            AV35i = 1;
+            while ( AV35i <= AV42trezorResult.gxTpr_Devices.Count )
+            {
+               cmbavTrezordevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device), StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Version)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_State)+")", 0);
+               if ( AV49found == 0 )
+               {
+                  AV48firstDevice = StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV42trezorResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device);
+                  AssignAttri("", false, "AV48firstDevice", AV48firstDevice);
+               }
+               AV49found = (short)(AV49found+1);
+               AV35i = (short)(AV35i+1);
+            }
+         }
+         if ( AV49found == 0 )
+         {
+            AV40trezorDevice = "";
+            AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV45trezorError)) )
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Trezor found",(string)"Connect the Trezor, open Trezor Suite (or the Trezor Bridge) and press Find Trezor"}, true);
+            }
+            else
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Trezor found",(string)AV45trezorError}, true);
+            }
+         }
+         else
+         {
+            AV40trezorDevice = AV48firstDevice;
+            AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
+         }
+      }
+
       protected void S122( )
       {
          /* 'FIND RUBY' Routine */
@@ -1116,12 +1778,24 @@ namespace GeneXus.Programs.wallet {
             cmbavRubydevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV39rubyResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device), "Ruby on "+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV39rubyResult.gxTpr_Devices.Item(AV35i)).gxTpr_Device)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV39rubyResult.gxTpr_Devices.Item(AV35i)).gxTpr_State)+")", 0);
             AV35i = (short)(AV35i+1);
          }
-         cmbavRubydevice.addItem("tcp:127.0.0.1:30121", "Ruby emulator (tcp:127.0.0.1:30121)", 0);
+         AV47emulatorDevice = "";
+         if ( ( StringUtil.StrCmp(AV15networkType, "RegTest") == 0 ) && ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV46rubyEmulator))) )
+         {
+            AV47emulatorDevice = "tcp:" + StringUtil.Trim( AV46rubyEmulator);
+            cmbavRubydevice.addItem(AV47emulatorDevice, "Ruby emulator ("+AV47emulatorDevice+")", 0);
+         }
          if ( AV39rubyResult.gxTpr_Devices.Count == 0 )
          {
-            AV37rubyDevice = "tcp:127.0.0.1:30121";
+            AV37rubyDevice = AV47emulatorDevice;
             AssignAttri("", false, "AV37rubyDevice", AV37rubyDevice);
-            this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect Ruby and press Find Ruby, or use the emulator"}, true);
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV47emulatorDevice)) )
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect Ruby and press Find Ruby"}, true);
+            }
+            else
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect Ruby and press Find Ruby, or use the emulator"}, true);
+            }
          }
          else
          {
@@ -1130,7 +1804,7 @@ namespace GeneXus.Programs.wallet {
          }
       }
 
-      protected void E140K2( )
+      protected void E200K2( )
       {
          /* Mnemonicnumberwords_Controlvaluechanged Routine */
          returnInSub = false;
@@ -1154,7 +1828,7 @@ namespace GeneXus.Programs.wallet {
          /*  Sending Event outputs  */
       }
 
-      protected void E150K2( )
+      protected void E210K2( )
       {
          /* 'Create Wallet' Routine */
          returnInSub = false;
@@ -1182,11 +1856,26 @@ namespace GeneXus.Programs.wallet {
                   }
                   else
                   {
-                     if ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 )
+                     if ( ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 ) )
                      {
-                        /* Execute user subroutine: 'CREATE RUBY WALLET' */
-                        S132 ();
-                        if (returnInSub) return;
+                        if ( StringUtil.StrCmp(AV36keyStorage, "Ruby") == 0 )
+                        {
+                           /* Execute user subroutine: 'CREATE RUBY WALLET' */
+                           S172 ();
+                           if (returnInSub) return;
+                        }
+                        if ( StringUtil.StrCmp(AV36keyStorage, "Trezor") == 0 )
+                        {
+                           /* Execute user subroutine: 'CREATE TREZOR WALLET' */
+                           S182 ();
+                           if (returnInSub) return;
+                        }
+                        if ( StringUtil.StrCmp(AV36keyStorage, "Jade") == 0 )
+                        {
+                           /* Execute user subroutine: 'CREATE JADE WALLET' */
+                           S192 ();
+                           if (returnInSub) return;
+                        }
                         if ( AV34created )
                         {
                            context.setWebReturnParms(new Object[] {});
@@ -1242,7 +1931,7 @@ namespace GeneXus.Programs.wallet {
          /*  Sending Event outputs  */
       }
 
-      protected void S132( )
+      protected void S172( )
       {
          /* 'CREATE RUBY WALLET' Routine */
          returnInSub = false;
@@ -1281,7 +1970,85 @@ namespace GeneXus.Programs.wallet {
          }
       }
 
-      protected void E160K2( )
+      protected void S182( )
+      {
+         /* 'CREATE TREZOR WALLET' Routine */
+         returnInSub = false;
+         AV34created = false;
+         AssignAttri("", false, "AV34created", AV34created);
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV16newPass)) )
+         {
+            GX_msglist.addItem("The password is mandatory for a Trezor wallet: it protects the wallet file");
+         }
+         else
+         {
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV40trezorDevice)) )
+            {
+               GX_msglist.addItem("Please choose the Trezor (press Find Trezor)");
+            }
+            else
+            {
+               AV33authenticatorBase32 = "";
+               if ( AV23authenticator )
+               {
+                  AV33authenticatorBase32 = StringUtil.Trim( AV27base32String);
+               }
+               GXt_char1 = AV7error;
+               new GeneXus.Programs.wallet.createtrezorwallet(context ).execute(  AV20walletName,  AV15networkType,  AV43trezorWalletType,  AV40trezorDevice,  AV16newPass,  AV33authenticatorBase32, out  GXt_char1) ;
+               AV7error = GXt_char1;
+               if ( String.IsNullOrEmpty(StringUtil.RTrim( AV7error)) )
+               {
+                  AV34created = true;
+                  AssignAttri("", false, "AV34created", AV34created);
+               }
+               else
+               {
+                  GX_msglist.addItem(AV7error);
+               }
+            }
+         }
+      }
+
+      protected void S192( )
+      {
+         /* 'CREATE JADE WALLET' Routine */
+         returnInSub = false;
+         AV34created = false;
+         AssignAttri("", false, "AV34created", AV34created);
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV16newPass)) )
+         {
+            GX_msglist.addItem("The password is mandatory for a Jade wallet: it protects the wallet file, its utility keys and its oracle");
+         }
+         else
+         {
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV50jadeDevice)) )
+            {
+               GX_msglist.addItem("Please choose the Jade (press Find Jade)");
+            }
+            else
+            {
+               AV33authenticatorBase32 = "";
+               if ( AV23authenticator )
+               {
+                  AV33authenticatorBase32 = StringUtil.Trim( AV27base32String);
+               }
+               GXt_char1 = AV7error;
+               new GeneXus.Programs.wallet.createjadewallet(context ).execute(  AV20walletName,  AV15networkType,  AV56jadeWalletType,  AV50jadeDevice,  AV53jadeOracleMode,  AV16newPass,  AV33authenticatorBase32, out  GXt_char1) ;
+               AV7error = GXt_char1;
+               if ( String.IsNullOrEmpty(StringUtil.RTrim( AV7error)) )
+               {
+                  AV34created = true;
+                  AssignAttri("", false, "AV34created", AV34created);
+               }
+               else
+               {
+                  GX_msglist.addItem(AV7error);
+               }
+            }
+         }
+      }
+
+      protected void E220K2( )
       {
          /* 'Cancel and close' Routine */
          returnInSub = false;
@@ -1293,7 +2060,7 @@ namespace GeneXus.Programs.wallet {
          if (true) return;
       }
 
-      protected void E170K2( )
+      protected void E230K2( )
       {
          /* Authenticator_Controlvaluechanged Routine */
          returnInSub = false;
@@ -1310,10 +2077,10 @@ namespace GeneXus.Programs.wallet {
                AV7error = GXt_char1;
                AV25SetupCode = AV26TwoFactorAuthenticator.generatesetupcode("Distributed Cryptography", AV20walletName, StringUtil.Trim( AV27base32String), true, 3);
                AV24qrcode = AV25SetupCode.gxTpr_Qrcodesetupimageurl;
-               AssignProp("", false, imgavQrcode_Internalname, "Bitmap", (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV40Qrcode_GXI : context.convertURL( context.PathToRelativeUrl( AV24qrcode))), true);
+               AssignProp("", false, imgavQrcode_Internalname, "Bitmap", (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV57Qrcode_GXI : context.convertURL( context.PathToRelativeUrl( AV24qrcode))), true);
                AssignProp("", false, imgavQrcode_Internalname, "SrcSet", context.GetImageSrcSet( AV24qrcode), true);
-               AV40Qrcode_GXI = GXDbFile.PathToUrl( AV25SetupCode.gxTpr_Qrcodesetupimageurl, context);
-               AssignProp("", false, imgavQrcode_Internalname, "Bitmap", (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV40Qrcode_GXI : context.convertURL( context.PathToRelativeUrl( AV24qrcode))), true);
+               AV57Qrcode_GXI = GXDbFile.PathToUrl( AV25SetupCode.gxTpr_Qrcodesetupimageurl, context);
+               AssignProp("", false, imgavQrcode_Internalname, "Bitmap", (String.IsNullOrEmpty(StringUtil.RTrim( AV24qrcode)) ? AV57Qrcode_GXI : context.convertURL( context.PathToRelativeUrl( AV24qrcode))), true);
                AssignProp("", false, imgavQrcode_Internalname, "SrcSet", context.GetImageSrcSet( AV24qrcode), true);
                imgavQrcode_Visible = 1;
                AssignProp("", false, imgavQrcode_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(imgavQrcode_Visible), 5, 0), true);
@@ -1344,7 +2111,7 @@ namespace GeneXus.Programs.wallet {
       {
       }
 
-      protected void E180K2( )
+      protected void E240K2( )
       {
          /* Load Routine */
          returnInSub = false;
@@ -1389,7 +2156,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261123856992", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309204613", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1405,7 +2172,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/createwallet.js", "?20261123856993", false, true, false);
+         context.AddJavascriptSource("wallet/createwallet.js", "?202611309204613", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -1425,12 +2192,63 @@ namespace GeneXus.Programs.wallet {
          radavKeystorage.WebTags = "";
          radavKeystorage.addItem("Software", "Software (the password protects the keys)", 0);
          radavKeystorage.addItem("Ruby", "Ruby hardware key", 0);
+         radavKeystorage.addItem("Trezor", "Trezor hardware wallet", 0);
+         radavKeystorage.addItem("Jade", "Jade hardware wallet (Blockstream)", 0);
          cmbavRubydevice.Name = "vRUBYDEVICE";
          cmbavRubydevice.WebTags = "";
          if ( cmbavRubydevice.ItemCount > 0 )
          {
             AV37rubyDevice = cmbavRubydevice.getValidValue(AV37rubyDevice);
             AssignAttri("", false, "AV37rubyDevice", AV37rubyDevice);
+         }
+         cmbavTrezordevice.Name = "vTREZORDEVICE";
+         cmbavTrezordevice.WebTags = "";
+         if ( cmbavTrezordevice.ItemCount > 0 )
+         {
+            AV40trezorDevice = cmbavTrezordevice.getValidValue(AV40trezorDevice);
+            AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
+         }
+         cmbavTrezorwallettype.Name = "vTREZORWALLETTYPE";
+         cmbavTrezorwallettype.WebTags = "";
+         cmbavTrezorwallettype.addItem("SelectWalletType", "Select Wallet Type", 0);
+         cmbavTrezorwallettype.addItem("ImportedWIF", "Imported WIF", 0);
+         cmbavTrezorwallettype.addItem("BrainWallet", "Brain Wallet", 0);
+         cmbavTrezorwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
+         cmbavTrezorwallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
+         cmbavTrezorwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         if ( cmbavTrezorwallettype.ItemCount > 0 )
+         {
+            AV43trezorWalletType = cmbavTrezorwallettype.getValidValue(AV43trezorWalletType);
+            AssignAttri("", false, "AV43trezorWalletType", AV43trezorWalletType);
+         }
+         cmbavJadedevice.Name = "vJADEDEVICE";
+         cmbavJadedevice.WebTags = "";
+         if ( cmbavJadedevice.ItemCount > 0 )
+         {
+            AV50jadeDevice = cmbavJadedevice.getValidValue(AV50jadeDevice);
+            AssignAttri("", false, "AV50jadeDevice", AV50jadeDevice);
+         }
+         cmbavJadewallettype.Name = "vJADEWALLETTYPE";
+         cmbavJadewallettype.WebTags = "";
+         cmbavJadewallettype.addItem("SelectWalletType", "Select Wallet Type", 0);
+         cmbavJadewallettype.addItem("ImportedWIF", "Imported WIF", 0);
+         cmbavJadewallettype.addItem("BrainWallet", "Brain Wallet", 0);
+         cmbavJadewallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
+         cmbavJadewallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
+         cmbavJadewallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         if ( cmbavJadewallettype.ItemCount > 0 )
+         {
+            AV56jadeWalletType = cmbavJadewallettype.getValidValue(AV56jadeWalletType);
+            AssignAttri("", false, "AV56jadeWalletType", AV56jadeWalletType);
+         }
+         cmbavJadeoraclemode.Name = "vJADEORACLEMODE";
+         cmbavJadeoraclemode.WebTags = "";
+         if ( cmbavJadeoraclemode.ItemCount > 0 )
+         {
+            AV53jadeOracleMode = cmbavJadeoraclemode.getValidValue(AV53jadeOracleMode);
+            AssignAttri("", false, "AV53jadeOracleMode", AV53jadeOracleMode);
          }
          chkavAuthenticator.Name = "vAUTHENTICATOR";
          chkavAuthenticator.WebTags = "";
@@ -1479,7 +2297,20 @@ namespace GeneXus.Programs.wallet {
          radavKeystorage_Internalname = "vKEYSTORAGE";
          cmbavRubydevice_Internalname = "vRUBYDEVICE";
          bttFindruby_Internalname = "FINDRUBY";
+         edtavRubyemulator_Internalname = "vRUBYEMULATOR";
          lblRubyhelp_Internalname = "RUBYHELP";
+         cmbavTrezordevice_Internalname = "vTREZORDEVICE";
+         bttFindtrezor_Internalname = "FINDTREZOR";
+         edtavTrezoremulator_Internalname = "vTREZOREMULATOR";
+         cmbavTrezorwallettype_Internalname = "vTREZORWALLETTYPE";
+         lblTrezorhelp_Internalname = "TREZORHELP";
+         cmbavJadedevice_Internalname = "vJADEDEVICE";
+         bttFindjade_Internalname = "FINDJADE";
+         edtavJadeemulator_Internalname = "vJADEEMULATOR";
+         cmbavJadewallettype_Internalname = "vJADEWALLETTYPE";
+         cmbavJadeoraclemode_Internalname = "vJADEORACLEMODE";
+         lblJadeoraclewarning_Internalname = "JADEORACLEWARNING";
+         lblJadehelp_Internalname = "JADEHELP";
          edtavNewpass_Internalname = "vNEWPASS";
          edtavNewpassconfirm_Internalname = "vNEWPASSCONFIRM";
          chkavAuthenticator_Internalname = "vAUTHENTICATOR";
@@ -1529,7 +2360,36 @@ namespace GeneXus.Programs.wallet {
          edtavNewpassconfirm_Enabled = 1;
          edtavNewpass_Jsonclick = "";
          edtavNewpass_Enabled = 1;
+         lblJadehelp_Visible = 1;
+         lblJadeoraclewarning_Visible = 1;
+         cmbavJadeoraclemode_Jsonclick = "";
+         cmbavJadeoraclemode.Enabled = 1;
+         cmbavJadeoraclemode.Visible = 1;
+         cmbavJadewallettype_Jsonclick = "";
+         cmbavJadewallettype.Enabled = 1;
+         cmbavJadewallettype.Visible = 1;
+         edtavJadeemulator_Jsonclick = "";
+         edtavJadeemulator_Enabled = 1;
+         edtavJadeemulator_Visible = 1;
+         bttFindjade_Visible = 1;
+         cmbavJadedevice_Jsonclick = "";
+         cmbavJadedevice.Enabled = 1;
+         cmbavJadedevice.Visible = 1;
+         lblTrezorhelp_Visible = 1;
+         cmbavTrezorwallettype_Jsonclick = "";
+         cmbavTrezorwallettype.Enabled = 1;
+         cmbavTrezorwallettype.Visible = 1;
+         edtavTrezoremulator_Jsonclick = "";
+         edtavTrezoremulator_Enabled = 1;
+         edtavTrezoremulator_Visible = 1;
+         bttFindtrezor_Visible = 1;
+         cmbavTrezordevice_Jsonclick = "";
+         cmbavTrezordevice.Enabled = 1;
+         cmbavTrezordevice.Visible = 1;
          lblRubyhelp_Visible = 1;
+         edtavRubyemulator_Jsonclick = "";
+         edtavRubyemulator_Enabled = 1;
+         edtavRubyemulator_Visible = 1;
          bttFindruby_Visible = 1;
          cmbavRubydevice_Jsonclick = "";
          cmbavRubydevice.Enabled = 1;
@@ -1557,19 +2417,33 @@ namespace GeneXus.Programs.wallet {
       public override void InitializeDynEvents( )
       {
          setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"},{"av":"AV28showAuthenticatorCode","fld":"vSHOWAUTHENTICATORCODE","type":"boolean"}]}""");
-         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED","""{"handler":"E120K2","iparms":[{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"}]""");
-         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED",""","oparms":[{"av":"cmbavMnemoniclanguage"},{"av":"cmbavMnemonicnumberwords"},{"av":"edtavMnemonictext_Visible","ctrl":"vMNEMONICTEXT","prop":"Visible"},{"av":"lblTxt1_Visible","ctrl":"TXT1","prop":"Visible"},{"av":"cmbavRubydevice"},{"ctrl":"FINDRUBY","prop":"Visible"},{"av":"lblRubyhelp_Visible","ctrl":"RUBYHELP","prop":"Visible"},{"ctrl":"CREATEWALLET","prop":"Visible"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
-         setEventMetadata("'FIND RUBY'","""{"handler":"E130K2","iparms":[]""");
+         setEventMetadata("VNETWORKTYPE.CONTROLVALUECHANGED","""{"handler":"E120K2","iparms":[{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavJadeoraclemode"},{"av":"AV53jadeOracleMode","fld":"vJADEORACLEMODE","type":"char"},{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"},{"av":"AV46rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"},{"av":"AV44trezorEmulator","fld":"vTREZOREMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"},{"av":"AV51jadeEmulator","fld":"vJADEEMULATOR","type":"svchar"}]""");
+         setEventMetadata("VNETWORKTYPE.CONTROLVALUECHANGED",""","oparms":[{"av":"edtavRubyemulator_Visible","ctrl":"vRUBYEMULATOR","prop":"Visible"},{"av":"edtavTrezoremulator_Visible","ctrl":"vTREZOREMULATOR","prop":"Visible"},{"av":"cmbavTrezordevice"},{"av":"cmbavTrezorwallettype"},{"ctrl":"FINDTREZOR","prop":"Visible"},{"av":"lblTrezorhelp_Visible","ctrl":"TREZORHELP","prop":"Visible"},{"av":"edtavJadeemulator_Visible","ctrl":"vJADEEMULATOR","prop":"Visible"},{"av":"cmbavJadedevice"},{"av":"cmbavJadewallettype"},{"av":"cmbavJadeoraclemode"},{"ctrl":"FINDJADE","prop":"Visible"},{"av":"lblJadehelp_Visible","ctrl":"JADEHELP","prop":"Visible"},{"av":"lblJadeoraclewarning_Visible","ctrl":"JADEORACLEWARNING","prop":"Visible"},{"av":"cmbavMnemoniclanguage"},{"av":"cmbavMnemonicnumberwords"},{"av":"edtavMnemonictext_Visible","ctrl":"vMNEMONICTEXT","prop":"Visible"},{"av":"lblTxt1_Visible","ctrl":"TXT1","prop":"Visible"},{"av":"cmbavRubydevice"},{"ctrl":"FINDRUBY","prop":"Visible"},{"av":"lblRubyhelp_Visible","ctrl":"RUBYHELP","prop":"Visible"},{"ctrl":"CREATEWALLET","prop":"Visible"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"},{"av":"AV40trezorDevice","fld":"vTREZORDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"},{"av":"AV50jadeDevice","fld":"vJADEDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VRUBYEMULATOR.CONTROLVALUECHANGED","""{"handler":"E130K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV46rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"}]""");
+         setEventMetadata("VRUBYEMULATOR.CONTROLVALUECHANGED",""","oparms":[{"av":"cmbavRubydevice"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VTREZOREMULATOR.CONTROLVALUECHANGED","""{"handler":"E140K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV44trezorEmulator","fld":"vTREZOREMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]""");
+         setEventMetadata("VTREZOREMULATOR.CONTROLVALUECHANGED",""","oparms":[{"av":"cmbavTrezordevice"},{"av":"AV40trezorDevice","fld":"vTREZORDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VJADEEMULATOR.CONTROLVALUECHANGED","""{"handler":"E150K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV51jadeEmulator","fld":"vJADEEMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]""");
+         setEventMetadata("VJADEEMULATOR.CONTROLVALUECHANGED",""","oparms":[{"av":"cmbavJadedevice"},{"av":"AV50jadeDevice","fld":"vJADEDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED","""{"handler":"E160K2","iparms":[{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavJadeoraclemode"},{"av":"AV53jadeOracleMode","fld":"vJADEORACLEMODE","type":"char"},{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"},{"av":"AV46rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"},{"av":"AV44trezorEmulator","fld":"vTREZOREMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"},{"av":"AV51jadeEmulator","fld":"vJADEEMULATOR","type":"svchar"}]""");
+         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED",""","oparms":[{"av":"edtavRubyemulator_Visible","ctrl":"vRUBYEMULATOR","prop":"Visible"},{"av":"edtavTrezoremulator_Visible","ctrl":"vTREZOREMULATOR","prop":"Visible"},{"av":"cmbavTrezordevice"},{"av":"cmbavTrezorwallettype"},{"ctrl":"FINDTREZOR","prop":"Visible"},{"av":"lblTrezorhelp_Visible","ctrl":"TREZORHELP","prop":"Visible"},{"av":"edtavJadeemulator_Visible","ctrl":"vJADEEMULATOR","prop":"Visible"},{"av":"cmbavJadedevice"},{"av":"cmbavJadewallettype"},{"av":"cmbavJadeoraclemode"},{"ctrl":"FINDJADE","prop":"Visible"},{"av":"lblJadehelp_Visible","ctrl":"JADEHELP","prop":"Visible"},{"av":"lblJadeoraclewarning_Visible","ctrl":"JADEORACLEWARNING","prop":"Visible"},{"av":"cmbavMnemoniclanguage"},{"av":"cmbavMnemonicnumberwords"},{"av":"edtavMnemonictext_Visible","ctrl":"vMNEMONICTEXT","prop":"Visible"},{"av":"lblTxt1_Visible","ctrl":"TXT1","prop":"Visible"},{"av":"cmbavRubydevice"},{"ctrl":"FINDRUBY","prop":"Visible"},{"av":"lblRubyhelp_Visible","ctrl":"RUBYHELP","prop":"Visible"},{"ctrl":"CREATEWALLET","prop":"Visible"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"},{"av":"AV43trezorWalletType","fld":"vTREZORWALLETTYPE","type":"char"},{"av":"AV40trezorDevice","fld":"vTREZORDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"},{"av":"AV56jadeWalletType","fld":"vJADEWALLETTYPE","type":"char"},{"av":"AV53jadeOracleMode","fld":"vJADEORACLEMODE","type":"char"},{"av":"AV50jadeDevice","fld":"vJADEDEVICE","type":"svchar"}]}""");
+         setEventMetadata("'FIND RUBY'","""{"handler":"E170K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV46rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"}]""");
          setEventMetadata("'FIND RUBY'",""","oparms":[{"av":"cmbavRubydevice"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
-         setEventMetadata("VMNEMONICNUMBERWORDS.CONTROLVALUECHANGED","""{"handler":"E140K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavMnemonicnumberwords"},{"av":"AV13mnemonicNumberWords","fld":"vMNEMONICNUMBERWORDS","pic":"ZZZ9","type":"int"},{"av":"cmbavMnemoniclanguage"},{"av":"AV12mnemonicLanguage","fld":"vMNEMONICLANGUAGE","pic":"ZZZ9","type":"int"}]""");
+         setEventMetadata("'FIND TREZOR'","""{"handler":"E180K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV44trezorEmulator","fld":"vTREZOREMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]""");
+         setEventMetadata("'FIND TREZOR'",""","oparms":[{"av":"cmbavTrezordevice"},{"av":"AV40trezorDevice","fld":"vTREZORDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]}""");
+         setEventMetadata("'FIND JADE'","""{"handler":"E190K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"AV51jadeEmulator","fld":"vJADEEMULATOR","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]""");
+         setEventMetadata("'FIND JADE'",""","oparms":[{"av":"cmbavJadedevice"},{"av":"AV50jadeDevice","fld":"vJADEDEVICE","type":"svchar"},{"av":"AV48firstDevice","fld":"vFIRSTDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VMNEMONICNUMBERWORDS.CONTROLVALUECHANGED","""{"handler":"E200K2","iparms":[{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavMnemonicnumberwords"},{"av":"AV13mnemonicNumberWords","fld":"vMNEMONICNUMBERWORDS","pic":"ZZZ9","type":"int"},{"av":"cmbavMnemoniclanguage"},{"av":"AV12mnemonicLanguage","fld":"vMNEMONICLANGUAGE","pic":"ZZZ9","type":"int"}]""");
          setEventMetadata("VMNEMONICNUMBERWORDS.CONTROLVALUECHANGED",""","oparms":[{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"},{"av":"lblTxt1_Visible","ctrl":"TXT1","prop":"Visible"},{"ctrl":"CREATEWALLET","prop":"Visible"},{"av":"lblTxt1_Caption","ctrl":"TXT1","prop":"Caption"}]}""");
-         setEventMetadata("'CREATE WALLET'","""{"handler":"E150K2","iparms":[{"av":"AV20walletName","fld":"vWALLETNAME","type":"char"},{"av":"AV16newPass","fld":"vNEWPASS","type":"char"},{"av":"AV17newPassConfirm","fld":"vNEWPASSCONFIRM","type":"char"},{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV34created","fld":"vCREATED","type":"boolean"},{"av":"cmbavMnemoniclanguage"},{"av":"AV12mnemonicLanguage","fld":"vMNEMONICLANGUAGE","pic":"ZZZ9","type":"int"},{"av":"cmbavMnemonicnumberwords"},{"av":"AV13mnemonicNumberWords","fld":"vMNEMONICNUMBERWORDS","pic":"ZZZ9","type":"int"},{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"},{"av":"AV27base32String","fld":"vBASE32STRING","type":"char"},{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavRubydevice"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]""");
+         setEventMetadata("'CREATE WALLET'","""{"handler":"E210K2","iparms":[{"av":"AV20walletName","fld":"vWALLETNAME","type":"char"},{"av":"AV16newPass","fld":"vNEWPASS","type":"char"},{"av":"AV17newPassConfirm","fld":"vNEWPASSCONFIRM","type":"char"},{"av":"radavKeystorage"},{"av":"AV36keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV34created","fld":"vCREATED","type":"boolean"},{"av":"cmbavMnemoniclanguage"},{"av":"AV12mnemonicLanguage","fld":"vMNEMONICLANGUAGE","pic":"ZZZ9","type":"int"},{"av":"cmbavMnemonicnumberwords"},{"av":"AV13mnemonicNumberWords","fld":"vMNEMONICNUMBERWORDS","pic":"ZZZ9","type":"int"},{"av":"AV14MnemonicText","fld":"vMNEMONICTEXT","type":"vchar"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"},{"av":"AV27base32String","fld":"vBASE32STRING","type":"char"},{"av":"cmbavNetworktype"},{"av":"AV15networkType","fld":"vNETWORKTYPE","type":"char"},{"av":"cmbavRubydevice"},{"av":"AV37rubyDevice","fld":"vRUBYDEVICE","type":"svchar"},{"av":"cmbavTrezordevice"},{"av":"AV40trezorDevice","fld":"vTREZORDEVICE","type":"svchar"},{"av":"cmbavTrezorwallettype"},{"av":"AV43trezorWalletType","fld":"vTREZORWALLETTYPE","type":"char"},{"av":"cmbavJadedevice"},{"av":"AV50jadeDevice","fld":"vJADEDEVICE","type":"svchar"},{"av":"cmbavJadewallettype"},{"av":"AV56jadeWalletType","fld":"vJADEWALLETTYPE","type":"char"},{"av":"cmbavJadeoraclemode"},{"av":"AV53jadeOracleMode","fld":"vJADEORACLEMODE","type":"char"}]""");
          setEventMetadata("'CREATE WALLET'",""","oparms":[{"av":"AV34created","fld":"vCREATED","type":"boolean"}]}""");
-         setEventMetadata("'CANCEL AND CLOSE'","""{"handler":"E160K2","iparms":[]}""");
-         setEventMetadata("VAUTHENTICATOR.CONTROLVALUECHANGED","""{"handler":"E170K2","iparms":[{"av":"AV20walletName","fld":"vWALLETNAME","type":"char"},{"av":"AV16newPass","fld":"vNEWPASS","type":"char"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"}]""");
+         setEventMetadata("'CANCEL AND CLOSE'","""{"handler":"E220K2","iparms":[]}""");
+         setEventMetadata("VAUTHENTICATOR.CONTROLVALUECHANGED","""{"handler":"E230K2","iparms":[{"av":"AV20walletName","fld":"vWALLETNAME","type":"char"},{"av":"AV16newPass","fld":"vNEWPASS","type":"char"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"}]""");
          setEventMetadata("VAUTHENTICATOR.CONTROLVALUECHANGED",""","oparms":[{"av":"AV27base32String","fld":"vBASE32STRING","type":"char"},{"av":"AV24qrcode","fld":"vQRCODE","type":"bits"},{"av":"AV28showAuthenticatorCode","fld":"vSHOWAUTHENTICATORCODE","type":"boolean"},{"av":"edtavBase32string_Visible","ctrl":"vBASE32STRING","prop":"Visible"},{"av":"imgavQrcode_Visible","ctrl":"vQRCODE","prop":"Visible"},{"av":"chkavShowauthenticatorcode.Visible","ctrl":"vSHOWAUTHENTICATORCODE","prop":"Visible"},{"av":"AV23authenticator","fld":"vAUTHENTICATOR","type":"boolean"}]}""");
          setEventMetadata("VALIDV_NETWORKTYPE","""{"handler":"Validv_Networktype","iparms":[]}""");
          setEventMetadata("VALIDV_KEYSTORAGE","""{"handler":"Validv_Keystorage","iparms":[]}""");
+         setEventMetadata("VALIDV_TREZORWALLETTYPE","""{"handler":"Validv_Trezorwallettype","iparms":[]}""");
+         setEventMetadata("VALIDV_JADEWALLETTYPE","""{"handler":"Validv_Jadewallettype","iparms":[]}""");
          setEventMetadata("VALIDV_MNEMONICLANGUAGE","""{"handler":"Validv_Mnemoniclanguage","iparms":[]}""");
          setEventMetadata("VALIDV_MNEMONICNUMBERWORDS","""{"handler":"Validv_Mnemonicnumberwords","iparms":[]}""");
          return  ;
@@ -1592,6 +2466,7 @@ namespace GeneXus.Programs.wallet {
          FormProcess = "";
          bodyStyle = "";
          GXKey = "";
+         AV48firstDevice = "";
          GX_FocusControl = "";
          Form = new GXWebForm();
          sPrefix = "";
@@ -1603,11 +2478,24 @@ namespace GeneXus.Programs.wallet {
          AV36keyStorage = "";
          AV37rubyDevice = "";
          bttFindruby_Jsonclick = "";
+         AV46rubyEmulator = "";
          lblRubyhelp_Jsonclick = "";
+         AV40trezorDevice = "";
+         bttFindtrezor_Jsonclick = "";
+         AV44trezorEmulator = "";
+         AV43trezorWalletType = "";
+         lblTrezorhelp_Jsonclick = "";
+         AV50jadeDevice = "";
+         bttFindjade_Jsonclick = "";
+         AV51jadeEmulator = "";
+         AV56jadeWalletType = "";
+         AV53jadeOracleMode = "";
+         lblJadeoraclewarning_Jsonclick = "";
+         lblJadehelp_Jsonclick = "";
          AV16newPass = "";
          AV17newPassConfirm = "";
          AV24qrcode = "";
-         AV40Qrcode_GXI = "";
+         AV57Qrcode_GXI = "";
          sImgUrl = "";
          AV27base32String = "";
          AV14MnemonicText = "";
@@ -1618,8 +2506,15 @@ namespace GeneXus.Programs.wallet {
          EvtGridId = "";
          EvtRowId = "";
          sEvtType = "";
+         AV55jadeResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
+         AV54jadeProcessor = new GeneXus.Programs.distributedcryptographylib.SdtJadeProcessor(context);
+         AV52jadeError = "";
+         AV42trezorResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
+         AV41trezorProcessor = new GeneXus.Programs.distributedcryptographylib.SdtTrezorProcessor(context);
+         AV45trezorError = "";
          AV39rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
          AV38rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
+         AV47emulatorDevice = "";
          AV7error = "";
          AV33authenticatorBase32 = "";
          AV11keyInfo = new GeneXus.Programs.nbitcoin.SdtKeyInfo(context);
@@ -1642,11 +2537,23 @@ namespace GeneXus.Programs.wallet {
       private short AV13mnemonicNumberWords ;
       private short nDonePA ;
       private short gxcookieaux ;
+      private short AV49found ;
       private short AV35i ;
       private short nGXWrapped ;
       private int edtavWalletname_Enabled ;
       private int bttFindruby_Visible ;
+      private int edtavRubyemulator_Visible ;
+      private int edtavRubyemulator_Enabled ;
       private int lblRubyhelp_Visible ;
+      private int bttFindtrezor_Visible ;
+      private int edtavTrezoremulator_Visible ;
+      private int edtavTrezoremulator_Enabled ;
+      private int lblTrezorhelp_Visible ;
+      private int bttFindjade_Visible ;
+      private int edtavJadeemulator_Visible ;
+      private int edtavJadeemulator_Enabled ;
+      private int lblJadeoraclewarning_Visible ;
+      private int lblJadehelp_Visible ;
       private int edtavNewpass_Enabled ;
       private int edtavNewpassconfirm_Enabled ;
       private int imgavQrcode_Visible ;
@@ -1681,8 +2588,37 @@ namespace GeneXus.Programs.wallet {
       private string cmbavRubydevice_Jsonclick ;
       private string bttFindruby_Internalname ;
       private string bttFindruby_Jsonclick ;
+      private string edtavRubyemulator_Internalname ;
+      private string edtavRubyemulator_Jsonclick ;
       private string lblRubyhelp_Internalname ;
       private string lblRubyhelp_Jsonclick ;
+      private string cmbavTrezordevice_Internalname ;
+      private string cmbavTrezordevice_Jsonclick ;
+      private string bttFindtrezor_Internalname ;
+      private string bttFindtrezor_Jsonclick ;
+      private string edtavTrezoremulator_Internalname ;
+      private string edtavTrezoremulator_Jsonclick ;
+      private string cmbavTrezorwallettype_Internalname ;
+      private string AV43trezorWalletType ;
+      private string cmbavTrezorwallettype_Jsonclick ;
+      private string lblTrezorhelp_Internalname ;
+      private string lblTrezorhelp_Jsonclick ;
+      private string cmbavJadedevice_Internalname ;
+      private string cmbavJadedevice_Jsonclick ;
+      private string bttFindjade_Internalname ;
+      private string bttFindjade_Jsonclick ;
+      private string edtavJadeemulator_Internalname ;
+      private string edtavJadeemulator_Jsonclick ;
+      private string cmbavJadewallettype_Internalname ;
+      private string AV56jadeWalletType ;
+      private string cmbavJadewallettype_Jsonclick ;
+      private string cmbavJadeoraclemode_Internalname ;
+      private string AV53jadeOracleMode ;
+      private string cmbavJadeoraclemode_Jsonclick ;
+      private string lblJadeoraclewarning_Internalname ;
+      private string lblJadeoraclewarning_Jsonclick ;
+      private string lblJadehelp_Internalname ;
+      private string lblJadehelp_Jsonclick ;
       private string edtavNewpass_Internalname ;
       private string AV16newPass ;
       private string edtavNewpass_Jsonclick ;
@@ -1713,7 +2649,6 @@ namespace GeneXus.Programs.wallet {
       private string EvtGridId ;
       private string EvtRowId ;
       private string sEvtType ;
-      private string AV7error ;
       private string AV33authenticatorBase32 ;
       private string GXt_char1 ;
       private bool entryPointCalled ;
@@ -1728,18 +2663,37 @@ namespace GeneXus.Programs.wallet {
       private bool gxdyncontrolsrefreshing ;
       private bool returnInSub ;
       private string AV14MnemonicText ;
+      private string AV48firstDevice ;
       private string AV37rubyDevice ;
-      private string AV40Qrcode_GXI ;
+      private string AV46rubyEmulator ;
+      private string AV40trezorDevice ;
+      private string AV44trezorEmulator ;
+      private string AV50jadeDevice ;
+      private string AV51jadeEmulator ;
+      private string AV57Qrcode_GXI ;
+      private string AV52jadeError ;
+      private string AV45trezorError ;
+      private string AV47emulatorDevice ;
+      private string AV7error ;
       private string AV24qrcode ;
       private GXWebForm Form ;
       private IGxDataStore dsDefault ;
       private GXCombobox cmbavNetworktype ;
       private GXRadio radavKeystorage ;
       private GXCombobox cmbavRubydevice ;
+      private GXCombobox cmbavTrezordevice ;
+      private GXCombobox cmbavTrezorwallettype ;
+      private GXCombobox cmbavJadedevice ;
+      private GXCombobox cmbavJadewallettype ;
+      private GXCombobox cmbavJadeoraclemode ;
       private GXCheckbox chkavAuthenticator ;
       private GXCheckbox chkavShowauthenticatorcode ;
       private GXCombobox cmbavMnemoniclanguage ;
       private GXCombobox cmbavMnemonicnumberwords ;
+      private GeneXus.Programs.wallet.SdtRubyResult AV55jadeResult ;
+      private GeneXus.Programs.distributedcryptographylib.SdtJadeProcessor AV54jadeProcessor ;
+      private GeneXus.Programs.wallet.SdtRubyResult AV42trezorResult ;
+      private GeneXus.Programs.distributedcryptographylib.SdtTrezorProcessor AV41trezorProcessor ;
       private GeneXus.Programs.wallet.SdtRubyResult AV39rubyResult ;
       private GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor AV38rubyProcessor ;
       private GeneXus.Programs.nbitcoin.SdtKeyInfo AV11keyInfo ;

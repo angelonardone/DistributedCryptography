@@ -92,6 +92,10 @@ namespace GeneXus.Programs.wallet {
          AV9error = GXt_char1;
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV9error)) )
          {
+            new GeneXus.Programs.wallet.loginkeytaproot(context ).execute( ref  AV15keyInfo, out  AV9error) ;
+         }
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV9error)) )
+         {
             AV19WebSession.Set("LoginDistCryptKey", AV15keyInfo.ToJSonString(false, true));
          }
          else
@@ -146,7 +150,7 @@ namespace GeneXus.Programs.wallet {
             AV14initOk = AV13HsmManager.initialize(AV16rubyKeys.gxTpr_Hsm, AV18wallet.gxTpr_Networktype, AV12HSMconfigSDT.gxTpr_Apikey, AV12HSMconfigSDT.gxTpr_Requirehmac);
             if ( ! AV14initOk )
             {
-               AV9error = "There is a problem initializing the HSM module";
+               AV9error = "There is a problem initializing the HSM module: " + AV13HsmManager.getlasterror();
             }
          }
          AV15keyInfo.gxTpr_Privatekey = "";

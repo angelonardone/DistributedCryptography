@@ -127,9 +127,27 @@ namespace GeneXus.Programs.wallet {
          }
          else
          {
-            GXt_char2 = AV10error;
-            new GeneXus.Programs.wallet.buildtransaction(context ).execute(  AV15sendAllCoins,  AV13manaulFee,  AV14networkType,  AV19transactionsToSend,  AV16sendCoins,  AV17sendTo,  AV8changeTo, out  AV20virtualSize, out  AV12hexTransaction, out  GXt_char2) ;
-            AV10error = GXt_char2;
+            if ( StringUtil.StrCmp(AV22wallet.gxTpr_Keystorage, "Trezor") == 0 )
+            {
+               GXt_char2 = AV10error;
+               new GeneXus.Programs.wallet.buildtrezortransaction(context ).execute(  AV15sendAllCoins,  AV13manaulFee,  AV14networkType,  AV19transactionsToSend,  AV16sendCoins,  AV17sendTo,  AV8changeTo, out  AV20virtualSize, out  AV12hexTransaction, out  GXt_char2) ;
+               AV10error = GXt_char2;
+            }
+            else
+            {
+               if ( StringUtil.StrCmp(AV22wallet.gxTpr_Keystorage, "Jade") == 0 )
+               {
+                  GXt_char2 = AV10error;
+                  new GeneXus.Programs.wallet.buildjadetransaction(context ).execute(  AV15sendAllCoins,  AV13manaulFee,  AV14networkType,  AV19transactionsToSend,  AV16sendCoins,  AV17sendTo,  AV8changeTo, out  AV20virtualSize, out  AV12hexTransaction, out  GXt_char2) ;
+                  AV10error = GXt_char2;
+               }
+               else
+               {
+                  GXt_char2 = AV10error;
+                  new GeneXus.Programs.wallet.buildtransaction(context ).execute(  AV15sendAllCoins,  AV13manaulFee,  AV14networkType,  AV19transactionsToSend,  AV16sendCoins,  AV17sendTo,  AV8changeTo, out  AV20virtualSize, out  AV12hexTransaction, out  GXt_char2) ;
+                  AV10error = GXt_char2;
+               }
+            }
          }
          new GeneXus.Programs.wallet.cleanprivatekeys(context ).execute( ) ;
          if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV10error)) )
@@ -156,6 +174,12 @@ namespace GeneXus.Programs.wallet {
          {
             GXt_char2 = AV10error;
             new GeneXus.Programs.wallet.recordsentoutputs(context ).execute(  "transactions.trn",  AV18TransactionId,  AV21sentHex, out  GXt_char2) ;
+            AV10error = GXt_char2;
+         }
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV10error)) )
+         {
+            GXt_char2 = AV10error;
+            new GeneXus.Programs.wallet.savesenttransaction(context ).execute(  "transactions.trn",  AV18TransactionId,  AV21sentHex,  "payment",  AV23noTxId, out  GXt_char2) ;
             AV10error = GXt_char2;
          }
          AV21sentHex = "";
@@ -188,6 +212,7 @@ namespace GeneXus.Programs.wallet {
          AV18TransactionId = "";
          AV21sentHex = "";
          GXt_char2 = "";
+         AV23noTxId = "";
          /* GeneXus formulas. */
       }
 
@@ -201,6 +226,7 @@ namespace GeneXus.Programs.wallet {
       private string AV10error ;
       private string AV18TransactionId ;
       private string GXt_char2 ;
+      private string AV23noTxId ;
       private bool AV15sendAllCoins ;
       private string AV12hexTransaction ;
       private string AV21sentHex ;

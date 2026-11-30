@@ -54,6 +54,15 @@ namespace GeneXus.Programs.wallet
 
 			gxTv_SdtWallet_Hotwalletof = "";
 
+			gxTv_SdtWallet_Trezordevice = "";
+
+			gxTv_SdtWallet_Trezorfingerprint = "";
+
+			gxTv_SdtWallet_Jadedevice = "";
+
+			gxTv_SdtWallet_Jadefingerprint = "";
+
+			gxTv_SdtWallet_Jadeoraclemode = "";
 
 		}
 
@@ -122,6 +131,21 @@ namespace GeneXus.Programs.wallet
 
 
 			AddObjectProperty("HotWalletNumber", gxTpr_Hotwalletnumber, false);
+
+
+			AddObjectProperty("TrezorDevice", gxTpr_Trezordevice, false);
+
+
+			AddObjectProperty("TrezorFingerprint", gxTpr_Trezorfingerprint, false);
+
+
+			AddObjectProperty("JadeDevice", gxTpr_Jadedevice, false);
+
+
+			AddObjectProperty("JadeFingerprint", gxTpr_Jadefingerprint, false);
+
+
+			AddObjectProperty("JadeOracleMode", gxTpr_Jadeoraclemode, false);
 
 			return;
 		}
@@ -352,6 +376,86 @@ namespace GeneXus.Programs.wallet
 
 
 
+
+		[SoapElement(ElementName="TrezorDevice")]
+		[XmlElement(ElementName="TrezorDevice")]
+		public string gxTpr_Trezordevice
+		{
+			get {
+				return gxTv_SdtWallet_Trezordevice; 
+			}
+			set {
+				gxTv_SdtWallet_Trezordevice = value;
+				SetDirty("Trezordevice");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="TrezorFingerprint")]
+		[XmlElement(ElementName="TrezorFingerprint")]
+		public string gxTpr_Trezorfingerprint
+		{
+			get {
+				return gxTv_SdtWallet_Trezorfingerprint; 
+			}
+			set {
+				gxTv_SdtWallet_Trezorfingerprint = value;
+				SetDirty("Trezorfingerprint");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="JadeDevice")]
+		[XmlElement(ElementName="JadeDevice")]
+		public string gxTpr_Jadedevice
+		{
+			get {
+				return gxTv_SdtWallet_Jadedevice; 
+			}
+			set {
+				gxTv_SdtWallet_Jadedevice = value;
+				SetDirty("Jadedevice");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="JadeFingerprint")]
+		[XmlElement(ElementName="JadeFingerprint")]
+		public string gxTpr_Jadefingerprint
+		{
+			get {
+				return gxTv_SdtWallet_Jadefingerprint; 
+			}
+			set {
+				gxTv_SdtWallet_Jadefingerprint = value;
+				SetDirty("Jadefingerprint");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="JadeOracleMode")]
+		[XmlElement(ElementName="JadeOracleMode")]
+		public string gxTpr_Jadeoraclemode
+		{
+			get {
+				return gxTv_SdtWallet_Jadeoraclemode; 
+			}
+			set {
+				gxTv_SdtWallet_Jadeoraclemode = value;
+				SetDirty("Jadeoraclemode");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -387,6 +491,11 @@ namespace GeneXus.Programs.wallet
 			gxTv_SdtWallet_Encryptedoracle = "";
 			gxTv_SdtWallet_Hotwalletof = "";
 
+			gxTv_SdtWallet_Trezordevice = "";
+			gxTv_SdtWallet_Trezorfingerprint = "";
+			gxTv_SdtWallet_Jadedevice = "";
+			gxTv_SdtWallet_Jadefingerprint = "";
+			gxTv_SdtWallet_Jadeoraclemode = "";
 			return  ;
 		}
 
@@ -436,6 +545,21 @@ namespace GeneXus.Programs.wallet
 		 
 
 		protected int gxTv_SdtWallet_Hotwalletnumber;
+		 
+
+		protected string gxTv_SdtWallet_Trezordevice;
+		 
+
+		protected string gxTv_SdtWallet_Trezorfingerprint;
+		 
+
+		protected string gxTv_SdtWallet_Jadedevice;
+		 
+
+		protected string gxTv_SdtWallet_Jadefingerprint;
+		 
+
+		protected string gxTv_SdtWallet_Jadeoraclemode;
 		 
 
 
@@ -650,6 +774,76 @@ namespace GeneXus.Programs.wallet
 			}
 			set { 
 				sdt.gxTpr_Hotwalletnumber = (int) NumberUtil.Val( value, ".");
+			}
+		}
+
+		[JsonPropertyName("TrezorDevice")]
+		[JsonPropertyOrder(14)]
+		[DataMember(Name="TrezorDevice", Order=14)]
+		public  string gxTpr_Trezordevice
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Trezordevice);
+
+			}
+			set { 
+				 sdt.gxTpr_Trezordevice = value;
+			}
+		}
+
+		[JsonPropertyName("TrezorFingerprint")]
+		[JsonPropertyOrder(15)]
+		[DataMember(Name="TrezorFingerprint", Order=15)]
+		public  string gxTpr_Trezorfingerprint
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Trezorfingerprint);
+
+			}
+			set { 
+				 sdt.gxTpr_Trezorfingerprint = value;
+			}
+		}
+
+		[JsonPropertyName("JadeDevice")]
+		[JsonPropertyOrder(16)]
+		[DataMember(Name="JadeDevice", Order=16)]
+		public  string gxTpr_Jadedevice
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Jadedevice);
+
+			}
+			set { 
+				 sdt.gxTpr_Jadedevice = value;
+			}
+		}
+
+		[JsonPropertyName("JadeFingerprint")]
+		[JsonPropertyOrder(17)]
+		[DataMember(Name="JadeFingerprint", Order=17)]
+		public  string gxTpr_Jadefingerprint
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Jadefingerprint);
+
+			}
+			set { 
+				 sdt.gxTpr_Jadefingerprint = value;
+			}
+		}
+
+		[JsonPropertyName("JadeOracleMode")]
+		[JsonPropertyOrder(18)]
+		[DataMember(Name="JadeOracleMode", Order=18)]
+		public  string gxTpr_Jadeoraclemode
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Jadeoraclemode);
+
+			}
+			set { 
+				 sdt.gxTpr_Jadeoraclemode = value;
 			}
 		}
 

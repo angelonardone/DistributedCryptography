@@ -256,6 +256,15 @@ namespace GeneXus.Programs.wallet.registered {
 
       protected void send_integrity_footer_hashes( )
       {
+         if ( context.isAjaxRequest( ) )
+         {
+            context.httpAjaxContext.ajax_rsp_assign_sdt_attri("", false, "vWALLET", AV37wallet);
+         }
+         else
+         {
+            context.httpAjaxContext.ajax_rsp_assign_hidden_sdt("vWALLET", AV37wallet);
+         }
+         GxWebStd.gx_hidden_field( context, "gxhash_vWALLET", GetSecureSignedToken( "", AV37wallet, context));
          GxWebStd.gx_hidden_field( context, "vGROUPID", AV30groupId.ToString());
          GxWebStd.gx_hidden_field( context, "gxhash_vGROUPID", GetSecureSignedToken( "", AV30groupId, context));
          GXKey = Decrypt64( context.GetCookie( "GX_SESSION_ID"), Crypto.GetServerKey( ));
@@ -266,6 +275,15 @@ namespace GeneXus.Programs.wallet.registered {
          /* Send hidden variables. */
          /* Send saved values. */
          send_integrity_footer_hashes( ) ;
+         if ( context.isAjaxRequest( ) )
+         {
+            context.httpAjaxContext.ajax_rsp_assign_sdt_attri("", false, "vWALLET", AV37wallet);
+         }
+         else
+         {
+            context.httpAjaxContext.ajax_rsp_assign_hidden_sdt("vWALLET", AV37wallet);
+         }
+         GxWebStd.gx_hidden_field( context, "gxhash_vWALLET", GetSecureSignedToken( "", AV37wallet, context));
          GxWebStd.gx_hidden_field( context, "vGROUPID", AV30groupId.ToString());
          GxWebStd.gx_hidden_field( context, "gxhash_vGROUPID", GetSecureSignedToken( "", AV30groupId, context));
          GxWebStd.gx_hidden_field( context, "vERROR", StringUtil.RTrim( AV6error));
@@ -332,7 +350,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override string GetPgmdesc( )
       {
-         return "Resotre Group Wallet" ;
+         return "Restore Group Wallet" ;
       }
 
       protected void WB1M0( )
@@ -423,6 +441,23 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", edtavRubyemulator_Visible, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+edtavRubyemulator_Internalname+"\"", "", "div");
+            /* Attribute/Variable Label */
+            GxWebStd.gx_label_element( context, edtavRubyemulator_Internalname, "Ruby emulator (RegTest), host:port", "col-sm-3 AttributeLabel", 1, true, "");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
+            /* Single line edit */
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 25,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavRubyemulator_Internalname, AV39rubyEmulator, StringUtil.RTrim( context.localUtil.Format( AV39rubyEmulator, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,25);\"", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavRubyemulator_Jsonclick, 0, "Attribute", "", "", "", "", edtavRubyemulator_Visible, edtavRubyemulator_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, 0, 0, 0, 0, -1, -1, true, "", "start", true, "", "HLP_Wallet/registered/ResotreGroupWallet.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Text block */
             GxWebStd.gx_label_ctrl( context, lblRubyhelp_Internalname, "When you press Restore Wallet, the recovered wallet goes to Ruby. Use a new Ruby or one reset: a Ruby holds one wallet. Ruby shows the fingerprint of the recovered wallet: accept it only if it is the same as the one below, then choose its PIN on Ruby. The password protects this wallet file.", "", "", lblRubyhelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblRubyhelp_Visible, 1, 0, 0, "HLP_Wallet/registered/ResotreGroupWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -446,8 +481,8 @@ namespace GeneXus.Programs.wallet.registered {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 31,'',false,'',0)\"";
-            GxWebStd.gx_single_line_edit( context, edtavNewpass_Internalname, StringUtil.RTrim( AV13newPass), StringUtil.RTrim( context.localUtil.Format( AV13newPass, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,31);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpass_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpass_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/registered/ResotreGroupWallet.htm");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 36,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavNewpass_Internalname, StringUtil.RTrim( AV13newPass), StringUtil.RTrim( context.localUtil.Format( AV13newPass, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,36);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpass_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpass_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/registered/ResotreGroupWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -463,8 +498,8 @@ namespace GeneXus.Programs.wallet.registered {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             /* Single line edit */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 36,'',false,'',0)\"";
-            GxWebStd.gx_single_line_edit( context, edtavNewpassconfirm_Internalname, StringUtil.RTrim( AV14newPassConfirm), StringUtil.RTrim( context.localUtil.Format( AV14newPassConfirm, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,36);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpassconfirm_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpassconfirm_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/registered/ResotreGroupWallet.htm");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 41,'',false,'',0)\"";
+            GxWebStd.gx_single_line_edit( context, edtavNewpassconfirm_Internalname, StringUtil.RTrim( AV14newPassConfirm), StringUtil.RTrim( context.localUtil.Format( AV14newPassConfirm, "")), TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,41);\""+" "+"data-gx-password-reveal"+" ", "'"+""+"'"+",false,"+"'"+""+"'", "", "", "", "", edtavNewpassconfirm_Jsonclick, 0, "Attribute", "", "", "", "", 1, edtavNewpassconfirm_Enabled, 0, "text", "", 80, "chr", 1, "row", 100, -1, 0, 0, 0, 0, -1, true, "", "start", true, "", "HLP_Wallet/registered/ResotreGroupWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -473,14 +508,14 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 39,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 44,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttRestorewallet_Internalname, "", "Restore Wallet", bttRestorewallet_Jsonclick, 5, "Restore Wallet", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'RESTORE WALLET\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/registered/ResotreGroupWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-6", "end", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 41,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 46,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttCancel_Internalname, "", "Cancel and Close", bttCancel_Jsonclick, 5, "Cancel and Close", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'CANCEL AND CLOSE\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/registered/ResotreGroupWallet.htm");
@@ -504,7 +539,7 @@ namespace GeneXus.Programs.wallet.registered {
                Form.Meta.addItem("generator", "GeneXus .NET 18_0_16-189595", 0) ;
             }
          }
-         Form.Meta.addItem("description", "Resotre Group Wallet", 0) ;
+         Form.Meta.addItem("description", "Restore Group Wallet", 0) ;
          context.wjLoc = "";
          context.nUserReturn = 0;
          context.wbHandled = 0;
@@ -555,39 +590,45 @@ namespace GeneXus.Programs.wallet.registered {
                               /* Execute user event: Start */
                               E111M2 ();
                            }
-                           else if ( StringUtil.StrCmp(sEvt, "VKEYSTORAGE.CONTROLVALUECHANGED") == 0 )
+                           else if ( StringUtil.StrCmp(sEvt, "VRUBYEMULATOR.CONTROLVALUECHANGED") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               E121M2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "VKEYSTORAGE.CONTROLVALUECHANGED") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              E131M2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'FIND RUBY'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Find Ruby' */
-                              E131M2 ();
+                              E141M2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'RESTORE WALLET'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Restore Wallet' */
-                              E141M2 ();
+                              E151M2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "'CANCEL AND CLOSE'") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: 'Cancel and Close' */
-                              E151M2 ();
+                              E161M2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "LOAD") == 0 )
                            {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: Load */
-                              E161M2 ();
+                              E171M2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "ENTER") == 0 )
                            {
@@ -726,13 +767,22 @@ namespace GeneXus.Programs.wallet.registered {
          if ( ! context.WillRedirect( ) && ( context.nUserReturn != 1 ) )
          {
             /* Execute user event: Load */
-            E161M2 ();
+            E171M2 ();
             WB1M0( ) ;
          }
       }
 
       protected void send_integrity_lvl_hashes1M2( )
       {
+         if ( context.isAjaxRequest( ) )
+         {
+            context.httpAjaxContext.ajax_rsp_assign_sdt_attri("", false, "vWALLET", AV37wallet);
+         }
+         else
+         {
+            context.httpAjaxContext.ajax_rsp_assign_hidden_sdt("vWALLET", AV37wallet);
+         }
+         GxWebStd.gx_hidden_field( context, "gxhash_vWALLET", GetSecureSignedToken( "", AV37wallet, context));
       }
 
       protected void before_start_formulas( )
@@ -762,6 +812,8 @@ namespace GeneXus.Programs.wallet.registered {
             cmbavRubydevice.CurrentValue = cgiGet( cmbavRubydevice_Internalname);
             AV34rubyDevice = cgiGet( cmbavRubydevice_Internalname);
             AssignAttri("", false, "AV34rubyDevice", AV34rubyDevice);
+            AV39rubyEmulator = cgiGet( edtavRubyemulator_Internalname);
+            AssignAttri("", false, "AV39rubyEmulator", AV39rubyEmulator);
             AV13newPass = cgiGet( edtavNewpass_Internalname);
             AssignAttri("", false, "AV13newPass", AV13newPass);
             AV14newPassConfirm = cgiGet( edtavNewpassconfirm_Internalname);
@@ -787,14 +839,34 @@ namespace GeneXus.Programs.wallet.registered {
       {
          /* Start Routine */
          returnInSub = false;
+         radavKeystorage.removeAllItems();
+         radavKeystorage.addItem("Software", "Software (the password protects the keys)", 0);
+         radavKeystorage.addItem("Ruby", "Ruby hardware key", 0);
          AV33keyStorage = "Software";
          AssignAttri("", false, "AV33keyStorage", AV33keyStorage);
+         AV39rubyEmulator = "127.0.0.1:30121";
+         AssignAttri("", false, "AV39rubyEmulator", AV39rubyEmulator);
+         GXt_SdtWallet1 = AV37wallet;
+         new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
+         AV37wallet = GXt_SdtWallet1;
          /* Execute user subroutine: 'SHOW KEY STORAGE' */
          S112 ();
          if (returnInSub) return;
       }
 
       protected void E121M2( )
+      {
+         /* Rubyemulator_Controlvaluechanged Routine */
+         returnInSub = false;
+         /* Execute user subroutine: 'FIND RUBY' */
+         S122 ();
+         if (returnInSub) return;
+         /*  Sending Event outputs  */
+         cmbavRubydevice.CurrentValue = StringUtil.RTrim( AV34rubyDevice);
+         AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
+      }
+
+      protected void E131M2( )
       {
          /* Keystorage_Controlvaluechanged Routine */
          returnInSub = false;
@@ -825,7 +897,7 @@ namespace GeneXus.Programs.wallet.registered {
          AssignProp("", false, cmbavRubydevice_Internalname, "Values", cmbavRubydevice.ToJavascriptSource(), true);
       }
 
-      protected void E131M2( )
+      protected void E141M2( )
       {
          /* 'Find Ruby' Routine */
          returnInSub = false;
@@ -851,9 +923,18 @@ namespace GeneXus.Programs.wallet.registered {
             AssignProp("", false, lblRubyhelp_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhelp_Visible), 5, 0), true);
             lblRubyfingerprint_Visible = 1;
             AssignProp("", false, lblRubyfingerprint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyfingerprint_Visible), 5, 0), true);
+            edtavRubyemulator_Visible = 0;
+            AssignProp("", false, edtavRubyemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavRubyemulator_Visible), 5, 0), true);
+            if ( StringUtil.StrCmp(AV37wallet.gxTpr_Networktype, "RegTest") == 0 )
+            {
+               edtavRubyemulator_Visible = 1;
+               AssignProp("", false, edtavRubyemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavRubyemulator_Visible), 5, 0), true);
+            }
          }
          else
          {
+            edtavRubyemulator_Visible = 0;
+            AssignProp("", false, edtavRubyemulator_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavRubyemulator_Visible), 5, 0), true);
             cmbavRubydevice.Visible = 0;
             AssignProp("", false, cmbavRubydevice_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavRubydevice.Visible), 5, 0), true);
             bttFindruby_Visible = 0;
@@ -877,12 +958,24 @@ namespace GeneXus.Programs.wallet.registered {
             cmbavRubydevice.addItem(StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV36rubyResult.gxTpr_Devices.Item(AV32i)).gxTpr_Device), "Ruby on "+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV36rubyResult.gxTpr_Devices.Item(AV32i)).gxTpr_Device)+" ("+StringUtil.Trim( ((GeneXus.Programs.wallet.SdtRubyResult_devicesItem)AV36rubyResult.gxTpr_Devices.Item(AV32i)).gxTpr_State)+")", 0);
             AV32i = (short)(AV32i+1);
          }
-         cmbavRubydevice.addItem("tcp:127.0.0.1:30121", "Ruby emulator (tcp:127.0.0.1:30121)", 0);
+         AV38emulatorDevice = "";
+         if ( ( StringUtil.StrCmp(AV37wallet.gxTpr_Networktype, "RegTest") == 0 ) && ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV39rubyEmulator))) )
+         {
+            AV38emulatorDevice = "tcp:" + StringUtil.Trim( AV39rubyEmulator);
+            cmbavRubydevice.addItem(AV38emulatorDevice, "Ruby emulator ("+AV38emulatorDevice+")", 0);
+         }
          if ( AV36rubyResult.gxTpr_Devices.Count == 0 )
          {
-            AV34rubyDevice = "tcp:127.0.0.1:30121";
+            AV34rubyDevice = AV38emulatorDevice;
             AssignAttri("", false, "AV34rubyDevice", AV34rubyDevice);
-            this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect a new Ruby (or one reset) and press Find Ruby, or use the emulator"}, true);
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV38emulatorDevice)) )
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect a new Ruby (or one reset) and press Find Ruby"}, true);
+            }
+            else
+            {
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Ruby found on USB",(string)"Connect a new Ruby (or one reset) and press Find Ruby, or use the emulator"}, true);
+            }
          }
          else
          {
@@ -891,7 +984,7 @@ namespace GeneXus.Programs.wallet.registered {
          }
       }
 
-      protected void E141M2( )
+      protected void E151M2( )
       {
          /* 'Restore Wallet' Routine */
          returnInSub = false;
@@ -901,55 +994,62 @@ namespace GeneXus.Programs.wallet.registered {
          }
          else
          {
-            if ( GxRegex.IsMatch(AV17walletName,"[~#&@*\\\\[\\]{}/:?\\“+%]+") )
+            if ( ( StringUtil.StrCmp(AV33keyStorage, "Software") != 0 ) && ( StringUtil.StrCmp(AV33keyStorage, "Ruby") != 0 ) )
             {
-               GX_msglist.addItem("The following characters are not allowed on the name: ~#&@*\\\\[\\]{}/:?\\“+%");
+               GX_msglist.addItem("The recovered wallet can be a software wallet or a Ruby wallet only");
             }
             else
             {
-               if ( GxRegex.IsMatch(AV17walletName,"^[ ]") )
+               if ( GxRegex.IsMatch(AV17walletName,"[~#&@*\\\\[\\]{}/:?\\“+%]+") )
                {
-                  GX_msglist.addItem("Spaces at the beginning of the name are not allowed");
+                  GX_msglist.addItem("The following characters are not allowed on the name: ~#&@*\\\\[\\]{}/:?\\“+%");
                }
                else
                {
-                  if ( ! ( StringUtil.StrCmp(AV13newPass, AV14newPassConfirm) == 0 ) )
+                  if ( GxRegex.IsMatch(AV17walletName,"^[ ]") )
                   {
-                     GX_msglist.addItem("The password and password confirm are different, please make sure they are the same");
+                     GX_msglist.addItem("Spaces at the beginning of the name are not allowed");
                   }
                   else
                   {
-                     if ( StringUtil.StrCmp(AV33keyStorage, "Ruby") == 0 )
+                     if ( ! ( StringUtil.StrCmp(AV13newPass, AV14newPassConfirm) == 0 ) )
                      {
-                        /* Execute user subroutine: 'RESTORE ON RUBY' */
-                        S132 ();
-                        if (returnInSub) return;
+                        GX_msglist.addItem("The password and password confirm are different, please make sure they are the same");
                      }
                      else
                      {
-                        GXt_char1 = AV6error;
-                        new GeneXus.Programs.wallet.registered.createwalletfromgroupbackup(context ).execute(  AV30groupId,  AV17walletName,  AV13newPass, out  GXt_char1) ;
-                        AV6error = GXt_char1;
-                        AssignAttri("", false, "AV6error", AV6error);
-                     }
-                     AV13newPass = "";
-                     AssignAttri("", false, "AV13newPass", AV13newPass);
-                     AV14newPassConfirm = "";
-                     AssignAttri("", false, "AV14newPassConfirm", AV14newPassConfirm);
-                     if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
-                     {
-                        AV26walletRestored = true;
-                        AV24webSession.Set("Group_Restore_Confirmed", StringUtil.BoolToStr( AV26walletRestored));
-                        context.setWebReturnParms(new Object[] {});
-                        context.setWebReturnParmsMetadata(new Object[] {});
-                        context.wjLocDisableFrm = 1;
-                        context.nUserReturn = 1;
-                        returnInSub = true;
-                        if (true) return;
-                     }
-                     else
-                     {
-                        GX_msglist.addItem(AV6error);
+                        if ( StringUtil.StrCmp(AV33keyStorage, "Ruby") == 0 )
+                        {
+                           /* Execute user subroutine: 'RESTORE ON RUBY' */
+                           S132 ();
+                           if (returnInSub) return;
+                        }
+                        else
+                        {
+                           GXt_char2 = AV6error;
+                           new GeneXus.Programs.wallet.registered.createwalletfromgroupbackup(context ).execute(  AV30groupId,  AV17walletName,  AV13newPass, out  GXt_char2) ;
+                           AV6error = GXt_char2;
+                           AssignAttri("", false, "AV6error", AV6error);
+                        }
+                        AV13newPass = "";
+                        AssignAttri("", false, "AV13newPass", AV13newPass);
+                        AV14newPassConfirm = "";
+                        AssignAttri("", false, "AV14newPassConfirm", AV14newPassConfirm);
+                        if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+                        {
+                           AV26walletRestored = true;
+                           AV24webSession.Set("Group_Restore_Confirmed", StringUtil.BoolToStr( AV26walletRestored));
+                           context.setWebReturnParms(new Object[] {});
+                           context.setWebReturnParmsMetadata(new Object[] {});
+                           context.wjLocDisableFrm = 1;
+                           context.nUserReturn = 1;
+                           returnInSub = true;
+                           if (true) return;
+                        }
+                        else
+                        {
+                           GX_msglist.addItem(AV6error);
+                        }
                      }
                   }
                }
@@ -980,15 +1080,15 @@ namespace GeneXus.Programs.wallet.registered {
             }
             else
             {
-               GXt_char1 = AV6error;
-               new GeneXus.Programs.wallet.registered.createrubywalletfromgroupbackup(context ).execute(  AV30groupId,  AV17walletName,  AV34rubyDevice,  AV13newPass, out  GXt_char1) ;
-               AV6error = GXt_char1;
+               GXt_char2 = AV6error;
+               new GeneXus.Programs.wallet.registered.createrubywalletfromgroupbackup(context ).execute(  AV30groupId,  AV17walletName,  AV34rubyDevice,  AV13newPass, out  GXt_char2) ;
+               AV6error = GXt_char2;
                AssignAttri("", false, "AV6error", AV6error);
             }
          }
       }
 
-      protected void E151M2( )
+      protected void E161M2( )
       {
          /* 'Cancel and Close' Routine */
          returnInSub = false;
@@ -1004,7 +1104,7 @@ namespace GeneXus.Programs.wallet.registered {
       {
       }
 
-      protected void E161M2( )
+      protected void E171M2( )
       {
          /* Load Routine */
          returnInSub = false;
@@ -1052,7 +1152,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611238561989", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261130920522", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1068,7 +1168,7 @@ namespace GeneXus.Programs.wallet.registered {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/registered/resotregroupwallet.js", "?202611238561989", false, true, false);
+         context.AddJavascriptSource("wallet/registered/resotregroupwallet.js", "?20261130920522", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -1078,6 +1178,8 @@ namespace GeneXus.Programs.wallet.registered {
          radavKeystorage.WebTags = "";
          radavKeystorage.addItem("Software", "Software (the password protects the keys)", 0);
          radavKeystorage.addItem("Ruby", "Ruby hardware key", 0);
+         radavKeystorage.addItem("Trezor", "Trezor hardware wallet", 0);
+         radavKeystorage.addItem("Jade", "Jade hardware wallet (Blockstream)", 0);
          cmbavRubydevice.Name = "vRUBYDEVICE";
          cmbavRubydevice.WebTags = "";
          if ( cmbavRubydevice.ItemCount > 0 )
@@ -1094,6 +1196,7 @@ namespace GeneXus.Programs.wallet.registered {
          radavKeystorage_Internalname = "vKEYSTORAGE";
          cmbavRubydevice_Internalname = "vRUBYDEVICE";
          bttFindruby_Internalname = "FINDRUBY";
+         edtavRubyemulator_Internalname = "vRUBYEMULATOR";
          lblRubyhelp_Internalname = "RUBYHELP";
          lblRubyfingerprint_Internalname = "RUBYFINGERPRINT";
          edtavNewpass_Internalname = "vNEWPASS";
@@ -1119,6 +1222,9 @@ namespace GeneXus.Programs.wallet.registered {
          lblRubyfingerprint_Caption = " ";
          lblRubyfingerprint_Visible = 1;
          lblRubyhelp_Visible = 1;
+         edtavRubyemulator_Jsonclick = "";
+         edtavRubyemulator_Enabled = 1;
+         edtavRubyemulator_Visible = 1;
          bttFindruby_Visible = 1;
          cmbavRubydevice_Jsonclick = "";
          cmbavRubydevice.Enabled = 1;
@@ -1129,7 +1235,7 @@ namespace GeneXus.Programs.wallet.registered {
          Form.Background = "";
          Form.Textcolor = 0;
          Form.Backcolor = (int)(0xFFFFFF);
-         Form.Caption = "Resotre Group Wallet";
+         Form.Caption = "Restore Group Wallet";
          if ( context.isSpaRequest( ) )
          {
             enableJsOutput();
@@ -1143,14 +1249,16 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override void InitializeDynEvents( )
       {
-         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"}]}""");
-         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED","""{"handler":"E121M2","iparms":[{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"}]""");
-         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED",""","oparms":[{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"lblRubyfingerprint_Caption","ctrl":"RUBYFINGERPRINT","prop":"Caption"},{"av":"cmbavRubydevice"},{"ctrl":"FINDRUBY","prop":"Visible"},{"av":"lblRubyhelp_Visible","ctrl":"RUBYHELP","prop":"Visible"},{"av":"lblRubyfingerprint_Visible","ctrl":"RUBYFINGERPRINT","prop":"Visible"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
-         setEventMetadata("'FIND RUBY'","""{"handler":"E131M2","iparms":[]""");
+         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV37wallet","fld":"vWALLET","hsh":true,"type":""},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"}]}""");
+         setEventMetadata("VRUBYEMULATOR.CONTROLVALUECHANGED","""{"handler":"E121M2","iparms":[{"av":"AV37wallet","fld":"vWALLET","hsh":true,"type":""},{"av":"AV39rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"}]""");
+         setEventMetadata("VRUBYEMULATOR.CONTROLVALUECHANGED",""","oparms":[{"av":"cmbavRubydevice"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
+         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED","""{"handler":"E131M2","iparms":[{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"},{"av":"AV37wallet","fld":"vWALLET","hsh":true,"type":""},{"av":"AV39rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"}]""");
+         setEventMetadata("VKEYSTORAGE.CONTROLVALUECHANGED",""","oparms":[{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"lblRubyfingerprint_Caption","ctrl":"RUBYFINGERPRINT","prop":"Caption"},{"av":"cmbavRubydevice"},{"ctrl":"FINDRUBY","prop":"Visible"},{"av":"lblRubyhelp_Visible","ctrl":"RUBYHELP","prop":"Visible"},{"av":"lblRubyfingerprint_Visible","ctrl":"RUBYFINGERPRINT","prop":"Visible"},{"av":"edtavRubyemulator_Visible","ctrl":"vRUBYEMULATOR","prop":"Visible"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
+         setEventMetadata("'FIND RUBY'","""{"handler":"E141M2","iparms":[{"av":"AV37wallet","fld":"vWALLET","hsh":true,"type":""},{"av":"AV39rubyEmulator","fld":"vRUBYEMULATOR","type":"svchar"}]""");
          setEventMetadata("'FIND RUBY'",""","oparms":[{"av":"cmbavRubydevice"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]}""");
-         setEventMetadata("'RESTORE WALLET'","""{"handler":"E141M2","iparms":[{"av":"AV17walletName","fld":"vWALLETNAME","type":"char"},{"av":"AV13newPass","fld":"vNEWPASS","type":"char"},{"av":"AV14newPassConfirm","fld":"vNEWPASSCONFIRM","type":"char"},{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"},{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"cmbavRubydevice"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]""");
+         setEventMetadata("'RESTORE WALLET'","""{"handler":"E151M2","iparms":[{"av":"AV17walletName","fld":"vWALLETNAME","type":"char"},{"av":"radavKeystorage"},{"av":"AV33keyStorage","fld":"vKEYSTORAGE","type":"char"},{"av":"AV13newPass","fld":"vNEWPASS","type":"char"},{"av":"AV14newPassConfirm","fld":"vNEWPASSCONFIRM","type":"char"},{"av":"AV30groupId","fld":"vGROUPID","hsh":true,"type":"guid"},{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"cmbavRubydevice"},{"av":"AV34rubyDevice","fld":"vRUBYDEVICE","type":"svchar"}]""");
          setEventMetadata("'RESTORE WALLET'",""","oparms":[{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"AV13newPass","fld":"vNEWPASS","type":"char"},{"av":"AV14newPassConfirm","fld":"vNEWPASSCONFIRM","type":"char"}]}""");
-         setEventMetadata("'CANCEL AND CLOSE'","""{"handler":"E151M2","iparms":[]}""");
+         setEventMetadata("'CANCEL AND CLOSE'","""{"handler":"E161M2","iparms":[]}""");
          setEventMetadata("VALIDV_KEYSTORAGE","""{"handler":"Validv_Keystorage","iparms":[]}""");
          return  ;
       }
@@ -1172,6 +1280,7 @@ namespace GeneXus.Programs.wallet.registered {
          sDynURL = "";
          FormProcess = "";
          bodyStyle = "";
+         AV37wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXKey = "";
          AV6error = "";
          GX_FocusControl = "";
@@ -1184,6 +1293,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV33keyStorage = "";
          AV34rubyDevice = "";
          bttFindruby_Jsonclick = "";
+         AV39rubyEmulator = "";
          lblRubyhelp_Jsonclick = "";
          lblRubyfingerprint_Jsonclick = "";
          AV13newPass = "";
@@ -1194,11 +1304,13 @@ namespace GeneXus.Programs.wallet.registered {
          EvtGridId = "";
          EvtRowId = "";
          sEvtType = "";
+         GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
          AV31fingerprint = "";
          AV36rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
          AV35rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
+         AV38emulatorDevice = "";
          AV24webSession = context.GetSession();
-         GXt_char1 = "";
+         GXt_char2 = "";
          BackMsgLst = new msglist();
          LclMsgLst = new msglist();
          /* GeneXus formulas. */
@@ -1215,6 +1327,8 @@ namespace GeneXus.Programs.wallet.registered {
       private short nGXWrapped ;
       private int edtavWalletname_Enabled ;
       private int bttFindruby_Visible ;
+      private int edtavRubyemulator_Visible ;
+      private int edtavRubyemulator_Enabled ;
       private int lblRubyhelp_Visible ;
       private int lblRubyfingerprint_Visible ;
       private int edtavNewpass_Enabled ;
@@ -1242,6 +1356,8 @@ namespace GeneXus.Programs.wallet.registered {
       private string cmbavRubydevice_Jsonclick ;
       private string bttFindruby_Internalname ;
       private string bttFindruby_Jsonclick ;
+      private string edtavRubyemulator_Internalname ;
+      private string edtavRubyemulator_Jsonclick ;
       private string lblRubyhelp_Internalname ;
       private string lblRubyhelp_Jsonclick ;
       private string lblRubyfingerprint_Internalname ;
@@ -1262,7 +1378,7 @@ namespace GeneXus.Programs.wallet.registered {
       private string EvtRowId ;
       private string sEvtType ;
       private string AV31fingerprint ;
-      private string GXt_char1 ;
+      private string GXt_char2 ;
       private bool entryPointCalled ;
       private bool toggleJsOutput ;
       private bool wbLoad ;
@@ -1272,6 +1388,8 @@ namespace GeneXus.Programs.wallet.registered {
       private bool returnInSub ;
       private bool AV26walletRestored ;
       private string AV34rubyDevice ;
+      private string AV39rubyEmulator ;
+      private string AV38emulatorDevice ;
       private Guid AV30groupId ;
       private Guid wcpOAV30groupId ;
       private IGxSession AV24webSession ;
@@ -1279,6 +1397,8 @@ namespace GeneXus.Programs.wallet.registered {
       private IGxDataStore dsDefault ;
       private GXRadio radavKeystorage ;
       private GXCombobox cmbavRubydevice ;
+      private GeneXus.Programs.wallet.SdtWallet AV37wallet ;
+      private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;
       private GeneXus.Programs.wallet.SdtRubyResult AV36rubyResult ;
       private GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor AV35rubyProcessor ;
       private msglist BackMsgLst ;

@@ -93,29 +93,32 @@ namespace GeneXus.Programs.wallet {
          AV32group_sdt.FromJSonString(AV33websession.Get("Group_EDIT_WALLET"), null);
          AV54transactionFileName = StringUtil.Trim( AV32group_sdt.gxTpr_Groupid.ToString()) + ".gtrn";
          AV24StoredTransactions.FromJSonString(new GeneXus.Programs.wallet.readjsonencfile(context).executeUdp(  AV54transactionFileName, out  AV11error), null);
-         if ( StringUtil.StrCmp(AV31wallet.gxTpr_Wallettype, "BIP86") == 0 )
-         {
-            AV10deserializedExtPubKey = AV12extKeyInfoRoot.gxTpr_Extended.gxTpr_Nuterpublickeytaproot;
-         }
-         else
-         {
-            AV11error = "We couldn't find the this type of wallet addresses";
-            cleanup();
-            if (true) return;
-         }
          if ( ( AV32group_sdt.gxTpr_Grouptype == 30 ) || ( AV32group_sdt.gxTpr_Grouptype == 60 ) || ( AV32group_sdt.gxTpr_Grouptype == 80 ) || ( AV32group_sdt.gxTpr_Grouptype == 90 ) )
          {
             GXt_objcol_char3 = AV68reserved;
             new GeneXus.Programs.wallet.getreservedaddresses(context ).execute(  AV32group_sdt.gxTpr_Groupid, out  GXt_objcol_char3) ;
             AV68reserved = GXt_objcol_char3;
             AV67receivingGap = (long)(20+AV68reserved.Count);
-            GXt_char4 = AV57error1;
-            new GeneXus.Programs.wallet.registered.deriveaddresssfordelegated(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  AV67receivingGap,  false, out  AV20sdt_addressessRec, out  GXt_char4) ;
-            AV57error1 = GXt_char4;
-            GXt_char4 = AV58error2;
-            new GeneXus.Programs.wallet.registered.deriveaddresssfordelegated(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  10,  true, out  AV19sdt_addressessChange, out  GXt_char4) ;
-            AV58error2 = GXt_char4;
-            AV11error = StringUtil.Trim( AV57error1) + StringUtil.Trim( AV58error2);
+            GXt_char4 = AV11error;
+            new GeneXus.Programs.wallet.registered.checkmultisiggroupkeys(context ).execute(  AV32group_sdt,  false, out  GXt_char4) ;
+            AV11error = GXt_char4;
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
+            {
+               GXt_char4 = AV57error1;
+               new GeneXus.Programs.wallet.registered.deriveaddresssfordelegated(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  AV67receivingGap,  false, out  AV20sdt_addressessRec, out  GXt_char4) ;
+               AV57error1 = GXt_char4;
+               GXt_char4 = AV58error2;
+               new GeneXus.Programs.wallet.registered.deriveaddresssfordelegated(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  10,  true, out  AV19sdt_addressessChange, out  GXt_char4) ;
+               AV58error2 = GXt_char4;
+               if ( ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV57error1))) )
+               {
+                  AV11error = StringUtil.Trim( AV57error1);
+               }
+               else
+               {
+                  AV11error = StringUtil.Trim( AV58error2);
+               }
+            }
          }
          else if ( AV32group_sdt.gxTpr_Grouptype == 20 )
          {
@@ -155,13 +158,26 @@ namespace GeneXus.Programs.wallet {
             new GeneXus.Programs.wallet.getreservedaddresses(context ).execute(  AV32group_sdt.gxTpr_Groupid, out  GXt_objcol_char3) ;
             AV68reserved = GXt_objcol_char3;
             AV67receivingGap = (long)(20+AV68reserved.Count);
-            GXt_char4 = AV57error1;
-            new GeneXus.Programs.wallet.registered.deriveaddresssforlegacy(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  AV67receivingGap,  false, out  AV20sdt_addressessRec, out  GXt_char4) ;
-            AV57error1 = GXt_char4;
-            GXt_char4 = AV58error2;
-            new GeneXus.Programs.wallet.registered.deriveaddresssforlegacy(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  10,  true, out  AV19sdt_addressessChange, out  GXt_char4) ;
-            AV58error2 = GXt_char4;
-            AV11error = StringUtil.Trim( AV57error1) + StringUtil.Trim( AV58error2);
+            GXt_char4 = AV11error;
+            new GeneXus.Programs.wallet.registered.checkmultisiggroupkeys(context ).execute(  AV32group_sdt,  false, out  GXt_char4) ;
+            AV11error = GXt_char4;
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
+            {
+               GXt_char4 = AV57error1;
+               new GeneXus.Programs.wallet.registered.deriveaddresssforlegacy(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  AV67receivingGap,  false, out  AV20sdt_addressessRec, out  GXt_char4) ;
+               AV57error1 = GXt_char4;
+               GXt_char4 = AV58error2;
+               new GeneXus.Programs.wallet.registered.deriveaddresssforlegacy(context ).execute(  AV24StoredTransactions,  AV32group_sdt,  AV31wallet.gxTpr_Networktype,  10,  true, out  AV19sdt_addressessChange, out  GXt_char4) ;
+               AV58error2 = GXt_char4;
+               if ( ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV57error1))) )
+               {
+                  AV11error = StringUtil.Trim( AV57error1);
+               }
+               else
+               {
+                  AV11error = StringUtil.Trim( AV58error2);
+               }
+            }
          }
          else
          {
@@ -315,7 +331,6 @@ namespace GeneXus.Programs.wallet {
          AV33websession = context.GetSession();
          AV54transactionFileName = "";
          AV24StoredTransactions = new GeneXus.Programs.wallet.SdtStoredTransactions(context);
-         AV10deserializedExtPubKey = "";
          AV68reserved = new GxSimpleCollection<string>();
          AV57error1 = "";
          AV20sdt_addressessRec = new GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem>( context, "SDT_AddressessItem", "distributedcryptography");
@@ -354,7 +369,6 @@ namespace GeneXus.Programs.wallet {
       private decimal GXt_decimal7 ;
       private string AV11error ;
       private string AV54transactionFileName ;
-      private string AV10deserializedExtPubKey ;
       private string AV57error1 ;
       private string AV58error2 ;
       private string AV63base64_secret ;

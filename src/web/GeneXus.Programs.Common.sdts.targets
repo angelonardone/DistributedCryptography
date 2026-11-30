@@ -178,6 +178,8 @@
  	<Compile Include="$(WebDirectory)\wallet\type_SdtSDTAddressHistory.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtSDT_Json_Enc.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtSDT_ReturnAddresses_SDT_ReturnAddressesItem.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtSentTransactions.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtSentTransactions_TransactionItem.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtStoredTransactions.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtStoredTransactions_TransactionItem.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtStoredTransactions_TransactionItem_UsedIn.cs" />
@@ -188,6 +190,11 @@
  	<Compile Include="$(WebDirectory)\wallet\type_SdtWallet.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletAddressItem.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletInfo.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletSpendRecipient.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletSpendRequest.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletSpendResult.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletSpendResult_inputsItem.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletSpendResult_outputsItem.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtWalletTransactionItem.cs" />
 
 </ItemGroup>

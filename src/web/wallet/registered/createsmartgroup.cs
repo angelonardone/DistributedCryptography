@@ -248,6 +248,8 @@ namespace GeneXus.Programs.wallet.registered {
 
       protected void send_integrity_footer_hashes( )
       {
+         GxWebStd.gx_hidden_field( context, "vSUBGROUPTYPE", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV14subGroupType), 4, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, "gxhash_vSUBGROUPTYPE", GetSecureSignedToken( "", context.localUtil.Format( (decimal)(AV14subGroupType), "ZZZ9"), context));
          GXKey = Decrypt64( context.GetCookie( "GX_SESSION_ID"), Crypto.GetServerKey( ));
       }
 
@@ -257,6 +259,8 @@ namespace GeneXus.Programs.wallet.registered {
          /* Send saved values. */
          send_integrity_footer_hashes( ) ;
          GxWebStd.gx_hidden_field( context, "vERROR", StringUtil.RTrim( AV6error));
+         GxWebStd.gx_hidden_field( context, "vSUBGROUPTYPE", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV14subGroupType), 4, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, "gxhash_vSUBGROUPTYPE", GetSecureSignedToken( "", context.localUtil.Format( (decimal)(AV14subGroupType), "ZZZ9"), context));
       }
 
       public override void RenderHtmlCloseForm( )
@@ -626,6 +630,8 @@ namespace GeneXus.Programs.wallet.registered {
 
       protected void send_integrity_lvl_hashes1I2( )
       {
+         GxWebStd.gx_hidden_field( context, "vSUBGROUPTYPE", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV14subGroupType), 4, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, "gxhash_vSUBGROUPTYPE", GetSecureSignedToken( "", context.localUtil.Format( (decimal)(AV14subGroupType), "ZZZ9"), context));
       }
 
       protected void before_start_formulas( )
@@ -694,46 +700,59 @@ namespace GeneXus.Programs.wallet.registered {
             }
             else
             {
-               AV7group_sdt.gxTpr_Grouptype = AV9groupType;
-               if ( AV9groupType == 40 )
+               new GeneXus.Programs.wallet.registered.checkdevicewalletgroup(context ).execute(  AV9groupType,  AV14subGroupType,  true, out  AV6error) ;
+               AssignAttri("", false, "AV6error", AV6error);
+               if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
                {
-                  AV7group_sdt.gxTpr_Isactive = true;
-                  GXt_char1 = AV6error;
-                  GXt_char2 = AV7group_sdt.gxTpr_Encpassword;
-                  GXt_char3 = AV7group_sdt.gxTpr_Encryptedtextshare;
-                  new GeneXus.Programs.distributedcryptographylib.encryptjson(context ).execute(  "_empty_",  "", out  GXt_char2, out  GXt_char3, out  GXt_char1) ;
-                  AV7group_sdt.gxTpr_Encpassword = GXt_char2;
-                  AV7group_sdt.gxTpr_Encryptedtextshare = GXt_char3;
-                  AV6error = GXt_char1;
-                  AssignAttri("", false, "AV6error", AV6error);
+                  GX_msglist.addItem(AV6error);
                }
-               AV7group_sdt.gxTpr_Groupname = StringUtil.Trim( AV8groupName);
-               AV7group_sdt.gxTpr_Amigroupowner = true;
-               if ( (Guid.Empty==AV7group_sdt.gxTpr_Groupid) )
+               else
                {
-                  GXt_char3 = AV6error;
-                  new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV7group_sdt, out  AV10grpupId, out  GXt_char3) ;
-                  AV6error = GXt_char3;
-                  AssignAttri("", false, "AV6error", AV6error);
-                  GXt_char3 = AV13encryptionKey;
-                  new GeneXus.Programs.wallet.getlastjasonencritionkey(context ).execute( out  GXt_char3) ;
-                  AV13encryptionKey = GXt_char3;
-                  if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+                  AV7group_sdt.gxTpr_Grouptype = AV9groupType;
+                  if ( AV9groupType == 40 )
                   {
-                     AV7group_sdt.gxTpr_Groupid = AV10grpupId;
-                     AV7group_sdt.gxTpr_Othergroup.gxTpr_Referencegroupid = AV10grpupId;
-                     AV7group_sdt.gxTpr_Othergroup.gxTpr_Encpassword = AV13encryptionKey;
-                     AV5all_groups_sdt.Add(AV7group_sdt, 0);
-                     new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  "gropus.enc",  AV5all_groups_sdt.ToJSonString(false), out  AV6error) ;
+                     AV7group_sdt.gxTpr_Isactive = true;
+                     GXt_char1 = AV6error;
+                     GXt_char2 = AV7group_sdt.gxTpr_Encpassword;
+                     GXt_char3 = AV7group_sdt.gxTpr_Encryptedtextshare;
+                     new GeneXus.Programs.distributedcryptographylib.encryptjson(context ).execute(  "_empty_",  "", out  GXt_char2, out  GXt_char3, out  GXt_char1) ;
+                     AV7group_sdt.gxTpr_Encpassword = GXt_char2;
+                     AV7group_sdt.gxTpr_Encryptedtextshare = GXt_char3;
+                     AV6error = GXt_char1;
                      AssignAttri("", false, "AV6error", AV6error);
+                  }
+                  AV7group_sdt.gxTpr_Groupname = StringUtil.Trim( AV8groupName);
+                  AV7group_sdt.gxTpr_Amigroupowner = true;
+                  if ( (Guid.Empty==AV7group_sdt.gxTpr_Groupid) )
+                  {
+                     GXt_char3 = AV6error;
+                     new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV7group_sdt, out  AV10grpupId, out  GXt_char3) ;
+                     AV6error = GXt_char3;
+                     AssignAttri("", false, "AV6error", AV6error);
+                     GXt_char3 = AV13encryptionKey;
+                     new GeneXus.Programs.wallet.getlastjasonencritionkey(context ).execute( out  GXt_char3) ;
+                     AV13encryptionKey = GXt_char3;
                      if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
                      {
-                        context.setWebReturnParms(new Object[] {});
-                        context.setWebReturnParmsMetadata(new Object[] {});
-                        context.wjLocDisableFrm = 1;
-                        context.nUserReturn = 1;
-                        returnInSub = true;
-                        if (true) return;
+                        AV7group_sdt.gxTpr_Groupid = AV10grpupId;
+                        AV7group_sdt.gxTpr_Othergroup.gxTpr_Referencegroupid = AV10grpupId;
+                        AV7group_sdt.gxTpr_Othergroup.gxTpr_Encpassword = AV13encryptionKey;
+                        AV5all_groups_sdt.Add(AV7group_sdt, 0);
+                        new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  "gropus.enc",  AV5all_groups_sdt.ToJSonString(false), out  AV6error) ;
+                        AssignAttri("", false, "AV6error", AV6error);
+                        if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+                        {
+                           context.setWebReturnParms(new Object[] {});
+                           context.setWebReturnParmsMetadata(new Object[] {});
+                           context.wjLocDisableFrm = 1;
+                           context.nUserReturn = 1;
+                           returnInSub = true;
+                           if (true) return;
+                        }
+                        else
+                        {
+                           GX_msglist.addItem(AV6error);
+                        }
                      }
                      else
                      {
@@ -742,12 +761,8 @@ namespace GeneXus.Programs.wallet.registered {
                   }
                   else
                   {
-                     GX_msglist.addItem(AV6error);
+                     GX_msglist.addItem("unexpected error");
                   }
-               }
-               else
-               {
-                  GX_msglist.addItem("unexpected error");
                }
             }
          }
@@ -815,7 +830,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611238561727", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309204899", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -831,7 +846,7 @@ namespace GeneXus.Programs.wallet.registered {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/registered/createsmartgroup.js", "?202611238561727", false, true, false);
+         context.AddJavascriptSource("wallet/registered/createsmartgroup.js", "?202611309204899", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -897,8 +912,8 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override void InitializeDynEvents( )
       {
-         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[]}""");
-         setEventMetadata("'CREATE'","""{"handler":"E121I2","iparms":[{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"cmbavGrouptype"},{"av":"AV9groupType","fld":"vGROUPTYPE","pic":"ZZZ9","type":"int"},{"av":"AV8groupName","fld":"vGROUPNAME","type":"char"}]""");
+         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"AV14subGroupType","fld":"vSUBGROUPTYPE","pic":"ZZZ9","hsh":true,"type":"int"}]}""");
+         setEventMetadata("'CREATE'","""{"handler":"E121I2","iparms":[{"av":"AV6error","fld":"vERROR","type":"char"},{"av":"cmbavGrouptype"},{"av":"AV9groupType","fld":"vGROUPTYPE","pic":"ZZZ9","type":"int"},{"av":"AV8groupName","fld":"vGROUPNAME","type":"char"},{"av":"AV14subGroupType","fld":"vSUBGROUPTYPE","pic":"ZZZ9","hsh":true,"type":"int"}]""");
          setEventMetadata("'CREATE'",""","oparms":[{"av":"AV6error","fld":"vERROR","type":"char"}]}""");
          setEventMetadata("'CANCEL EDIT'","""{"handler":"E131I2","iparms":[]}""");
          setEventMetadata("VALIDV_GROUPTYPE","""{"handler":"Validv_Grouptype","iparms":[]}""");
@@ -951,6 +966,7 @@ namespace GeneXus.Programs.wallet.registered {
       private short nGotPars ;
       private short GxWebError ;
       private short gxajaxcallmode ;
+      private short AV14subGroupType ;
       private short wbEnd ;
       private short wbStart ;
       private short AV9groupType ;

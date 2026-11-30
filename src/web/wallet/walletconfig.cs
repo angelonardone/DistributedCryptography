@@ -937,7 +937,7 @@ namespace GeneXus.Programs.wallet {
             AV5electrumConfig = GXt_SdtConnectionParameters_ConnectionParametersItem2;
             AV10electrumHost = StringUtil.Trim( AV5electrumConfig.gxTpr_Hostname);
             AssignAttri("", false, "AV10electrumHost", AV10electrumHost);
-            if ( StringUtil.StrCmp(AV9walletInfo.gxTpr_Wallettype, "BIP86") == 0 )
+            if ( new GeneXus.Programs.wallet.cangoonline(context).executeUdp( ) )
             {
                grpGroupserver_Caption = "Login server ("+StringUtil.Trim( AV9walletInfo.gxTpr_Networktype)+")";
                AssignProp("", false, grpGroupserver_Internalname, "Caption", grpGroupserver_Caption, true);
@@ -1116,7 +1116,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611238562824", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261130921011", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1132,7 +1132,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/walletconfig.js", "?202611238562824", false, true, false);
+         context.AddJavascriptSource("wallet/walletconfig.js", "?20261130921011", false, true, false);
          /* End function include_jscripts */
       }
 

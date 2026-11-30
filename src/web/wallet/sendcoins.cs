@@ -904,6 +904,16 @@ namespace GeneXus.Programs.wallet {
             bttSendcoins_Caption = "Send Coins (confirm on Ruby)";
             AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
          }
+         if ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Trezor") == 0 )
+         {
+            bttSendcoins_Caption = "Send Coins (confirm on the Trezor)";
+            AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
+         }
+         if ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Jade") == 0 )
+         {
+            bttSendcoins_Caption = "Send Coins (confirm on the Jade)";
+            AssignProp("", false, bttSendcoins_Internalname, "Caption", bttSendcoins_Caption, true);
+         }
       }
 
       protected void E13082( )
@@ -963,7 +973,7 @@ namespace GeneXus.Programs.wallet {
             }
             else
             {
-               if ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Ruby") == 0 )
+               if ( ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV34walletInfo.gxTpr_Keystorage, "Jade") == 0 ) )
                {
                   /* Execute user subroutine: 'SEND PAYMENT' */
                   S132 ();
@@ -1245,7 +1255,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261123856392", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309203377", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1262,7 +1272,7 @@ namespace GeneXus.Programs.wallet {
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
          context.AddJavascriptSource("gxdec.js", "?"+context.GetBuildNumber( 1450520), false, true, false);
-         context.AddJavascriptSource("wallet/sendcoins.js", "?20261123856392", false, true, false);
+         context.AddJavascriptSource("wallet/sendcoins.js", "?202611309203377", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }

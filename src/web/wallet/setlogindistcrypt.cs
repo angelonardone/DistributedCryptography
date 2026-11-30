@@ -60,6 +60,10 @@ namespace GeneXus.Programs.wallet {
          AV11error = GXt_char2;
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
          {
+            new GeneXus.Programs.wallet.loginkeytaproot(context ).execute( ref  AV8keyInfo, out  AV11error) ;
+         }
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
+         {
             AV9WebSession.Set("LoginDistCryptKey", AV8keyInfo.ToJSonString(false, true));
          }
          else

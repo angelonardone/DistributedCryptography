@@ -45,14 +45,15 @@
 	<ItemGroup>
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccdecrypt.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setmasterfingerprint.cs" />
+		<Compile Include = "$(WebDirectory)\receivefromnoster.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluser.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\argon2encryption.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\settnostrconnectionid.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setextkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\rubykeyinfofromextkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\readwallet.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\loginkeytaproot.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccenctrypt.cs" />
-		<Compile Include = "$(WebDirectory)\receivefromnoster.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjson.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\cleanprivatekeys.cs" />
@@ -72,6 +73,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\registered\getlastchattime.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\getnostrconnectionid.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setwallet.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\unlockjadewallet.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\connect.cs" />
 		<Compile Include = "$(WebDirectory)\hsm\inithsm.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setkey.cs" />
@@ -89,6 +91,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\setlogindistcrypt.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setfileenckey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getaccountkeypath.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\unlocktrezorwallet.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\createandsaveexternaluser.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\parse_serialized_extended_key.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\rubysetsessionkeys.cs" />

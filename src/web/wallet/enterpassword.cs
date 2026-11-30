@@ -389,7 +389,7 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Text block */
-            GxWebStd.gx_label_ctrl( context, lblRubyhint_Internalname, "This wallet uses Ruby: after Enter, type the PIN on Ruby (connected by USB) and wait until the wallet opens.", "", "", lblRubyhint_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblRubyhint_Visible, 1, 0, 0, "HLP_Wallet/EnterPassword.htm");
+            GxWebStd.gx_label_ctrl( context, lblRubyhint_Internalname, lblRubyhint_Caption, "", "", lblRubyhint_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblRubyhint_Visible, 1, 0, 0, "HLP_Wallet/EnterPassword.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
@@ -672,6 +672,20 @@ namespace GeneXus.Programs.wallet {
             lblRubyhint_Visible = 1;
             AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
          }
+         if ( StringUtil.StrCmp(AV10walletInfo.gxTpr_Keystorage, "Jade") == 0 )
+         {
+            lblRubyhint_Caption = "Connect your Jade by USB (close Blockstream Green if it is open). After Enter, enter the PIN on the Jade and wait until the wallet opens.";
+            AssignProp("", false, lblRubyhint_Internalname, "Caption", lblRubyhint_Caption, true);
+            lblRubyhint_Visible = 1;
+            AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
+         }
+         if ( StringUtil.StrCmp(AV10walletInfo.gxTpr_Keystorage, "Trezor") == 0 )
+         {
+            lblRubyhint_Caption = "Connect your Trezor (and keep Trezor Suite or the Trezor Bridge running). After Enter, if the Trezor is locked, enter its PIN on the Trezor and wait until the wallet opens.";
+            AssignProp("", false, lblRubyhint_Internalname, "Caption", lblRubyhint_Caption, true);
+            lblRubyhint_Visible = 1;
+            AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
+         }
       }
 
       public void GXEnter( )
@@ -747,7 +761,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261123856634", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309203649", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -763,7 +777,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/enterpassword.js", "?20261123856634", false, true, false);
+         context.AddJavascriptSource("wallet/enterpassword.js", "?202611309203649", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -790,6 +804,7 @@ namespace GeneXus.Programs.wallet {
             disableJsOutput();
          }
          init_default_properties( ) ;
+         lblRubyhint_Caption = "This wallet uses Ruby: after Enter, type the PIN on Ruby (connected by USB) and wait until the wallet opens.";
          lblRubyhint_Visible = 1;
          edtavCode_Jsonclick = "";
          edtavCode_Enabled = 1;
@@ -891,6 +906,7 @@ namespace GeneXus.Programs.wallet {
       private string AV9code ;
       private string edtavCode_Jsonclick ;
       private string lblRubyhint_Internalname ;
+      private string lblRubyhint_Caption ;
       private string lblRubyhint_Jsonclick ;
       private string ClassString ;
       private string StyleString ;

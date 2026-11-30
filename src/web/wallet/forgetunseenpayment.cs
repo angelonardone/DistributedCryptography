@@ -78,21 +78,15 @@ namespace GeneXus.Programs.wallet {
             if (true) return;
          }
          AV10count = 0;
-         AV17GXV1 = 1;
-         while ( AV17GXV1 <= AV13StoredTransactions.gxTpr_Transaction.Count )
+         AV18GXV1 = 1;
+         while ( AV18GXV1 <= AV13StoredTransactions.gxTpr_Transaction.Count )
          {
-            AV16TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV13StoredTransactions.gxTpr_Transaction.Item(AV17GXV1));
+            AV16TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV13StoredTransactions.gxTpr_Transaction.Item(AV18GXV1));
             if ( StringUtil.StrCmp(StringUtil.Trim( AV16TransactionItem.gxTpr_Usedin.gxTpr_Transactionid), StringUtil.Trim( AV15transactionId)) == 0 )
             {
-               AV10count = (short)(AV10count+1);
-               if ( AV16TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Count > 0 )
-               {
-                  AV11error = "The server has seen this payment: it can not be forgotten";
-                  cleanup();
-                  if (true) return;
-               }
+               AV10count = (long)(AV10count+1);
             }
-            AV17GXV1 = (int)(AV17GXV1+1);
+            AV18GXV1 = (int)(AV18GXV1+1);
          }
          if ( AV10count == 0 )
          {
@@ -103,27 +97,43 @@ namespace GeneXus.Programs.wallet {
          GXt_char1 = AV9auxError;
          new GeneXus.Programs.electrum.get_transaction(context ).execute(  StringUtil.Trim( AV15transactionId),  20, out  AV12messageResponse, out  GXt_char1) ;
          AV9auxError = GXt_char1;
-         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV9auxError)) && ( StringUtil.StringSearch( AV12messageResponse, "\"result\"", 1) > 0 ) && ( StringUtil.StringSearch( AV12messageResponse, "\"error\"", 1) == 0 ) )
+         if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV9auxError)) )
+         {
+            AV11error = "The Electrum server could not be asked (" + StringUtil.Trim( AV9auxError) + "): nothing was forgotten";
+            cleanup();
+            if (true) return;
+         }
+         if ( ( StringUtil.StringSearch( AV12messageResponse, "\"result\"", 1) > 0 ) && ( StringUtil.StringSearch( AV12messageResponse, "\"error\"", 1) == 0 ) )
          {
             AV11error = "The network has this payment (in a block or waiting for one): it can not be forgotten. Press Rescan Balance in the Wallet Balance tab and the wallet will show it";
             cleanup();
             if (true) return;
          }
-         AV18GXV2 = 1;
-         while ( AV18GXV2 <= AV13StoredTransactions.gxTpr_Transaction.Count )
+         AV17keptStored = new GeneXus.Programs.wallet.SdtStoredTransactions(context);
+         AV19GXV2 = 1;
+         while ( AV19GXV2 <= AV13StoredTransactions.gxTpr_Transaction.Count )
          {
-            AV16TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV13StoredTransactions.gxTpr_Transaction.Item(AV18GXV2));
-            if ( StringUtil.StrCmp(StringUtil.Trim( AV16TransactionItem.gxTpr_Usedin.gxTpr_Transactionid), StringUtil.Trim( AV15transactionId)) == 0 )
+            AV16TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV13StoredTransactions.gxTpr_Transaction.Item(AV19GXV2));
+            if ( StringUtil.StrCmp(StringUtil.Trim( AV16TransactionItem.gxTpr_Transactionid), StringUtil.Trim( AV15transactionId)) != 0 )
             {
-               AV16TransactionItem.gxTpr_Usedin.gxTpr_Transactionid = "";
-               AV16TransactionItem.gxTpr_Usedin.gxTpr_Datetime = AV8emptyDateTime;
-               AV16TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Clear();
+               if ( StringUtil.StrCmp(StringUtil.Trim( AV16TransactionItem.gxTpr_Usedin.gxTpr_Transactionid), StringUtil.Trim( AV15transactionId)) == 0 )
+               {
+                  AV16TransactionItem.gxTpr_Usedin.gxTpr_Transactionid = "";
+                  AV16TransactionItem.gxTpr_Usedin.gxTpr_Datetime = AV8emptyDateTime;
+                  AV16TransactionItem.gxTpr_Usedin.gxTpr_Dropped = false;
+                  AV16TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Clear();
+               }
+               AV17keptStored.gxTpr_Transaction.Add(AV16TransactionItem, 0);
             }
-            AV18GXV2 = (int)(AV18GXV2+1);
+            AV19GXV2 = (int)(AV19GXV2+1);
          }
          GXt_char1 = AV11error;
-         new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  AV14transactionFileName,  AV13StoredTransactions.ToJSonString(false, true), out  GXt_char1) ;
+         new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  AV14transactionFileName,  AV17keptStored.ToJSonString(false, true), out  GXt_char1) ;
          AV11error = GXt_char1;
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
+         {
+            new GeneXus.Programs.sudodb.removetransaction(context ).execute(  AV15transactionId, out  AV9auxError) ;
+         }
          cleanup();
       }
 
@@ -144,14 +154,15 @@ namespace GeneXus.Programs.wallet {
          AV16TransactionItem = new GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem(context);
          AV9auxError = "";
          AV12messageResponse = "";
+         AV17keptStored = new GeneXus.Programs.wallet.SdtStoredTransactions(context);
          AV8emptyDateTime = (DateTime)(DateTime.MinValue);
          GXt_char1 = "";
          /* GeneXus formulas. */
       }
 
-      private short AV10count ;
-      private int AV17GXV1 ;
-      private int AV18GXV2 ;
+      private int AV18GXV1 ;
+      private int AV19GXV2 ;
+      private long AV10count ;
       private string AV14transactionFileName ;
       private string AV11error ;
       private string AV9auxError ;
@@ -161,6 +172,7 @@ namespace GeneXus.Programs.wallet {
       private string AV15transactionId ;
       private GeneXus.Programs.wallet.SdtStoredTransactions AV13StoredTransactions ;
       private GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem AV16TransactionItem ;
+      private GeneXus.Programs.wallet.SdtStoredTransactions AV17keptStored ;
       private string aP2_error ;
    }
 

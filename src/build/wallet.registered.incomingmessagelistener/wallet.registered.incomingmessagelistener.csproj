@@ -46,16 +46,17 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include = "$(WebDirectory)\wallet\registered\deletemessage.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\publishephemeral.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\ischatstored.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\registered\appendcontactchat.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getextkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\finalizemusig2room.cs" />
 		<Compile Include = "$(WebDirectory)\desktopappservicesrestgetmesssagesget.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\cleanqueue.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\getelectrumconfigfornetworktype.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\signwithgroupskey.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\broadcast_transaction.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\registered\deletemessage.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\findchangeaddress.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\publish.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\postupdategroup.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getlocalgroupbyid.cs" />
@@ -94,13 +95,14 @@
 		<Compile Include = "$(WebDirectory)\wallet\getlogindistcrypt.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\savejsonencfile.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getserverparameters.cs" />
-		<Compile Include = "$(WebDirectory)\nbitcoin\eccsignmsg.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\createexpubtkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\sendmusig2roommessage.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\updatetransactionsaftercoinsent.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getmessages.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\removeprivatenames.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\verifyincomingmessage.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getgroupidbyreference.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\appendcontactchat.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\hmacsha256hex.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getserverbaseurl.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\disconnect.cs" />
@@ -109,6 +111,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\isosunix.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\insertinvitationoncontact.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\searchinalladdress.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\eccsignmsg.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\sealmessage.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\musig2roomsendnonces.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\authorizeincomingmessage.cs" />
@@ -143,11 +146,14 @@
 		<Compile Include = "$(WebDirectory)\wallet\gethistorywithbalance.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\updatedeclinedinvitationongroup.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\sendrawtransaction.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\deriveoneaddressfromextpubkey.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\cangoonline.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\receivedfinishedmusig.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\updateacceptedinvitationongroup.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\sendmessage.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\signbip322.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\setelectrumconnid.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\parse_serialized_extended_key.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\receivedonemusign.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\readmusig2rooms.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\getunixtimemilisecondsutc.cs" />

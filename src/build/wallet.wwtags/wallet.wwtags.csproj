@@ -69,7 +69,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\iswalletopen.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getdfaultjasonkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\postgrouprecords.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\getvaultpasswordlinks.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\cangoonline.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluserpublic.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\writevault.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getcontactid.cs" />
@@ -93,6 +93,7 @@
 		<Compile Include = "$(WebDirectory)\distcrypt\decryptwithgroupskey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\readjsonencfile.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjsonwithpassword.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getvaultpasswordlinks.cs" />
 
 	</ItemGroup>
 

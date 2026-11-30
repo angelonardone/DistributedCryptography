@@ -40,6 +40,8 @@ namespace GeneXus.Programs.wallet
 
 			gxTv_SdtExtendeSecretAndAuthenticator_Seed = "";
 
+			gxTv_SdtExtendeSecretAndAuthenticator_Jadeutilitywords = "";
+
 		}
 
 		public SdtExtendeSecretAndAuthenticator(IGxContext context)
@@ -77,6 +79,9 @@ namespace GeneXus.Programs.wallet
 
 
 			AddObjectProperty("Seed", gxTpr_Seed, false);
+
+
+			AddObjectProperty("JadeUtilityWords", gxTpr_Jadeutilitywords, false);
 
 			return;
 		}
@@ -147,6 +152,22 @@ namespace GeneXus.Programs.wallet
 
 
 
+
+		[SoapElement(ElementName="JadeUtilityWords")]
+		[XmlElement(ElementName="JadeUtilityWords")]
+		public string gxTpr_Jadeutilitywords
+		{
+			get {
+				return gxTv_SdtExtendeSecretAndAuthenticator_Jadeutilitywords; 
+			}
+			set {
+				gxTv_SdtExtendeSecretAndAuthenticator_Jadeutilitywords = value;
+				SetDirty("Jadeutilitywords");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -172,6 +193,7 @@ namespace GeneXus.Programs.wallet
 			gxTv_SdtExtendeSecretAndAuthenticator_Networktype = "";
 			gxTv_SdtExtendeSecretAndAuthenticator_Oraclekey = "";
 			gxTv_SdtExtendeSecretAndAuthenticator_Seed = "";
+			gxTv_SdtExtendeSecretAndAuthenticator_Jadeutilitywords = "";
 			return  ;
 		}
 
@@ -191,6 +213,9 @@ namespace GeneXus.Programs.wallet
 		 
 
 		protected string gxTv_SdtExtendeSecretAndAuthenticator_Seed;
+		 
+
+		protected string gxTv_SdtExtendeSecretAndAuthenticator_Jadeutilitywords;
 		 
 
 
@@ -263,6 +288,20 @@ namespace GeneXus.Programs.wallet
 			}
 			set { 
 				 sdt.gxTpr_Seed = value;
+			}
+		}
+
+		[JsonPropertyName("JadeUtilityWords")]
+		[JsonPropertyOrder(4)]
+		[DataMember(Name="JadeUtilityWords", Order=4)]
+		public  string gxTpr_Jadeutilitywords
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Jadeutilitywords);
+
+			}
+			set { 
+				 sdt.gxTpr_Jadeutilitywords = value;
 			}
 		}
 

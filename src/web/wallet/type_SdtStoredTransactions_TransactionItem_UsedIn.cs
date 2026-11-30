@@ -36,6 +36,7 @@ namespace GeneXus.Programs.wallet
 
 			gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Datetime = (DateTime)(DateTime.MinValue);
 
+
 		}
 
 		public SdtStoredTransactions_TransactionItem_UsedIn(IGxContext context)
@@ -95,6 +96,9 @@ namespace GeneXus.Programs.wallet
 			{
 				AddObjectProperty("UsedTo", gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Usedto, false);
 			}
+
+			AddObjectProperty("Dropped", gxTpr_Dropped, false);
+
 			return;
 		}
 		#endregion
@@ -197,6 +201,22 @@ namespace GeneXus.Programs.wallet
 		}
 
 
+
+		[SoapElement(ElementName="Dropped")]
+		[XmlElement(ElementName="Dropped")]
+		public bool gxTpr_Dropped
+		{
+			get {
+				return gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Dropped; 
+			}
+			set {
+				gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Dropped = value;
+				SetDirty("Dropped");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -223,6 +243,7 @@ namespace GeneXus.Programs.wallet
 			gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Datetime = (DateTime)(DateTime.MinValue);
 
 			gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Usedto_N = true;
+
 
 			datetime_STZ = (DateTime)(DateTime.MinValue);
 			sDateCnv = "";
@@ -251,6 +272,9 @@ namespace GeneXus.Programs.wallet
 		protected bool gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Usedto_N;
 		protected GXBaseCollection<SdtStoredTransactions_TransactionItem_UsedIn_UsedToItem> gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Usedto = null; 
 
+
+		protected bool gxTv_SdtStoredTransactions_TransactionItem_UsedIn_Dropped;
+		 
 
 
 		#endregion
@@ -326,6 +350,21 @@ namespace GeneXus.Programs.wallet
 			}
 			set {
 				value.LoadCollection(sdt.gxTpr_Usedto);
+			}
+		}
+
+		[JsonPropertyName("Dropped")]
+		[JsonPropertyOrder(4)]
+		[JsonConverter(typeof(BoolStringJsonConverter))]
+		[DataMember(Name="Dropped", Order=4)]
+		public bool gxTpr_Dropped
+		{
+			get { 
+				return sdt.gxTpr_Dropped;
+
+			}
+			set { 
+				sdt.gxTpr_Dropped = value;
 			}
 		}
 

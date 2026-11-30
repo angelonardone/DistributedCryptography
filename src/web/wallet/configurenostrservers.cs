@@ -469,7 +469,7 @@ namespace GeneXus.Programs.wallet {
             TempTags = "  onfocus=\"gx.evt.onfocus(this, 33,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
-            GxWebStd.gx_button_ctrl( context, bttResotredefault_Internalname, "", "Resotre Default", bttResotredefault_Jsonclick, 5, "Resotre Default", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'RESOTRE DEFAULT\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/ConfigureNostrServers.htm");
+            GxWebStd.gx_button_ctrl( context, bttResotredefault_Internalname, "", "Restore Default", bttResotredefault_Jsonclick, 5, "Restore Default", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'RESOTRE DEFAULT\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/ConfigureNostrServers.htm");
             GxWebStd.gx_div_end( context, "end", "top", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-4", "end", "top", "", "", "div");
@@ -941,7 +941,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611238562035", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309205222", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -957,7 +957,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/configurenostrservers.js", "?202611238562037", false, true, false);
+         context.AddJavascriptSource("wallet/configurenostrservers.js", "?202611309205222", false, true, false);
          /* End function include_jscripts */
       }
 

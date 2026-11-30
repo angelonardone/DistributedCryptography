@@ -78,12 +78,45 @@ namespace GeneXus.Programs.electrum {
       {
          /* GeneXus formulas */
          /* Output device settings */
-         GXt_char1 = AV8error;
-         new GeneXus.Programs.electrum.connect(context ).execute( out  GXt_char1) ;
-         AV8error = GXt_char1;
-         GXt_SdtConnection2 = AV16Connection;
-         new GeneXus.Programs.electrum.getelectrumconnid(context ).execute( out  GXt_SdtConnection2) ;
-         AV16Connection = GXt_SdtConnection2;
+         AV19attempt = 1;
+         while ( AV19attempt <= 2 )
+         {
+            GXt_char1 = AV8error;
+            new GeneXus.Programs.electrum.connect(context ).execute( out  GXt_char1) ;
+            AV8error = GXt_char1;
+            if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV8error)) )
+            {
+               if (true) break;
+            }
+            GXt_SdtConnection2 = AV16Connection;
+            new GeneXus.Programs.electrum.getelectrumconnid(context ).execute( out  GXt_SdtConnection2) ;
+            AV16Connection = GXt_SdtConnection2;
+            /* Execute user subroutine: 'SEND' */
+            S111 ();
+            if ( returnInSub )
+            {
+               cleanup();
+               if (true) return;
+            }
+            if ( ( AV19attempt == 1 ) && ( ( StringUtil.StringSearch( AV8error, "not found", 1) > 0 ) || ( StringUtil.StringSearch( AV8error, "Connection closed", 1) > 0 ) || ( StringUtil.StringSearch( AV8error, "not in the Open state", 1) > 0 ) || ( StringUtil.StringSearch( AV8error, "not writable", 1) > 0 ) || ( StringUtil.StringSearch( AV8error, "Error sending message", 1) > 0 ) ) )
+            {
+               AV16Connection = new GeneXus.Programs.electrum.SdtConnection(context);
+               new GeneXus.Programs.electrum.setelectrumconnid(context ).execute(  AV16Connection) ;
+               AV8error = "";
+               AV19attempt = (short)(AV19attempt+1);
+            }
+            else
+            {
+               if (true) break;
+            }
+         }
+         cleanup();
+      }
+
+      protected void S111( )
+      {
+         /* 'SEND' Routine */
+         returnInSub = false;
          if ( StringUtil.StrCmp(AV16Connection.gxTpr_Connectiontype, "tcp") == 0 )
          {
             if ( AV13messageType == 20 )
@@ -137,7 +170,6 @@ namespace GeneXus.Programs.electrum {
                AV8error = "We didn't recognize the Conection Type";
             }
          }
-         cleanup();
       }
 
       public override void cleanup( )
@@ -164,8 +196,10 @@ namespace GeneXus.Programs.electrum {
       }
 
       private short AV13messageType ;
+      private short AV19attempt ;
       private string AV8error ;
       private string GXt_char1 ;
+      private bool returnInSub ;
       private string AV11message ;
       private string AV14sendResponse ;
       private GeneXus.Programs.electrum.SdtConnection AV16Connection ;

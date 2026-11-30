@@ -127,21 +127,21 @@ namespace GeneXus.Programs.wallet {
             if (true) return;
          }
          AV12label = "";
-         AV28GXV1 = 1;
-         while ( AV28GXV1 <= AV22StoredTransactions.gxTpr_Transaction.Count )
+         AV32GXV1 = 1;
+         while ( AV32GXV1 <= AV22StoredTransactions.gxTpr_Transaction.Count )
          {
-            AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV28GXV1));
+            AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV32GXV1));
             if ( StringUtil.StrCmp(StringUtil.Trim( AV25TransactionItem.gxTpr_Usedin.gxTpr_Transactionid), StringUtil.Trim( AV24transactionId)) == 0 )
             {
                AV12label = StringUtil.Trim( AV25TransactionItem.gxTpr_Description);
             }
-            AV28GXV1 = (int)(AV28GXV1+1);
+            AV32GXV1 = (int)(AV32GXV1+1);
          }
          AV19outputRows = (GxSimpleCollection<string>)(GxRegex.Split(AV20outputsText,";"));
-         AV29GXV2 = 1;
-         while ( AV29GXV2 <= AV19outputRows.Count )
+         AV33GXV2 = 1;
+         while ( AV33GXV2 <= AV19outputRows.Count )
          {
-            AV18outputRow = ((string)AV19outputRows.Item(AV29GXV2));
+            AV18outputRow = ((string)AV19outputRows.Item(AV33GXV2));
             if ( ! String.IsNullOrEmpty(StringUtil.RTrim( StringUtil.Trim( AV18outputRow))) )
             {
                AV9fields = (GxSimpleCollection<string>)(GxRegex.Split(AV18outputRow,","));
@@ -153,23 +153,23 @@ namespace GeneXus.Programs.wallet {
                   AV16outputAddress = ((string)AV9fields.Item(3));
                   AV16outputAddress = StringUtil.Trim( AV16outputAddress);
                }
-               AV30GXV3 = 1;
-               while ( AV30GXV3 <= AV22StoredTransactions.gxTpr_Transaction.Count )
+               AV34GXV3 = 1;
+               while ( AV34GXV3 <= AV22StoredTransactions.gxTpr_Transaction.Count )
                {
-                  AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV30GXV3));
+                  AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV34GXV3));
                   if ( StringUtil.StrCmp(StringUtil.Trim( AV25TransactionItem.gxTpr_Usedin.gxTpr_Transactionid), StringUtil.Trim( AV24transactionId)) == 0 )
                   {
                      AV10found = false;
-                     AV31GXV4 = 1;
-                     while ( AV31GXV4 <= AV25TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Count )
+                     AV35GXV4 = 1;
+                     while ( AV35GXV4 <= AV25TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Count )
                      {
-                        AV26usedTo = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem_UsedIn_UsedToItem)AV25TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Item(AV31GXV4));
+                        AV26usedTo = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem_UsedIn_UsedToItem)AV25TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Item(AV35GXV4));
                         if ( AV26usedTo.gxTpr_N == AV17outputN )
                         {
                            AV10found = true;
                            if (true) break;
                         }
-                        AV31GXV4 = (int)(AV31GXV4+1);
+                        AV35GXV4 = (int)(AV35GXV4+1);
                      }
                      if ( ! AV10found )
                      {
@@ -180,26 +180,38 @@ namespace GeneXus.Programs.wallet {
                         AV25TransactionItem.gxTpr_Usedin.gxTpr_Usedto.Add(AV26usedTo, 0);
                      }
                   }
-                  AV30GXV3 = (int)(AV30GXV3+1);
+                  AV34GXV3 = (int)(AV34GXV3+1);
                }
                if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV16outputAddress)) )
                {
                   GXt_SdtSDT_Addressess_SDT_AddressessItem2 = AV15one_sdt_address;
                   new GeneXus.Programs.wallet.searchinalladdress(context ).execute(  AV16outputAddress, out  GXt_SdtSDT_Addressess_SDT_AddressessItem2) ;
                   AV15one_sdt_address = GXt_SdtSDT_Addressess_SDT_AddressessItem2;
+                  AV28personalFile = "transactions.trn";
+                  if ( ( StringUtil.StrCmp(StringUtil.Trim( AV15one_sdt_address.gxTpr_Address), AV16outputAddress) != 0 ) && ( StringUtil.StrCmp(StringUtil.Trim( AV23transactionFileName), StringUtil.Trim( AV28personalFile)) == 0 ) )
+                  {
+                     new GeneXus.Programs.wallet.findchangeaddress(context ).execute(  AV23transactionFileName,  AV16outputAddress, out  AV31isChange, out  AV30changeChain, out  AV29changeIndex) ;
+                     if ( AV31isChange )
+                     {
+                        AV15one_sdt_address = new GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem(context);
+                        AV15one_sdt_address.gxTpr_Address = AV16outputAddress;
+                        AV15one_sdt_address.gxTpr_Generatedtype = (short)(AV30changeChain);
+                        AV15one_sdt_address.gxTpr_Creationsequence = AV29changeIndex;
+                     }
+                  }
                   if ( StringUtil.StrCmp(StringUtil.Trim( AV15one_sdt_address.gxTpr_Address), AV16outputAddress) == 0 )
                   {
                      AV10found = false;
-                     AV32GXV5 = 1;
-                     while ( AV32GXV5 <= AV22StoredTransactions.gxTpr_Transaction.Count )
+                     AV36GXV5 = 1;
+                     while ( AV36GXV5 <= AV22StoredTransactions.gxTpr_Transaction.Count )
                      {
-                        AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV32GXV5));
+                        AV25TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV22StoredTransactions.gxTpr_Transaction.Item(AV36GXV5));
                         if ( ( StringUtil.StrCmp(StringUtil.Trim( AV25TransactionItem.gxTpr_Transactionid), StringUtil.Trim( AV24transactionId)) == 0 ) && ( AV25TransactionItem.gxTpr_N == AV17outputN ) )
                         {
                            AV10found = true;
                            if (true) break;
                         }
-                        AV32GXV5 = (int)(AV32GXV5+1);
+                        AV36GXV5 = (int)(AV36GXV5+1);
                      }
                      if ( ! AV10found )
                      {
@@ -218,7 +230,7 @@ namespace GeneXus.Programs.wallet {
                   }
                }
             }
-            AV29GXV2 = (int)(AV29GXV2+1);
+            AV33GXV2 = (int)(AV33GXV2+1);
          }
          GXt_char3 = AV8error;
          new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  AV23transactionFileName,  AV22StoredTransactions.ToJSonString(false, true), out  GXt_char3) ;
@@ -253,23 +265,28 @@ namespace GeneXus.Programs.wallet {
          AV26usedTo = new GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem_UsedIn_UsedToItem(context);
          AV15one_sdt_address = new GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem(context);
          GXt_SdtSDT_Addressess_SDT_AddressessItem2 = new GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem(context);
+         AV28personalFile = "";
          AV14newItem = new GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem(context);
          GXt_char3 = "";
          /* GeneXus formulas. */
       }
 
-      private int AV28GXV1 ;
-      private int AV29GXV2 ;
-      private int AV30GXV3 ;
-      private int AV31GXV4 ;
-      private int AV32GXV5 ;
+      private int AV32GXV1 ;
+      private int AV33GXV2 ;
+      private int AV34GXV3 ;
+      private int AV35GXV4 ;
+      private int AV36GXV5 ;
       private long AV17outputN ;
+      private long AV30changeChain ;
+      private long AV29changeIndex ;
       private decimal AV21outputValue ;
       private string AV23transactionFileName ;
       private string AV8error ;
       private string AV13networkName ;
+      private string AV28personalFile ;
       private string GXt_char3 ;
       private bool AV10found ;
+      private bool AV31isChange ;
       private string AV11hexTransaction ;
       private string AV20outputsText ;
       private string AV24transactionId ;

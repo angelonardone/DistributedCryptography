@@ -46,16 +46,20 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include = "$(WebDirectory)\sudodb\getrawtransactionfromdb.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getextkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\updategrouponlocalfiles.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\getelectrumconfigfornetworktype.cs" />
 		<Compile Include = "$(WebDirectory)\sudodb\savetolocaldb.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\grouprecordkindtag.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\findchangeaddress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\areenoughunusedaddresses.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\postupdategroup.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\buildaddressqrtext.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getlocalgroupbyid.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getgroupbyid.cs" />
 		<Compile Include = "$(WebDirectory)\desktopappservicesrestgetgroupget.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\savesenttransaction.cs" />
 		<Compile Include = "$(WebDirectory)\sudodb\gettransactionsfromaddress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setlastjasonencritpedkey.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\updateandsaveexternaluser.cs" />
@@ -66,6 +70,7 @@
 		<Compile Include = "$(WebDirectory)\electrum\get_history.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\connect.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\restgetchallenge.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\getmemberdisplayname.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\createunusedaddressesgroup.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\gettransactionsfromservice.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\deroneaddressfortimebounty.cs" />
@@ -86,23 +91,26 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\createexpubtkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getaddresscontext.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\sendgroupaccess.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\signbip322.cs" />
+		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluserpublic.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\removeprivatenames.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\addrescanaddresses.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\listsharedrecords.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\checkmultisiggroupkeys.cs" />
 		<Compile Include = "$(WebDirectory)\apibaseurlauth.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\hmacsha256hex.cs" />
+		<Compile Include = "$(WebDirectory)\distcrypt\getserverbaseurl.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\encryptjson.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\searchinalladdress.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\getdefaultelectrumconfig.cs" />
 		<Compile Include = "$(WebDirectory)\openapicommon\callapi.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getpaymentrequests.cs" />
-		<Compile Include = "$(WebDirectory)\distcrypt\setexternaluser.cs" />
 		<Compile Include = "$(WebDirectory)\receivefromelectrum.cs" />
 		<Compile Include = "$(WebDirectory)\openapicommon\varchartojsonformat.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\deriveaddresssforlegacy.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\markinalladdressasused.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\getelectrumconnid.cs" />
-		<Compile Include = "$(WebDirectory)\distcrypt\getserverbaseurl.cs" />
+		<Compile Include = "$(WebDirectory)\distcrypt\setexternaluser.cs" />
 		<Compile Include = "$(WebDirectory)\sudodb\savevins.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\iswalletopen.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjson.cs" />
@@ -114,6 +122,7 @@
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjsonwithpassword.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\get_transaction.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\getnewesttimeconstrain.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\cangoonline.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\buildpaymenturi.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\decryptjsonfor.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getwallet.cs" />
@@ -125,12 +134,15 @@
 		<Compile Include = "$(WebDirectory)\wallet\registered\bountywallet.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\logintoserver.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluser.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\deriveoneaddressfromextpubkey.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\datetimetounixtime.cs" />
+		<Compile Include = "$(WebDirectory)\sudodb\removetransaction.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\unixtimetolocaldatetimeseconds.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\sendmessage.cs" />
-		<Compile Include = "$(WebDirectory)\nbitcoin\signbip322.cs" />
-		<Compile Include = "$(WebDirectory)\electrum\setelectrumconnid.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\deriveaddressstimebounty.cs" />
+		<Compile Include = "$(WebDirectory)\electrum\setelectrumconnid.cs" />
+		<Compile Include = "$(WebDirectory)\nbitcoin\parse_serialized_extended_key.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\detectdroppedpayments.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setalladdress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\updategroup.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\deriveaddresslegacy.cs" />
@@ -139,7 +151,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\registered\deriveaddressdelegated.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccdecrypt.cs" />
 		<Compile Include = "$(WebDirectory)\electrum\retaddresselectrumformat.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\registered\grouprecordkindtag.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\getcontactid.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\restlogin.cs" />
 		<Compile Include = "$(WebDirectory)\sudodb\savevouts.cs" />
 

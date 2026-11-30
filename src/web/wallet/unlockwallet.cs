@@ -114,11 +114,29 @@ namespace GeneXus.Programs.wallet {
             if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV27password)) )
             {
                new GeneXus.Programs.wallet.setwallet(context ).execute(  AV29wallet) ;
-               if ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Ruby") == 0 )
+               if ( ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Ruby") == 0 ) || ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Trezor") == 0 ) || ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Jade") == 0 ) )
                {
-                  GXt_char4 = AV13error;
-                  new GeneXus.Programs.wallet.unlockrubywallet(context ).execute(  AV27password,  AV10code, out  GXt_char4) ;
-                  AV13error = GXt_char4;
+                  if ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Trezor") == 0 )
+                  {
+                     GXt_char4 = AV13error;
+                     new GeneXus.Programs.wallet.unlocktrezorwallet(context ).execute(  AV27password,  AV10code, out  GXt_char4) ;
+                     AV13error = GXt_char4;
+                  }
+                  else
+                  {
+                     if ( StringUtil.StrCmp(AV29wallet.gxTpr_Keystorage, "Jade") == 0 )
+                     {
+                        GXt_char4 = AV13error;
+                        new GeneXus.Programs.wallet.unlockjadewallet(context ).execute(  AV27password,  AV10code, out  GXt_char4) ;
+                        AV13error = GXt_char4;
+                     }
+                     else
+                     {
+                        GXt_char4 = AV13error;
+                        new GeneXus.Programs.wallet.unlockrubywallet(context ).execute(  AV27password,  AV10code, out  GXt_char4) ;
+                        AV13error = GXt_char4;
+                     }
+                  }
                   AV27password = "";
                   AV10code = "";
                   if ( String.IsNullOrEmpty(StringUtil.RTrim( AV13error)) )

@@ -110,59 +110,26 @@ namespace GeneXus.Programs.wallet {
       {
          /* GeneXus formulas */
          /* Output device settings */
-         AV11error = "";
          GXt_SdtWallet1 = AV32wallet;
          new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
          AV32wallet = GXt_SdtWallet1;
-         AV9changeChain = 0;
-         AV10changeIndex = -1;
-         if ( ! AV27sendAllCoins )
+         GXt_char2 = AV11error;
+         new GeneXus.Programs.wallet.planwalletpayment(context ).execute(  AV27sendAllCoins,  AV29transactionFee,  AV19networkType,  AV30transactionsToSend,  AV17inSendCoins,  AV28sendTo,  AV23returnTo, out  AV33plan, out  GXt_char2) ;
+         AV11error = GXt_char2;
+         if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
          {
-            GXt_objcol_SdtSDT_Addressess_SDT_AddressessItem2 = AV26sdt_Addresses;
-            new GeneXus.Programs.wallet.getalladdress(context ).execute( out  GXt_objcol_SdtSDT_Addressess_SDT_AddressessItem2) ;
-            AV26sdt_Addresses = GXt_objcol_SdtSDT_Addressess_SDT_AddressessItem2;
-            AV33GXV1 = 1;
-            while ( AV33GXV1 <= AV26sdt_Addresses.Count )
-            {
-               AV21one_sdt_address = ((GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem)AV26sdt_Addresses.Item(AV33GXV1));
-               if ( StringUtil.StrCmp(StringUtil.Trim( AV21one_sdt_address.gxTpr_Address), StringUtil.Trim( AV23returnTo)) == 0 )
-               {
-                  AV9changeChain = AV21one_sdt_address.gxTpr_Generatedtype;
-                  AV10changeIndex = AV21one_sdt_address.gxTpr_Creationsequence;
-                  if (true) break;
-               }
-               AV33GXV1 = (int)(AV33GXV1+1);
-            }
+            cleanup();
+            if (true) return;
          }
-         AV15inputs.Clear();
-         AV34GXV2 = 1;
-         while ( AV34GXV2 <= AV30transactionsToSend.Count )
+         AV34result.FromJSonString(AV35walletSpend.signwithruby(StringUtil.Trim( AV32wallet.gxTpr_Rubydevice), AV33plan), null);
+         if ( AV34result.gxTpr_Success )
          {
-            AV22oneAddressHistory = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV30transactionsToSend.Item(AV34GXV2));
-            AV14input = new GeneXus.Programs.wallet.SdtRubyInput(context);
-            AV14input.gxTpr_Txhex = AV22oneAddressHistory.gxTpr_Receivedtransactionhex;
-            AV14input.gxTpr_Vout = AV22oneAddressHistory.gxTpr_Recivedn;
-            AV14input.gxTpr_Chain = AV22oneAddressHistory.gxTpr_Addressgeneratedtype;
-            AV14input.gxTpr_Index = AV22oneAddressHistory.gxTpr_Addresscreationsequence;
-            AV15inputs.Add(AV14input, 0);
-            AV34GXV2 = (int)(AV34GXV2+1);
-         }
-         AV16inputsJson = AV15inputs.ToJSonString(false);
-         AV20networkTypeText = AV19networkType;
-         AV8amountText = StringUtil.Str( AV17inSendCoins, 16, 8);
-         AV8amountText = StringUtil.Trim( AV8amountText);
-         AV12feeText = StringUtil.Str( AV29transactionFee, 16, 8);
-         AV12feeText = StringUtil.Trim( AV12feeText);
-         AV18json = AV24rubyProcessor.signtransaction(StringUtil.Trim( AV32wallet.gxTpr_Rubydevice), AV20networkTypeText, AV16inputsJson, StringUtil.Trim( AV28sendTo), AV8amountText, StringUtil.Trim( AV23returnTo), AV9changeChain, (int)(AV10changeIndex), AV12feeText, AV27sendAllCoins);
-         AV25rubyResult.FromJSonString(AV18json, null);
-         if ( AV25rubyResult.gxTpr_Success )
-         {
-            AV13hexTransaction = AV25rubyResult.gxTpr_Hextransaction;
-            AV31virtualSize = AV25rubyResult.gxTpr_Virtualsize;
+            AV13hexTransaction = AV34result.gxTpr_Hextransaction;
+            AV31virtualSize = AV34result.gxTpr_Virtualsize;
          }
          else
          {
-            AV11error = StringUtil.Trim( AV25rubyResult.gxTpr_Error);
+            AV11error = StringUtil.Trim( AV34result.gxTpr_Error);
             if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
             {
                AV11error = "Ruby did not sign the payment";
@@ -187,51 +154,29 @@ namespace GeneXus.Programs.wallet {
          AV11error = "";
          AV32wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
-         AV26sdt_Addresses = new GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem>( context, "SDT_AddressessItem", "distributedcryptography");
-         GXt_objcol_SdtSDT_Addressess_SDT_AddressessItem2 = new GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem>( context, "SDT_AddressessItem", "distributedcryptography");
-         AV21one_sdt_address = new GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem(context);
-         AV15inputs = new GXBaseCollection<GeneXus.Programs.wallet.SdtRubyInput>( context, "RubyInput", "distributedcryptography");
-         AV22oneAddressHistory = new GeneXus.Programs.wallet.SdtSDTAddressHistory(context);
-         AV14input = new GeneXus.Programs.wallet.SdtRubyInput(context);
-         AV16inputsJson = "";
-         AV20networkTypeText = "";
-         AV8amountText = "";
-         AV12feeText = "";
-         AV18json = "";
-         AV24rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
-         AV25rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
+         GXt_char2 = "";
+         AV33plan = "";
+         AV34result = new GeneXus.Programs.wallet.SdtWalletSpendResult(context);
+         AV35walletSpend = new GeneXus.Programs.distributedcryptographylib.SdtWalletSpend(context);
          /* GeneXus formulas. */
       }
 
-      private short AV9changeChain ;
-      private int AV33GXV1 ;
-      private int AV34GXV2 ;
       private long AV31virtualSize ;
-      private long AV10changeIndex ;
       private decimal AV29transactionFee ;
       private decimal AV17inSendCoins ;
       private string AV19networkType ;
       private string AV28sendTo ;
       private string AV23returnTo ;
       private string AV11error ;
+      private string GXt_char2 ;
       private bool AV27sendAllCoins ;
       private string AV13hexTransaction ;
-      private string AV16inputsJson ;
-      private string AV18json ;
-      private string AV20networkTypeText ;
-      private string AV8amountText ;
-      private string AV12feeText ;
+      private string AV33plan ;
       private GXBaseCollection<GeneXus.Programs.wallet.SdtSDTAddressHistory> AV30transactionsToSend ;
       private GeneXus.Programs.wallet.SdtWallet AV32wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;
-      private GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem> AV26sdt_Addresses ;
-      private GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem> GXt_objcol_SdtSDT_Addressess_SDT_AddressessItem2 ;
-      private GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem AV21one_sdt_address ;
-      private GXBaseCollection<GeneXus.Programs.wallet.SdtRubyInput> AV15inputs ;
-      private GeneXus.Programs.wallet.SdtSDTAddressHistory AV22oneAddressHistory ;
-      private GeneXus.Programs.wallet.SdtRubyInput AV14input ;
-      private GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor AV24rubyProcessor ;
-      private GeneXus.Programs.wallet.SdtRubyResult AV25rubyResult ;
+      private GeneXus.Programs.wallet.SdtWalletSpendResult AV34result ;
+      private GeneXus.Programs.distributedcryptographylib.SdtWalletSpend AV35walletSpend ;
       private long aP7_virtualSize ;
       private string aP8_hexTransaction ;
       private string aP9_error ;

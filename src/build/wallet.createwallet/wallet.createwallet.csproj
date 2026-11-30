@@ -40,6 +40,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
+		<Compile Include = "$(WebDirectory)\wallet\createjadewallet.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getwalletsdir.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\createwallet.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\argon2encryption.cs" />
@@ -49,6 +50,7 @@
 		<Compile Include = "$(WebDirectory)\wallet\getappdatadir.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\safefilename.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\createextkey.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\createtrezorwallet.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\createwalletfrommnemonic.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\createrandomkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\islocalrequest.cs" />

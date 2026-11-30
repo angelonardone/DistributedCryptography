@@ -113,6 +113,24 @@ namespace GeneXus.Programs.distributedcryptographylib {
          return returnsignlegacyspend ;
       }
 
+      public string signlegacyspendwithtrezor( string gxTp_bundleJson ,
+                                               string gxTp_device ,
+                                               string gxTp_receivingExtPubKey ,
+                                               string gxTp_changeExtPubKey ,
+                                               int gxTp_finalPercent ,
+                                               string gxTp_networkType ,
+                                               string gxTp_prevTxsJson )
+      {
+         string returnsignlegacyspendwithtrezor;
+         if ( DistributedCryptographyLib_GroupProcessor_externalReference == null )
+         {
+            DistributedCryptographyLib_GroupProcessor_externalReference = new DistricutedCryptographyLib.GroupProcessor();
+         }
+         returnsignlegacyspendwithtrezor = "";
+         returnsignlegacyspendwithtrezor = (string)(DistributedCryptographyLib_GroupProcessor_externalReference.SignLegacySpendWithTrezor(gxTp_bundleJson, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_finalPercent, gxTp_networkType, gxTp_prevTxsJson));
+         return returnsignlegacyspendwithtrezor ;
+      }
+
       public string signlegacyspendwithruby( string gxTp_bundleJson ,
                                              string gxTp_device ,
                                              string gxTp_receivingExtPubKey ,
@@ -128,6 +146,23 @@ namespace GeneXus.Programs.distributedcryptographylib {
          returnsignlegacyspendwithruby = "";
          returnsignlegacyspendwithruby = (string)(DistributedCryptographyLib_GroupProcessor_externalReference.SignLegacySpendWithRuby(gxTp_bundleJson, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_finalPercent, gxTp_networkType));
          return returnsignlegacyspendwithruby ;
+      }
+
+      public string signlegacyspendwithjade( string gxTp_bundleJson ,
+                                             string gxTp_device ,
+                                             string gxTp_receivingExtPubKey ,
+                                             string gxTp_changeExtPubKey ,
+                                             int gxTp_finalPercent ,
+                                             string gxTp_networkType )
+      {
+         string returnsignlegacyspendwithjade;
+         if ( DistributedCryptographyLib_GroupProcessor_externalReference == null )
+         {
+            DistributedCryptographyLib_GroupProcessor_externalReference = new DistricutedCryptographyLib.GroupProcessor();
+         }
+         returnsignlegacyspendwithjade = "";
+         returnsignlegacyspendwithjade = (string)(DistributedCryptographyLib_GroupProcessor_externalReference.SignLegacySpendWithJade(gxTp_bundleJson, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_finalPercent, gxTp_networkType));
+         return returnsignlegacyspendwithjade ;
       }
 
       public string finalizelegacyspend( string gxTp_bundleJson ,

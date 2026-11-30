@@ -68,6 +68,7 @@ namespace GeneXus.Programs.wallet
 
 			gxTv_SdtRubyResult_Hextransaction = "";
 
+			gxTv_SdtRubyResult_Utilitywords = "";
 
 		}
 
@@ -169,6 +170,12 @@ namespace GeneXus.Programs.wallet
 
 
 			AddObjectProperty("hasWallet", gxTpr_Haswallet, false);
+
+
+			AddObjectProperty("needsReset", gxTpr_Needsreset, false);
+
+
+			AddObjectProperty("utilityWords", gxTpr_Utilitywords, false);
 
 			return;
 		}
@@ -615,6 +622,38 @@ namespace GeneXus.Programs.wallet
 
 
 
+
+		[SoapElement(ElementName="needsReset")]
+		[XmlElement(ElementName="needsReset")]
+		public bool gxTpr_Needsreset
+		{
+			get {
+				return gxTv_SdtRubyResult_Needsreset; 
+			}
+			set {
+				gxTv_SdtRubyResult_Needsreset = value;
+				SetDirty("Needsreset");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="utilityWords")]
+		[XmlElement(ElementName="utilityWords")]
+		public string gxTpr_Utilitywords
+		{
+			get {
+				return gxTv_SdtRubyResult_Utilitywords; 
+			}
+			set {
+				gxTv_SdtRubyResult_Utilitywords = value;
+				SetDirty("Utilitywords");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -665,6 +704,8 @@ namespace GeneXus.Programs.wallet
 
 
 
+
+			gxTv_SdtRubyResult_Utilitywords = "";
 			return  ;
 		}
 
@@ -746,6 +787,12 @@ namespace GeneXus.Programs.wallet
 		 
 
 		protected bool gxTv_SdtRubyResult_Haswallet;
+		 
+
+		protected bool gxTv_SdtRubyResult_Needsreset;
+		 
+
+		protected string gxTv_SdtRubyResult_Utilitywords;
 		 
 
 
@@ -1114,6 +1161,35 @@ namespace GeneXus.Programs.wallet
 			}
 			set { 
 				sdt.gxTpr_Haswallet = value;
+			}
+		}
+
+		[JsonPropertyName("needsReset")]
+		[JsonPropertyOrder(24)]
+		[JsonConverter(typeof(BoolStringJsonConverter))]
+		[DataMember(Name="needsReset", Order=24)]
+		public bool gxTpr_Needsreset
+		{
+			get { 
+				return sdt.gxTpr_Needsreset;
+
+			}
+			set { 
+				sdt.gxTpr_Needsreset = value;
+			}
+		}
+
+		[JsonPropertyName("utilityWords")]
+		[JsonPropertyOrder(25)]
+		[DataMember(Name="utilityWords", Order=25)]
+		public  string gxTpr_Utilitywords
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Utilitywords);
+
+			}
+			set { 
+				 sdt.gxTpr_Utilitywords = value;
 			}
 		}
 

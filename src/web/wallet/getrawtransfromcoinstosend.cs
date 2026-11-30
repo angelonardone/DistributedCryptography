@@ -68,16 +68,19 @@ namespace GeneXus.Programs.wallet {
       {
          /* GeneXus formulas */
          /* Output device settings */
-         AV16GXV1 = 1;
-         while ( AV16GXV1 <= AV8transactionsToSend.Count )
+         AV15error = "";
+         AV18GXV1 = 1;
+         while ( AV18GXV1 <= AV8transactionsToSend.Count )
          {
-            AV9oneAddressHistory = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV8transactionsToSend.Item(AV16GXV1));
-            GXt_char1 = AV15error;
-            GXt_char2 = AV9oneAddressHistory.gxTpr_Receivedtransactionhex;
-            new GeneXus.Programs.sudodb.getrawtransactionfromdb(context ).execute(  StringUtil.Trim( AV9oneAddressHistory.gxTpr_Receivedtransactionid), out  GXt_char2, out  GXt_char1) ;
-            AV9oneAddressHistory.gxTpr_Receivedtransactionhex = GXt_char2;
-            AV15error = GXt_char1;
-            AV16GXV1 = (int)(AV16GXV1+1);
+            AV9oneAddressHistory = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV8transactionsToSend.Item(AV18GXV1));
+            AV17hex = "";
+            new GeneXus.Programs.wallet.getanytransactionhex(context ).execute(  "transactions.trn",  StringUtil.Trim( AV9oneAddressHistory.gxTpr_Receivedtransactionid), out  AV17hex, out  AV16auxError) ;
+            AV9oneAddressHistory.gxTpr_Receivedtransactionhex = AV17hex;
+            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV17hex)) && String.IsNullOrEmpty(StringUtil.RTrim( AV15error)) )
+            {
+               AV15error = "The transaction of the coin " + StringUtil.Trim( AV9oneAddressHistory.gxTpr_Receivedtransactionid) + ":" + StringUtil.Trim( StringUtil.Str( (decimal)(AV9oneAddressHistory.gxTpr_Recivedn), 10, 0)) + " is not known yet (" + StringUtil.Trim( AV16auxError) + "): Update Balance and try again";
+            }
+            AV18GXV1 = (int)(AV18GXV1+1);
          }
          cleanup();
       }
@@ -96,15 +99,15 @@ namespace GeneXus.Programs.wallet {
       {
          AV15error = "";
          AV9oneAddressHistory = new GeneXus.Programs.wallet.SdtSDTAddressHistory(context);
-         GXt_char1 = "";
-         GXt_char2 = "";
+         AV17hex = "";
+         AV16auxError = "";
          /* GeneXus formulas. */
       }
 
-      private int AV16GXV1 ;
+      private int AV18GXV1 ;
       private string AV15error ;
-      private string GXt_char1 ;
-      private string GXt_char2 ;
+      private string AV16auxError ;
+      private string AV17hex ;
       private GXBaseCollection<GeneXus.Programs.wallet.SdtSDTAddressHistory> AV8transactionsToSend ;
       private GXBaseCollection<GeneXus.Programs.wallet.SdtSDTAddressHistory> aP0_transactionsToSend ;
       private GeneXus.Programs.wallet.SdtSDTAddressHistory AV9oneAddressHistory ;
