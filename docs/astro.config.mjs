@@ -104,6 +104,7 @@ export default defineConfig({
 						{ label: 'Multi Signature Wallet', slug: 'groups/multi-signature' },
 						{ label: 'Advanced Multi Signature Wallet', slug: 'groups/advanced-multi-signature' },
 						{ label: 'Legacy Multi Signature Wallet', slug: 'groups/legacy-multisignature' },
+						{ label: 'How large can a group be?', slug: 'groups/group-sizes' },
 						{ label: 'Time-Encrypted Vault', slug: 'groups/time-encrypted-vault' },
 						{ label: 'Shared passwords', slug: 'groups/shared-passwords' },
 						{ label: 'Group Chat', slug: 'groups/group-chat' },

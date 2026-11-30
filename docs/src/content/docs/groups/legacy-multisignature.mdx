@@ -17,7 +17,7 @@ blockchain, but there the owner can always pay alone.
 | | |
 |---|---|
 | Addresses | SegWit P2SH-P2WSH (they start with `3`; with `2` on the test networks) |
-| Members | Up to 16, the owner included. K can be anything from 1 to all of them |
+| Members | Up to 16, the owner included (15 when a member has a Ruby wallet). K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/) |
 | Keys | [BIP48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki), from each member's own wallet, sorted as in [BIP67](https://github.com/bitcoin/bips/blob/master/bip-0067.mediawiki) |
 | Descriptor | `sh(wsh(sortedmulti(K, ...)))`, shown by the app so other wallets can import the group |
 | Signing | [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |

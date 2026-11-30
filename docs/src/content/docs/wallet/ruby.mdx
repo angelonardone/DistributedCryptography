@@ -105,6 +105,10 @@ A Ruby wallet takes part in a group like any other wallet: it is invited, accept
 and nothing is asked on Ruby for that (the group needs only public keys, which Ruby gave the wallet when it was
 opened). The difference comes when you pay: **no password is asked, and Ruby shows the payment and signs it**.
 
+Ruby is a small device, so the groups it signs for have their own limits (at most 15 signers in a Legacy group,
+the scripts of each member in the Delegated and Multi Signature groups, the size of one payment). Each group size
+is in [How large can a group be?](/groups/group-sizes/).
+
 | Group | What a Ruby wallet can do |
 |---|---|
 | [Legacy Multi Signature](/groups/legacy-multisignature/#a-member-with-a-ruby-wallet) | be a member, as the first signer or a following one |

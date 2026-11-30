@@ -16,7 +16,7 @@ savings of a couple or a family, the reserve of a project.
 |---|---|
 | Addresses | Taproot (they start with `bc1p`; with `tb1p` or `bcrt1p` on the test networks) |
 | Who can pay | K of the N signers together. You, the creator, are one of the N |
-| Signers | Any number, as long as the group has at most 2000 combinations of K signers (for example 2 of 60, 3 of 23, 5 of 12, 10 of 12) |
+| Signers | Any number, as long as the group has at most 2000 combinations of K signers (for example 2 of 60, 3 of 23, 5 of 12, 10 of 12). With Ruby wallets, fewer: see [How large can a group be?](/groups/group-sizes/) |
 | Keys | From each person's own wallet; no private key ever leaves it |
 | Standards | [BIP341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki) Taproot, [BIP342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) scripts, [BIP327](https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki) MuSig2 key aggregation, [BIP386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki) / [BIP387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki) / [BIP390](https://github.com/bitcoin/bips/blob/master/bip-0390.mediawiki) descriptors, [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
 
@@ -29,7 +29,7 @@ savings of a couple or a family, the reserve of a project.
 | Addresses | Taproot (`bc1p…`) | Taproot (`bc1p…`) | SegWit P2SH (`3…`) |
 | What a payment shows | Only the keys of the K who signed | Only the keys of the K who signed (or nothing when the owner pays) | Every key of the group |
 | Size of the payment | Small | Small | Larger: higher fees |
-| Largest group | Up to 2000 combinations of K signers | Up to 2000 combinations of K members | 16 signers |
+| Largest group ([sizes](/groups/group-sizes/)) | Up to 2000 combinations of K signers | Up to 2000 combinations of K members | 16 signers |
 
 The Multi Signature Wallet is the modern version of the Legacy Multi Signature Wallet: the same trust model, with the lower fees and the
 better privacy of Taproot.
@@ -202,14 +202,16 @@ of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-
 - **The size of the group.** The address has one script for every combination of K signers, and every signer signs
   each combination he is part of. That is why a group can have at most 2000 combinations: 2 of 60 or 59 of 60 are
   fine, 6 of 14 is not (3003 combinations). Very large groups with a K in the middle (15 of 50 would need more than
-  two trillion combinations) are impossible with any wallet of this kind.
+  two trillion combinations) are impossible with any wallet of this kind. Every size, with a software wallet and
+  with Ruby: [How large can a group be?](/groups/group-sizes/).
 - **A minimum of 1** means that any single signer can pay alone. Choose it only if that is what the group wants.
 - **Back up your own wallet** as usual: your keys of the group come from it.
 - **One group per set of members.** The app refuses a second group with the same members and the same minimum:
   it would have the same addresses, that is, it would be the same wallet. The message names the older
   group: delete it in Smart Groups, or choose other members or another minimum.
 - **The BLAKE2b fork (BTCB2).** That chain enforces BIP-110, which would limit a group to 128 combinations of K
-  signers. On Bitcoin nothing changes. See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
+  signers (partly up to 255). On Bitcoin nothing changes. See
+  [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
 
 ## Related
 

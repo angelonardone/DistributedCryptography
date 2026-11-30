@@ -18,8 +18,11 @@ control blocks larger than **257 bytes** invalid. That allows **7 levels**, so a
 ## Why it matters for our groups
 
 [Multi Signature Wallet](/groups/multi-signature/) and [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
-put **one script for every combination of K signers** in the tree. Today a group can have up to 2000 combinations,
-an 11-level tree. Under BIP-110 only groups with **128 combinations or fewer** could pay with their scripts.
+put **one script for every combination of K signers** in the tree, and so do the two Advanced (MuSig2) groups. Today
+a group can have up to 2000 combinations (500 in the Advanced ones), an 11-level tree. Under BIP-110, groups with
+**128 combinations or fewer** could pay with every combination. The tree is balanced: with 129 to 255 combinations
+only the ones at level 7 still work (256 minus the number of combinations), and with 256 or more none does.
+[How large can a group be?](/groups/group-sizes/) has every group size.
 
 | Group | Combinations | Under BIP-110 |
 |---|---|---|
@@ -27,20 +30,26 @@ an 11-level tree. Under BIP-110 only groups with **128 combinations or fewer** c
 | 3 of 10 | 120 | Works |
 | 2 of 16 | 120 | Works |
 | 4 of 9, 5 of 9 | 126 | Works |
-| 2 of 17 | 136 | Does not work |
-| 3 of 11 | 165 | Does not work |
-| 4 of 10 | 210 | Does not work |
-| 5 of 10 | 252 | Does not work |
+| 2 of 17 | 136 | 120 of the 136 combinations |
+| 3 of 11 | 165 | 91 of the 165 combinations |
+| 4 of 10 | 210 | 46 of the 210 combinations |
+| 5 of 10 | 252 | 4 of the 252 combinations |
+| 3 of 12 | 220 | 36 of the 220 combinations |
+| 4 of 11 | 330 | Does not work |
 
 In a Multi Signature Wallet, N counts everybody, the creator included. In a Delegated Multi Signature Wallet, N counts the members
 without the owner.
 
 What it means in practice:
 
-- **Multi Signature Wallet** pays only with its scripts. A group above 128 combinations could not spend coins it received
-  on BTCB2 after the split.
+- **Multi Signature Wallet** pays only with its scripts. In a group above 128 combinations some sets of K signers
+  (above 255, all of them) could not spend coins it received on BTCB2 after the split. Which ones depends on the order
+  of the keys.
 - **Delegated Multi Signature Wallet**: the owner still pays alone, without scripts. The members' K-of-N payments would have
   the same limit.
+- **Advanced Delegated** and **Advanced Multi Signature** (MuSig2): the owner alone, and everybody together in the
+  Advanced Multi Signature, pay without scripts and are not affected. The signing rooms of K signers have the same
+  limit.
 - **[Legacy Multi Signature Wallet](/groups/legacy-multisignature/)** (addresses starting with `3`) does not use Taproot
   trees and is not affected.
 - **Coins received before the split** (8 August 2026) are exempt from all the BIP-110 rules.

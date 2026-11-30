@@ -29,7 +29,7 @@ group at that time, and the payment is signed in a couple of minutes.
 | Addresses | Taproot (they start with `bc1p`; with `tb1p` or `bcrt1p` on the test networks) |
 | A payment of K members shows | One aggregated key and one 64-byte signature (instead of K keys and K signatures) |
 | Minimum | At least 2 signers (with 1, use the [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)) |
-| Size of the group | Up to 500 combinations of K signers (for example 2 of 32, 3 of 15, 4 of 12, 8 of 12) |
+| Size of the group | Up to 500 combinations of K signers (for example 2 of 32, 3 of 15, 4 of 12, 8 of 12). Every size, with a software wallet and with Ruby: [How large can a group be?](/groups/group-sizes/) |
 | Standards | [BIP341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki) Taproot, [BIP327](https://github.com/bitcoin/bips/blob/master/bip-0327.mediawiki) MuSig2, [BIP386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki) / [BIP390](https://github.com/bitcoin/bips/blob/master/bip-0390.mediawiki) descriptors |
 
 ## Which one?
@@ -236,6 +236,9 @@ same for both Advanced wallets) and [Smart Groups with Ruby](/wallet/ruby/#smart
 - **One group per set of members.** The app refuses a second group with the same members and the same minimum and the same owner:
   it would have the same addresses, that is, it would be the same wallet. The message names the older
   group: delete it in Smart Groups, or choose other members or another minimum.
+- **The BLAKE2b fork (BTCB2).** That chain enforces BIP-110, which would limit the signing rooms to groups of 128
+  combinations of K signers (partly up to 255); the owner alone is not affected. On Bitcoin nothing changes. See
+  [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
 
 ## Related
 

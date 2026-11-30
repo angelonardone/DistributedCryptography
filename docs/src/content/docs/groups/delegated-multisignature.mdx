@@ -23,7 +23,7 @@ If nobody should be able to pay alone, the owner included, use
 |---|---|
 | Addresses | Taproot (they start with `bc1p`; with `tb1p` or `bcrt1p` on the test networks) |
 | Who can pay | The owner alone, or K of the N members together |
-| Members | Any number, as long as the group has at most 2000 combinations of K members (for example 2 of 60, 3 of 23, 5 of 12) |
+| Members | Any number, as long as the group has at most 2000 combinations of K members (for example 2 of 60, 3 of 23, 5 of 12). With Ruby wallets, fewer: see [How large can a group be?](/groups/group-sizes/) |
 | Keys | From each person's own wallet; no private key ever leaves it |
 | Standards | [BIP341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki) Taproot, [BIP342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) scripts, [BIP386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki) / [BIP387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki) descriptors, [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
 
@@ -273,8 +273,9 @@ of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-
 - **One group per set of members.** The app refuses a second group with the same members and the same minimum and the same owner:
   it would have the same addresses, that is, it would be the same wallet. The message names the older
   group: delete it in Smart Groups, or choose other members or another minimum.
-- **The BLAKE2b fork (BTCB2).** That chain enforces BIP-110, which would limit a group to 128 combinations of K
-  signers. On Bitcoin nothing changes. See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
+- **The BLAKE2b fork (BTCB2).** That chain enforces BIP-110, which would limit the members' payments to groups of
+  128 combinations of K signers (partly up to 255); the owner alone is not affected. On Bitcoin nothing changes.
+  See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
 
 ## Related
 

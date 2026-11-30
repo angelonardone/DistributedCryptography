@@ -1,0 +1,308 @@
+---
+title: How large can a group be?
+description: What the scripts (the leaves) of a Taproot multisignature group are, how to count them, and which group sizes work with a software wallet, with a Ruby wallet and under the BIP-110 rules of the BLAKE2b fork.
+---
+
+How many people can be in a multisignature group, and how many of them must sign, depends on the type of group and
+on the wallets of its members. This page explains why, and its [table](#every-group-of-up-to-16-signers) answers it
+for every group of up to 16 signers.
+
+## Scripts, leaves and combinations
+
+A Taproot group ([Delegated](/groups/delegated-multisignature/), [Multi Signature](/groups/multi-signature/) and the
+two Advanced ones) does not put every key of the group in one script. Its address holds **one script for every
+combination of K signers**, in a tree. Each script is a **leaf** of the tree. To pay, the K who sign use the leaf of
+their combination, and the payment shows only that leaf: the other signers stay hidden.
+
+A **2 of 3** group with Ana, Ben and Carla has 3 leaves:
+
+| Leaf | Who signs |
+|---|---|
+| 1 | Ana and Ben |
+| 2 | Ana and Carla |
+| 3 | Ben and Carla |
+
+### How many combinations
+
+The number of combinations of K signers out of N is
+
+> **C(N, K) = N! / (K! × (N − K)!)**
+
+In practice: multiply K numbers going down from N, and divide by K numbers going down from K.
+
+- 2 of 3: (3 × 2) / (2 × 1) = **3**
+- 3 of 5: (5 × 4 × 3) / (3 × 2 × 1) = **10**
+- 5 of 10: (10 × 9 × 8 × 7 × 6) / (5 × 4 × 3 × 2 × 1) = **252**
+
+Spreadsheets have the function: `=COMBIN(N; K)` (`=COMBIN(N, K)` in English versions).
+
+The number grows fast when K is in the middle: 2 of 16 is 120, but 8 of 16 is 12,870. That is why a group of many
+signers works best with a minimum close to 1 or close to all of them.
+
+### Who counts in N
+
+| Group | N is |
+|---|---|
+| [Delegated Multi Signature](/groups/delegated-multisignature/), [Advanced Delegated](/groups/advanced-delegated-multisignature/) | the members, **without** the owner (the owner pays alone, outside the leaves) |
+| [Multi Signature](/groups/multi-signature/), [Advanced Multi Signature](/groups/advanced-multi-signature/) | everybody, the creator included |
+| [Legacy Multi Signature](/groups/legacy-multisignature/) | everybody, the owner included. It has no leaves: one script with every key |
+
+### The scripts of each signer
+
+Each signer is in **C(N − 1, K − 1)** of the leaves: the leaves where the other K − 1 signers are chosen among the
+other N − 1. In a 3 of 5 group each signer is in C(4, 2) = 6 of the 10 leaves. In a Delegated or Multi Signature
+group a signer signs **all** his leaves at once, so this number matters for Ruby (see below). In the Advanced
+groups the signers sign one leaf together, in a [signing room](/groups/advanced-multi-signature/#5-pay-the-signing-room).
+
+### How deep the tree is
+
+The leaves are arranged in a balanced tree. A payment carries the path from its leaf to the top of the tree: 32
+bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts up to 128 levels; the
+[BIP-110 rules](/reference/bip110-multisignature/) of the BLAKE2b fork only 7.
+
+## The limits
+
+| Group | Software wallet | Ruby wallet ([pending measurement](#pending-measurement-the-size-of-a-payment-on-ruby)) | Under BIP-110 (BTCB2) |
+|---|---|---|---|
+| **Legacy Multi Signature** | 2 to **16** signers, the owner included | up to **15** signers. With 16, Ruby can not sign | not affected (no tree) |
+| **Delegated Multi Signature** | at least 2 members; up to **2000** combinations | the owner: any group. A member: up to **128** scripts of his own (see the table) | the owner alone: always. The members: up to 128 combinations, partly up to 255 |
+| **Multi Signature** | up to **2000** combinations | up to **128** scripts of his own (see the table) | up to 128 combinations, partly up to 255 |
+| **Advanced Delegated** (MuSig2) | K at least 2; up to **500** combinations | the owner: any group. A member: up to 32 signers in one signature | the owner alone: always. The signing rooms: up to 128 combinations, partly up to 255 |
+| **Advanced Multi Signature** (MuSig2) | K at least 2; up to **500** combinations | up to 32 signers in one signature | everybody together: always. The rooms of K: up to 128 combinations, partly up to 255 |
+
+### Software wallet
+
+- **Legacy:** one script with every key, and Bitcoin's multisignature script takes at most 16 keys.
+- **Delegated and Multi Signature:** up to 2000 combinations. Every signer signs each of his leaves, so a larger
+  group would make the signatures too many and the address too slow to calculate.
+- **Advanced:** up to 500 combinations. Each leaf is a MuSig2 aggregate of K keys, and the app calculates every
+  aggregate for each address. A minimum of 1 is not possible: use the Delegated or Multi Signature group.
+
+### Ruby wallet
+
+Ruby is a small device (an M5Stack, with about 130 KB of free memory), so it has its own limits:
+
+- **Legacy: at most 15 signers.** Ruby registers a Legacy group before it signs, as Jade does, and both take at most
+  15 keys. Ruby can not sign for a group of 16.
+- **Delegated and Multi Signature: at most 128 scripts of his own per coin.** That is C(N − 1, K − 1), the column
+  *Scripts of each signer* of the table. For example, 5 of 10 works (126 scripts), 5 of 11 does not (210). The
+  **owner** of a Delegated group pays alone, with no scripts, so this limit does not apply to him.
+- **Advanced: at most 32 signers in one MuSig2 signature**, and at most 32 coins in one payment (fewer in practice,
+  see below). In the Advanced Multi Signature group, the payment of *everybody together* needs a group of at most 32.
+- **Registration: at most 15 signers.** The first payment [registers the group on Ruby](/wallet/ruby/#the-first-time-register-the-group-on-ruby),
+  so that Ruby recognises the change and does not show it. A Taproot group of more than 15 signers can not be
+  registered: Ruby still signs, but it shows the change as one more output (check that it is an address of the
+  group). These are the cells marked **Yes ¹** in the table.
+- **Registered groups:** at most 24 Taproot groups and 16 Legacy groups, and Ruby always keeps some storage free.
+  When it is full, Ruby says *Not enough storage space on Ruby*: delete a group you no longer use in
+  **Options > Wallet > Registered Wallets**.
+- **Time:** to register an Advanced group, Ruby calculates one aggregate per leaf. A few leaves take less than a
+  second; about 460 leaves take a few seconds.
+
+#### Pending measurement: the size of a payment on Ruby
+
+:::caution[Pending measurement]
+The limits above are the checks of Ruby's firmware. Ruby also has a limit on the size of what it receives: each
+payment comes to Ruby in **one message of at most 17 KB**. In the Delegated and Multi Signature groups a member's
+payment carries every script he signs, for **every coin** spent and for **every fee option** of the payment. So with
+Ruby, a group above a few members may pay only with a few coins at a time, or not at all, well before the limit of
+128 scripts. The Advanced groups carry one script per coin, but the nonces of every signer of the room.
+
+We are measuring the exact maximums for each group size; the table marks the Ruby columns with **²** until then.
+Meanwhile, with a Ruby member in a group larger than 2 of 3, try a small payment first, and prefer payments with
+few coins and without extra fee options. The owner of a Delegated group, who pays alone, is not affected.
+:::
+
+### Under BIP-110 (the BLAKE2b fork)
+
+The [BLAKE2b fork (BTCB2)](/reference/bitcoin-blake2b-fork/) enforces BIP-110, which accepts paths of at most 7
+levels: 128 leaves. On Bitcoin nothing changes. The wallet does not support BTCB2; this column says what would
+work there. See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
+
+- **Up to 128 combinations:** every combination works.
+- **129 to 255 combinations:** the tree has 8 levels on one side. The leaves at level 7 work, the ones at level 8 do
+  not: the table says how many work (for example *46 of 210*). Which ones depends on the order of the keys, so do
+  not count on it.
+- **256 combinations or more:** no combination works.
+- The **owner** of a Delegated group (both types) and **everybody together** in an Advanced Multi Signature group
+  pay without the tree, so they always work.
+
+## Every group of up to 16 signers
+
+N and K as in [Who counts in N](#who-counts-in-n). **Yes ¹**: Ruby signs, but shows the change (more than 15
+signers, the group can not be registered). **²**: what Ruby's checks allow; how many coins one payment can have is
+[pending measurement](#pending-measurement-the-size-of-a-payment-on-ruby). **—**: the group is not possible.
+
+{/* sizes-table:start */}
+
+| N | K | Combinations (scripts) | Scripts of each signer | Delegated / Multi Signature | … with Ruby ² | Advanced (MuSig2) | … with Ruby ² | Under BIP-110 (BTCB2) |
+|---:|---:|---:|---:|:---:|:---:|:---:|:---:|:---:|
+| **2** | 1 | 2 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **3** | 1 | 3 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 3 | 2 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **4** | 1 | 4 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 6 | 3 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 4 | 3 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **5** | 1 | 5 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 10 | 4 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 10 | 6 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 5 | 4 | Yes | Yes | Yes | Yes | Yes |
+|  | 5 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **6** | 1 | 6 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 15 | 5 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 20 | 10 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 15 | 10 | Yes | Yes | Yes | Yes | Yes |
+|  | 5 | 6 | 5 | Yes | Yes | Yes | Yes | Yes |
+|  | 6 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **7** | 1 | 7 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 21 | 6 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 35 | 15 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 35 | 20 | Yes | Yes | Yes | Yes | Yes |
+|  | 5 | 21 | 15 | Yes | Yes | Yes | Yes | Yes |
+|  | 6 | 7 | 6 | Yes | Yes | Yes | Yes | Yes |
+|  | 7 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **8** | 1 | 8 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 28 | 7 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 56 | 21 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 70 | 35 | Yes | Yes | Yes | Yes | Yes |
+|  | 5 | 56 | 35 | Yes | Yes | Yes | Yes | Yes |
+|  | 6 | 28 | 21 | Yes | Yes | Yes | Yes | Yes |
+|  | 7 | 8 | 7 | Yes | Yes | Yes | Yes | Yes |
+|  | 8 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **9** | 1 | 9 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 36 | 8 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 84 | 28 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 126 | 56 | Yes | Yes | Yes | Yes | Yes |
+|  | 5 | 126 | 70 | Yes | Yes | Yes | Yes | Yes |
+|  | 6 | 84 | 56 | Yes | Yes | Yes | Yes | Yes |
+|  | 7 | 36 | 28 | Yes | Yes | Yes | Yes | Yes |
+|  | 8 | 9 | 8 | Yes | Yes | Yes | Yes | Yes |
+|  | 9 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **10** | 1 | 10 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 45 | 9 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 120 | 36 | Yes | Yes | Yes | Yes | Yes |
+|  | 4 | 210 | 84 | Yes | Yes | Yes | Yes | 46 of 210 |
+|  | 5 | 252 | 126 | Yes | Yes | Yes | Yes | 4 of 252 |
+|  | 6 | 210 | 126 | Yes | Yes | Yes | Yes | 46 of 210 |
+|  | 7 | 120 | 84 | Yes | Yes | Yes | Yes | Yes |
+|  | 8 | 45 | 36 | Yes | Yes | Yes | Yes | Yes |
+|  | 9 | 10 | 9 | Yes | Yes | Yes | Yes | Yes |
+|  | 10 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **11** | 1 | 11 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 55 | 10 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 165 | 45 | Yes | Yes | Yes | Yes | 91 of 165 |
+|  | 4 | 330 | 120 | Yes | Yes | Yes | Yes | No |
+|  | 5 | 462 | 210 | Yes | No | Yes | Yes | No |
+|  | 6 | 462 | 252 | Yes | No | Yes | Yes | No |
+|  | 7 | 330 | 210 | Yes | No | Yes | Yes | No |
+|  | 8 | 165 | 120 | Yes | Yes | Yes | Yes | 91 of 165 |
+|  | 9 | 55 | 45 | Yes | Yes | Yes | Yes | Yes |
+|  | 10 | 11 | 10 | Yes | Yes | Yes | Yes | Yes |
+|  | 11 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **12** | 1 | 12 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 66 | 11 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 220 | 55 | Yes | Yes | Yes | Yes | 36 of 220 |
+|  | 4 | 495 | 165 | Yes | No | Yes | Yes | No |
+|  | 5 | 792 | 330 | Yes | No | No | — | No |
+|  | 6 | 924 | 462 | Yes | No | No | — | No |
+|  | 7 | 792 | 462 | Yes | No | No | — | No |
+|  | 8 | 495 | 330 | Yes | No | Yes | Yes | No |
+|  | 9 | 220 | 165 | Yes | No | Yes | Yes | 36 of 220 |
+|  | 10 | 66 | 55 | Yes | Yes | Yes | Yes | Yes |
+|  | 11 | 12 | 11 | Yes | Yes | Yes | Yes | Yes |
+|  | 12 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **13** | 1 | 13 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 78 | 12 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 286 | 66 | Yes | Yes | Yes | Yes | No |
+|  | 4 | 715 | 220 | Yes | No | No | — | No |
+|  | 5 | 1,287 | 495 | Yes | No | No | — | No |
+|  | 6 | 1,716 | 792 | Yes | No | No | — | No |
+|  | 7 | 1,716 | 924 | Yes | No | No | — | No |
+|  | 8 | 1,287 | 792 | Yes | No | No | — | No |
+|  | 9 | 715 | 495 | Yes | No | No | — | No |
+|  | 10 | 286 | 220 | Yes | No | Yes | Yes | No |
+|  | 11 | 78 | 66 | Yes | Yes | Yes | Yes | Yes |
+|  | 12 | 13 | 12 | Yes | Yes | Yes | Yes | Yes |
+|  | 13 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **14** | 1 | 14 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 91 | 13 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 364 | 78 | Yes | Yes | Yes | Yes | No |
+|  | 4 | 1,001 | 286 | Yes | No | No | — | No |
+|  | 5 | 2,002 | 715 | No | — | No | — | — |
+|  | 6 | 3,003 | 1,287 | No | — | No | — | — |
+|  | 7 | 3,432 | 1,716 | No | — | No | — | — |
+|  | 8 | 3,003 | 1,716 | No | — | No | — | — |
+|  | 9 | 2,002 | 1,287 | No | — | No | — | — |
+|  | 10 | 1,001 | 715 | Yes | No | No | — | No |
+|  | 11 | 364 | 286 | Yes | No | Yes | Yes | No |
+|  | 12 | 91 | 78 | Yes | Yes | Yes | Yes | Yes |
+|  | 13 | 14 | 13 | Yes | Yes | Yes | Yes | Yes |
+|  | 14 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **15** | 1 | 15 | 1 | Yes | Yes | — | — | Yes |
+|  | 2 | 105 | 14 | Yes | Yes | Yes | Yes | Yes |
+|  | 3 | 455 | 91 | Yes | Yes | Yes | Yes | No |
+|  | 4 | 1,365 | 364 | Yes | No | No | — | No |
+|  | 5 | 3,003 | 1,001 | No | — | No | — | — |
+|  | 6 | 5,005 | 2,002 | No | — | No | — | — |
+|  | 7 | 6,435 | 3,003 | No | — | No | — | — |
+|  | 8 | 6,435 | 3,432 | No | — | No | — | — |
+|  | 9 | 5,005 | 3,003 | No | — | No | — | — |
+|  | 10 | 3,003 | 2,002 | No | — | No | — | — |
+|  | 11 | 1,365 | 1,001 | Yes | No | No | — | No |
+|  | 12 | 455 | 364 | Yes | No | Yes | Yes | No |
+|  | 13 | 105 | 91 | Yes | Yes | Yes | Yes | Yes |
+|  | 14 | 15 | 14 | Yes | Yes | Yes | Yes | Yes |
+|  | 15 | 1 | 1 | Yes | Yes | Yes | Yes | Yes |
+| **16** | 1 | 16 | 1 | Yes | Yes ¹ | — | — | Yes |
+|  | 2 | 120 | 15 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+|  | 3 | 560 | 105 | Yes | Yes ¹ | No | — | No |
+|  | 4 | 1,820 | 455 | Yes | No | No | — | No |
+|  | 5 | 4,368 | 1,365 | No | — | No | — | — |
+|  | 6 | 8,008 | 3,003 | No | — | No | — | — |
+|  | 7 | 11,440 | 5,005 | No | — | No | — | — |
+|  | 8 | 12,870 | 6,435 | No | — | No | — | — |
+|  | 9 | 11,440 | 6,435 | No | — | No | — | — |
+|  | 10 | 8,008 | 5,005 | No | — | No | — | — |
+|  | 11 | 4,368 | 3,003 | No | — | No | — | — |
+|  | 12 | 1,820 | 1,365 | Yes | No | No | — | No |
+|  | 13 | 560 | 455 | Yes | No | No | — | No |
+|  | 14 | 120 | 105 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+|  | 15 | 16 | 15 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+|  | 16 | 1 | 1 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+
+{/* sizes-table:end */}
+
+## Some larger groups
+
+With a software wallet the Delegated and Multi Signature groups can be much larger than 16, as long as K is close
+to 1 or close to N. None of them can be registered on Ruby (more than 15 signers).
+
+{/* large-table:start */}
+
+| N | K | Combinations (scripts) | Scripts of each signer | Delegated / Multi Signature | … with Ruby ² | Advanced (MuSig2) | … with Ruby ² | Under BIP-110 (BTCB2) |
+|---:|---:|---:|---:|:---:|:---:|:---:|:---:|:---:|
+| 20 | 2 | 190 | 19 | Yes | Yes ¹ | Yes | Yes ¹ | 66 of 190 |
+| 20 | 3 | 1,140 | 171 | Yes | No | No | — | No |
+| 20 | 18 | 190 | 171 | Yes | No | Yes | Yes ¹ | 66 of 190 |
+| 20 | 19 | 20 | 19 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+| 23 | 3 | 1,771 | 231 | Yes | No | No | — | No |
+| 32 | 2 | 496 | 31 | Yes | Yes ¹ | Yes | Yes ¹ | No |
+| 32 | 31 | 32 | 31 | Yes | Yes ¹ | Yes | Yes ¹ | Yes |
+| 40 | 2 | 780 | 39 | Yes | Yes ¹ | No | — | No |
+| 60 | 2 | 1,770 | 59 | Yes | Yes ¹ | No | — | No |
+| 60 | 59 | 60 | 59 | Yes | Yes ¹ | Yes | No | Yes |
+
+{/* large-table:end */}
+
+## Related
+
+- [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
+- [Multi Signature Wallet](/groups/multi-signature/)
+- [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/)
+- [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/)
+- [Legacy Multi Signature Wallet](/groups/legacy-multisignature/)
+- [Ruby hardware key](/wallet/ruby/#smart-groups-with-ruby)
+- [BIP-110 and multisignature groups](/reference/bip110-multisignature/)
