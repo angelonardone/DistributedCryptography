@@ -83,6 +83,11 @@ Every member sees the same wallet in their own *Wallet Balance* tab.
 
 Any member can start a payment.
 
+:::note
+Since the next release the first signer offers at most **one** higher fee (before: up to three options), and the
+higher fee the last signer does not choose stays ready for any member to send.
+:::
+
 <Steps>
 
 1. In the **Wallet Balance** tab click **Send**.
@@ -95,16 +100,19 @@ Any member can start a payment.
 3. Choose the **fee**: one of the estimated levels in *Select Fee*, or tick *Manually select Fee* and type your
    own. This is the **calculated fee**.
 
-4. Optional: tick up to **three extra fee options**. Each one is a percentage **above** the calculated fee:
-   *+10%*, *+20%* and so on up to *+100%*.
+4. Optional: in **Higher fee** choose a percentage **above** the calculated fee: *+10 %*, *+20 %* and so on up to
+   *+100 %* (or *No higher fee*). The window shows the higher fee in BTC. It is never less than what the network
+   needs to accept it as a replacement of the payment, so a small percentage may be raised a little.
 
    The members may sign hours or days apart, and by the time the last one signs the network may ask for a
-   higher fee. With these options the last signer can pay more without starting again. You and every following
-   signer sign all the options; only one is ever sent.
+   higher fee. With the higher fee the last signer can pay more without starting again; and if he keeps the normal
+   fee, the higher one stays signed and ready, so that any member can send it if the payment gets stuck
+   ([below](#if-the-payment-gets-stuck-increase-fee)). You and every following signer sign both fees; only one is
+   ever paid.
 
    Click **Send Coins**.
 
-   ![The fee, the extra fee options +10% and +50%, and the Send Coins button](../../../assets/screens/legacy/10-fee-manual.png)
+   ![The fee, the higher fee +50 % and the Send Coins button](../../../assets/screens/legacy/10-fee-manual.png)
 
 5. Type your **wallet password** and click **Confirm**. Your signature is made now.
 
@@ -119,7 +127,7 @@ The payment is now in the **Signatures** tab, with your signature and *Fully sig
 
 ![The Signatures tab with the payment waiting for more signatures](../../../assets/screens/legacy/12-signatures-waiting.png)
 
-If the minimum of the group is **1**, there is nothing to wait for: you see no extra options, and your own
+If the minimum of the group is **1**, there is nothing to wait for: you see no higher fee, and your own
 signature sends the payment.
 
 A payment can use coins of several addresses of the group (the group moves to a new receiving address after each
@@ -142,12 +150,16 @@ coin with the right key.
 
 3. What happens next depends on how many signatures are still missing:
 
-   - **More signatures are needed after yours.** The window lists the fee options the first signer set. You
-     choose nothing: click **Send Coins**.
-   - **Yours is the last signature.** Choose the **Fee to pay**: the calculated fee, or one of the higher
-     options if the network is busy. Click **Send Coins**. You sign only that transaction.
+   - **More signatures are needed after yours.** The window shows the two fees the first signer set. You
+     choose nothing: click **Send Coins**. You sign both.
+   - **Yours is the last signature.** Choose the **Fee to pay**:
+     - **Normal fee**: the payment is sent with the calculated fee, and you sign the higher fee too. It stays
+       ready: if the payment gets stuck, any member can send it with one click.
+     - **Higher fee now**: the payment is sent with the higher fee. You sign only that one.
 
-   ![The last signer chooses the fee to pay](../../../assets/screens/legacy/15-second-signature.png)
+     Click **Send Coins**. When the first signer offered no higher fee there is nothing to choose.
+
+   ![The last signer chooses the fee to pay: the normal fee or the higher fee now](../../../assets/screens/legacy/15-second-signature.png)
 
 4. Type your **wallet password** and click **Confirm**. Your signature is made now: the payment goes on to the
    next signer, or, if yours was the last one, it is sent to the bitcoin network.
@@ -170,6 +182,28 @@ its balance first.
 The *Wallet Balance* tab shows the new balance of the group:
 
 ![The balance of the group after the payment](../../../assets/screens/legacy/18-balance-after.png)
+
+### If the payment gets stuck: Increase fee
+
+When the last signer chose the **normal fee**, the higher fee is already signed by everybody who signed the
+payment. If the payment waits too long for a block, **any member** of the group can send it, with no password
+and no new signatures:
+
+<Steps>
+
+1. Open the group, go to the **Transactions** tab and click the payment (it is *Sent*, not in a block yet).
+
+2. The window says **The group signed a higher fee for this payment** and how much it is. Click **Increase fee**.
+
+</Steps>
+
+The app shows **Payment sent with the higher fee**: the new transaction replaces the payment. It pays the same
+address the same amount with the same coins; only the change is smaller, by the difference of the fees. Only one of
+the two is ever paid. The other members see the new transaction the next time they open the group.
+
+If the higher fee is not enough either, or the last signer chose it already, the group starts a new payment.
+The windows are the same as in a
+[Delegated group](/groups/delegated-multisignature/#if-the-payment-gets-stuck-increase-fee).
 
 ## 7. See the group in another wallet (descriptors)
 
@@ -228,7 +262,7 @@ which it then does not show.
 | ![Output 1/1](../../../assets/screens/ruby/legacy-05-ruby-output.png) | **Output 1/1**: the address paid and the amount. The change, back to the group, is not shown. **B**. |
 | ![Send Transaction, tick selected](../../../assets/screens/ruby/legacy-06-ruby-fee-confirm.png) | **Send Transaction**: the fee you chose (when Ruby gives the last signature) or the calculated fee. **X** is selected first: **C** moves to ✓, **B** approves. |
 
-**When Ruby starts a payment with extra fee options**, it signs one transaction per option, but asks only **once**:
+**When Ruby starts a payment with a higher fee**, it signs one transaction per option, but asks only **once**:
 the payment, and then one screen with every fee.
 
 | | |

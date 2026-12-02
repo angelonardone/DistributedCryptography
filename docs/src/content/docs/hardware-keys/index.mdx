@@ -11,7 +11,7 @@ Distributed Cryptography works with three hardware keys:
 
 | | |
 |---|---|
-| [**Ruby**](/wallet/ruby/) | Our own firmware, based on Blockstream's Jade, on a cheap M5Stack board (about USD 40). It can do everything the application can do. |
+| [**Ruby**](/wallet/ruby/) | Our own firmware, based on Blockstream's Jade, on a cheap M5Stack board (Basic, about USD 40; FIRE, about USD 50, for larger group payments). It can do everything the application can do. |
 | [**Trezor**](/hardware-keys/trezor/) | The Trezor Model T, Safe 3 and Safe 5, with their official firmware. |
 | [**Jade**](/hardware-keys/jade/) | The Blockstream Jade, with its official firmware. |
 
@@ -116,7 +116,7 @@ additions we made to Ruby.
 | | Ruby | Trezor | Jade |
 |---|---|---|---|
 | Firmware | ours, open source, based on Jade | the official Trezor firmware | the official Blockstream firmware |
-| Devices | M5Stack Basic Core v2.7 (about USD 40) | Model T, Safe 3, Safe 5. Model One: unlock it in Trezor Suite first. Safe 7: not yet | Blockstream Jade |
+| Devices | M5Stack Basic Core v2.7 (about USD 40); M5Stack FIRE v2.7 (about USD 50, next Ruby firmware): [which one](/wallet/ruby/#two-boards-m5stack-basic-and-m5stack-fire) | Model T, Safe 3, Safe 5. Model One: unlock it in Trezor Suite first. Safe 7: not yet | Blockstream Jade |
 | Connection | USB | USB, with Trezor Suite open | USB, with Blockstream Green closed |
 | Where the PIN is checked | Ruby + an oracle inside your wallet file | on the Trezor | Jade + Blockstream's oracle (internet) or an oracle inside your wallet file |
 | Internet to open the wallet | no | no | only with Blockstream's oracle |

@@ -27,7 +27,8 @@ money, and we cannot give your keys to anybody.
 No. A wallet whose keys are in a file on your computer, protected by your password, is enough for most people.
 
 If you want the keys out of the computer, **Ruby** is our own hardware key: a small device with a screen and three
-buttons, built on an M5Stack Basic board that costs about USD 40. Ruby creates your words on its own screen,
+buttons, built on an M5Stack Basic board that costs about USD 40 (or, with the next Ruby firmware, an M5Stack FIRE,
+about USD 50, for larger group payments). Ruby creates your words on its own screen,
 keeps the keys, and signs every payment after you check it on the device. A Ruby wallet does everything a
 software wallet does, backups with people you trust and shared wallets included. See [Ruby hardware key](/wallet/ruby/).
 

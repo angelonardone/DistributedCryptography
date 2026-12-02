@@ -8,12 +8,14 @@ description: Keep the keys of your wallet on Ruby, our hardware key for a cheap 
 runs firmware signed by Blockstream, so it cannot run Ruby; it can be used as a [Jade wallet](/hardware-keys/jade/)
 instead). To compare Ruby with Trezor and Jade, see [Hardware keys](/hardware-keys/).
 
-![Ruby running on an M5Stack Basic: the home screen says Ready and Initialized](../../../assets/screens/ruby/ruby-m5stack.png)
+![Ruby on the two boards: a red M5Stack FIRE and a black M5Stack Basic, side by side, each showing Ruby's home screen](../../../assets/screens/ruby/ruby-m5stack-both.jpg)
 
-Ruby runs on the **M5Stack Basic**, a small development kit sold all over the world. It already has everything a
-hardware key needs, in one case: the ESP32 processor (with the hardware for secure boot and flash encryption), a
-colour screen to check what you sign, three buttons to confirm, USB, and a battery. No soldering and no extra parts.
-And it is **extremely cheap**: about USD 40, a fraction of the price of a commercial hardware wallet.
+Ruby runs on the **M5Stack Basic**, a small development kit sold all over the world, and from the next Ruby
+firmware also on its bigger brother, the **M5Stack FIRE** ([which one to choose](#two-boards-m5stack-basic-and-m5stack-fire)).
+Both already have everything a hardware key needs, in one case: the ESP32 processor (with the hardware for secure
+boot and flash encryption), a colour screen to check what you sign, three buttons to confirm, USB, and a battery. No
+soldering and no extra parts. And they are **extremely cheap**: about USD 40 and USD 50, a fraction of the price of
+a commercial hardware wallet.
 
 A **Ruby wallet** is a normal wallet of the application whose words and spending keys live **on Ruby** instead of
 in the wallet file on your computer.
@@ -36,16 +38,62 @@ and to test, on TestNet or with small amounts.
 
 ## What you need
 
-- An **M5Stack Basic Core v2.7** (about USD 40), the one in the picture above. It is the board we test and
-  recommend. Other ESP32 boards supported by Jade can run
-  Ruby too, but we do not test each one.
-- The **Ruby firmware** written to the board. Today it is built from its source code, published at
+- An **M5Stack Basic Core v2.7** (about USD 40, the black one in the picture above), or an **M5Stack FIRE v2.7
+  (PSRAM)** (about USD 50, the red one; with the next Ruby firmware). These are the boards we test. Other ESP32 boards supported by Jade
+  can run Ruby too, but we do not test each one.
+- The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
   [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `m5stack-basic`), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
   by the [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) of a Ruby wallet); **ruby-1.0.1** also
   signs the bounty of a [Time-Encrypted Vault](/groups/time-encrypted-vault/#with-a-ruby-wallet).
 - A **USB cable** between the board and the computer that runs Distributed Cryptography.
+
+### Two boards: M5Stack Basic and M5Stack FIRE
+
+The **M5Stack FIRE** is the M5Stack Basic with **extra memory** (8 MB of PSRAM): the same case, the same screen, the
+same three buttons, the same USB chip and the same battery chip. Ruby looks and works the same on both, and every
+screen on these pages is the same on both. What changes is **how large a payment Ruby can take**.
+
+| M5Stack Basic (black) | M5Stack FIRE (red) |
+|---|---|
+| ![Ruby on an M5Stack Basic: the home screen says Ready and Initialized](../../../assets/screens/ruby/ruby-m5stack-basic.jpg) | ![Ruby on an M5Stack FIRE: a new Ruby, the home screen says Set Up Ruby](../../../assets/screens/ruby/ruby-m5stack-fire.jpg) |
+
+Each payment comes to Ruby in **one message** with everything Ruby must check: every coin spent and, in a Delegated
+or Multi Signature group, every script the member signs for each coin. On the M5Stack Basic that message can have
+at most **17 KB**; on the FIRE, **401 KB** and at most **256 coins**. A personal wallet and a small group rarely
+reach 17 KB, but a larger group does quickly.
+
+| | M5Stack Basic | M5Stack FIRE |
+|---|---|---|
+| Price (M5Stack's store) | about USD 40 | about USD 50 |
+| Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
+| Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
+| Personal wallet: coins in one payment | up to 89 | up to 256 |
+| A member of a Delegated or Multi Signature group of 2 of 3 / 3 of 5 / 4 of 8 | 32 / 9 / 1 coins | 256 / 220 / 28 coins |
+| A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
+| Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
+| Ruby firmware | ruby-1.0.1 | its own firmware, with the next Ruby version (in testing) |
+| Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
+
+The numbers for every group, with and without a higher fee, are in
+[How many coins in one payment on Ruby](/groups/group-sizes/#how-many-coins-in-one-payment-on-ruby), with what the
+application says when a payment is too large.
+
+- **Each board needs its own firmware.** A FIRE firmware does not start on an M5Stack Basic (it looks for the extra
+  memory).
+- **On the M5Stack Basic, stay within those numbers:** a payment just under its 17 KB with many coins can make Ruby
+  run out of memory and restart after you approve it. Nothing is signed or sent, but the application keeps waiting.
+  The FIRE does not have that problem.
+- The extra memory holds only the payment being signed. The words and the keys stay in the ESP32's own memory, as on
+  the M5Stack Basic.
+
+### Turning Ruby off
+
+Both boards turn on with **one click** of the power button (left side; the same click restarts Ruby). To turn them
+**off**, unplug the USB cable and click the power button **twice, quickly**: while the USB cable is connected the
+board stays on. Ruby's own **Sleep** (in its menu, and after a while without use) only sleeps; any press of the
+power button wakes it. The wallet stays on Ruby when it is off.
 
 ### Ruby's buttons
 
@@ -208,7 +256,7 @@ Ruby keeps menus that come from Jade and that Distributed Cryptography wallets d
 server over QR, SeedQR, the BIP85 menu (the application asks Ruby for BIP85 words by itself, for
 [hot wallets](/wallet/ruby-hot-wallets/)), one-time passwords (OTP), USB storage, temporary and duress wallets, the genuine
 check and firmware upgrades, address and wallet scanning, and Bluetooth. They are not documented here yet and are
-not tested with the application. On the M5Stack Basic the QR menus do not work at all (it has no camera), and
+not tested with the application. On the M5Stack Basic and FIRE the QR menus do not work at all (they have no camera), and
 Bluetooth is off for now. Blockstream's [Jade documentation](https://help.blockstream.com/blockstream-jade)
 describes what they do on a Jade.
 

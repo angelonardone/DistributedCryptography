@@ -25,7 +25,7 @@ import { Image } from 'astro:assets';
 import Compare from '../../components/Compare.astro';
 import BackupDiagram from '../../components/BackupDiagram.astro';
 import VaultTimeline from '../../components/VaultTimeline.astro';
-import rubyPhoto from '../../assets/screens/ruby/ruby-m5stack.png';
+import rubyPhoto from '../../assets/screens/ruby/ruby-m5stack-both.jpg';
 
 <ul class="dc-proof not-content">
 	<li>Runs on your own computer</li>
@@ -259,8 +259,8 @@ no notary, and no third party holding your keys. [How the Time-Encrypted Vault w
 	</Card>
 </div>
 <figure class="dc-keys-photo">
-	<Image src={rubyPhoto} loading="lazy" alt="Ruby running on an M5Stack Basic: a small black box with a colour screen that says Ready, and three buttons" />
-	<figcaption>Ruby runs on the M5Stack Basic, a board sold all over the world for about USD 40. Its firmware is public, like the rest of our code.</figcaption>
+	<Image src={rubyPhoto} loading="lazy" alt="Ruby on the two boards: a red M5Stack FIRE and a black M5Stack Basic, small boxes with a colour screen and three buttons" />
+	<figcaption>Ruby runs on the M5Stack Basic (black), a board sold all over the world for about USD 40, and with the next Ruby firmware on the M5Stack FIRE (red, about USD 50) for larger group payments. Its firmware is public, like the rest of our code.</figcaption>
 </figure>
 </div>
 

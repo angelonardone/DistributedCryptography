@@ -62,7 +62,7 @@ bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts 
 
 ## The limits
 
-| Group | Software wallet | Ruby wallet ([pending measurement](#pending-measurement-the-size-of-a-payment-on-ruby)) | Under BIP-110 (BTCB2) |
+| Group | Software wallet | Ruby wallet (and [coins per payment](#how-many-coins-in-one-payment-on-ruby)) | Under BIP-110 (BTCB2) |
 |---|---|---|---|
 | **Legacy Multi Signature** | 2 to **16** signers, the owner included | up to **15** signers. With 16, Ruby can not sign | not affected (no tree) |
 | **Delegated Multi Signature** | at least 2 members; up to **2000** combinations | the owner: any group. A member: up to **128** scripts of his own (see the table) | the owner alone: always. The members: up to 128 combinations, partly up to 255 |
@@ -80,7 +80,8 @@ bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts 
 
 ### Ruby wallet
 
-Ruby is a small device (an M5Stack, with about 130 KB of free memory), so it has its own limits:
+Ruby is a small device (an [M5Stack Basic or FIRE](/wallet/ruby/#two-boards-m5stack-basic-and-m5stack-fire)), so it
+has its own limits:
 
 - **Legacy: at most 15 signers.** Ruby registers a Legacy group before it signs, as Jade does, and both take at most
   15 keys. Ruby can not sign for a group of 16.
@@ -99,18 +100,59 @@ Ruby is a small device (an M5Stack, with about 130 KB of free memory), so it has
 - **Time:** to register an Advanced group, Ruby calculates one aggregate per leaf. A few leaves take less than a
   second; about 460 leaves take a few seconds.
 
-#### Pending measurement: the size of a payment on Ruby
+#### How many coins in one payment on Ruby
 
-:::caution[Pending measurement]
 The limits above are the checks of Ruby's firmware. Ruby also has a limit on the size of what it receives: each
-payment comes to Ruby in **one message of at most 17 KB**. In the Delegated and Multi Signature groups a member's
-payment carries every script he signs, for **every coin** spent and for **every fee option** of the payment. So with
-Ruby, a group above a few members may pay only with a few coins at a time, or not at all, well before the limit of
-128 scripts. The Advanced groups carry one script per coin, but the nonces of every signer of the room.
+payment comes to Ruby in **one message**, of at most **17 KB on the M5Stack Basic** and **401 KB on the M5Stack
+FIRE** (which also takes at most **256 coins** in one payment). In the Delegated and Multi Signature groups a
+member's payment carries every script he signs, for **every coin** spent, and once more for the higher fee when the
+payment offers one. So the larger the group, the fewer coins one payment can spend. The Advanced groups carry one
+script per coin, but the nonces of every signer of the room, and take at most 32 coins.
 
-We are measuring the exact maximums for each group size; the table marks the Ruby columns with **²** until then.
-Meanwhile, with a Ruby member in a group larger than 2 of 3, try a small payment first, and prefer payments with
-few coins and without extra fee options. The owner of a Delegated group, who pays alone, is not affected.
+The most coins Ruby signed in one payment (measured on Ruby's emulator, coins of different addresses of the group, a
+payment with change):
+
+| Group | Ruby is | Group size | M5Stack Basic | … with a higher fee | M5Stack FIRE ³ | … with a higher fee |
+|---|---|---|---:|---:|---:|---:|
+| Personal wallet | the wallet | — | 89 | — | 256 | — |
+| Delegated | the owner, alone | any | 75 | — | 256 | — |
+| Delegated / Multi Signature | a member (first or last signer) | 2 of 3 | 32 | 7 | 256 | 184 |
+| | | 2 of 4 | 21 | 5 | 256 | 129 |
+| | | 3 of 5 | 9 | 2 | 220 | 56 |
+| | | 3 of 6 | 5 | 1 | 124 | 31 |
+| | | 4 of 7 | 2 | none | 54 | 13 |
+| | | 4 of 8 | 1 | none | 28 | 7 |
+| | | 5 of 9 | none | none | 12 | 3 |
+| | | 5 of 10 | none | none | 6 | 1 |
+| | | 2 of 15 | 3 | none | 78 | 20 |
+| Advanced (MuSig2) | a signer in a room of 2 of 3 / 3 of 5 | | 22 / 16 | — | 32 | — |
+| Advanced Multi Signature | everybody together, 3 / 5 signers | | 22 / 15 | — | 32 | — |
+| Legacy | the first signer | 2 of 3 | 41 | 9 | 256 | 247 |
+| | | 3 of 5 | 27 | 6 | 256 | 167 |
+| | | 15 of 15 | 10 | 2 | 256 | 63 |
+| Legacy | the last signer | 2 of 3 | 32 | | 256 | |
+| | | 3 of 5 | 20 | | 256 | |
+| | | 15 of 15 | 5 | | 132 | |
+
+- **… with a higher fee:** measured when the first signer still offered **three** higher fees (every fee is one
+  more copy of the payment in the message). Since the next release he offers **one**, so more coins fit than these
+  numbers; we will measure it again. In Legacy the last signer receives the signatures of the others, so he fits
+  fewer coins than the first one.
+- **³ M5Stack FIRE:** with the next Ruby firmware, now in testing. The first number is limited by 256 coins or by the
+  401 KB; the one with a higher fee by the 401 KB.
+- With a 5 of 9 group or larger, a **Ruby member on an M5Stack Basic can not sign at all**: use an M5Stack FIRE, or
+  a software wallet for that member. The owner of a Delegated group, who pays alone, is not affected.
+
+**When a payment is too large**, Ruby refuses it before showing anything, and the application says *There was a
+problem building the final transaction: Invalid RPC Request message*. Nothing is signed or sent. Pay with fewer
+coins (choose them in **Coin control**, or send a smaller amount), or without a higher fee. Right after that refusal
+the next request to Ruby can fail once with the same message (for example, opening the wallet): try again.
+
+:::caution[On the M5Stack Basic, stay within the table]
+A personal wallet payment with 90 to 95 coins, or a Delegated owner's payment with 76 to 78, is accepted by an
+M5Stack Basic, shown, and approved, and then Ruby runs out of memory and restarts, locked. Nothing is signed or
+sent, but the application keeps waiting for Ruby. Keep the payments of a Ruby on an M5Stack Basic at or below the
+numbers of the table.
 :::
 
 ### Under BIP-110 (the BLAKE2b fork)
@@ -130,8 +172,9 @@ work there. See [BIP-110 and multisignature groups](/reference/bip110-multisigna
 ## Every group of up to 16 signers
 
 N and K as in [Who counts in N](#who-counts-in-n). **Yes ¹**: Ruby signs, but shows the change (more than 15
-signers, the group can not be registered). **²**: what Ruby's checks allow; how many coins one payment can have is
-[pending measurement](#pending-measurement-the-size-of-a-payment-on-ruby). **—**: the group is not possible.
+signers, the group can not be registered). **²**: what Ruby's checks allow; how many coins one payment can have
+depends on the board, see [How many coins in one payment on Ruby](#how-many-coins-in-one-payment-on-ruby) (on an
+M5Stack Basic, a member of a group of 5 of 9 or larger can not sign). **—**: the group is not possible.
 
 {/* sizes-table:start */}
 

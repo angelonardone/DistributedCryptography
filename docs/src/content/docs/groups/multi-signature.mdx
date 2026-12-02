@@ -126,6 +126,11 @@ the member who made a request, or the creator of the group, can cancel it: the o
 
 Any signer can start a payment - you, the creator, too.
 
+:::note
+Since the next release the first signer offers at most **one** higher fee (before: up to three options), and the
+higher fee the last signer does not choose stays ready for any member to send.
+:::
+
 <Steps>
 
 1. In **Wallet Balance** click **Send**. Type the amount, the destination address and a description (it is
@@ -135,11 +140,14 @@ Any signer can start a payment - you, the creator, too.
 
 2. Click **Next** and choose the fee.
 
-3. **Extra fee options for the last signer** (optional, at most 3): each one is a percentage **above** the fee you
-   chose. You sign every option; the last signer will choose which one to pay. This lets the group react if the
-   network becomes busy before the last signature arrives.
+3. **Higher fee** (optional): choose a percentage **above** the fee you chose, *+10 %* up to *+100 %*. The window
+   shows it in BTC; it is never less than what the network needs to accept it as a replacement of the payment.
+   You sign both fees; the last signer chooses which one is sent, and if he keeps the normal one, the higher one
+   stays ready for any signer to send if the payment gets stuck
+   ([below](#if-the-payment-gets-stuck-increase-fee)). This lets the group react if the network becomes busy
+   before the last signature arrives, or after the payment is sent.
 
-   ![The fee and the extra options +10% and +50% for the last signer](../../../assets/screens/multisig/07-fee-options.png)
+   ![The fee and the higher fee +50 % for the last signer](../../../assets/screens/multisig/07-fee-options.png)
 
 4. Click **Send Coins** and type your password. Your signature is added and sent to the other signers. With a
    minimum of 1 your signature is the only one needed and the payment is sent at once.
@@ -157,11 +165,11 @@ the destination are read from the transaction itself and cannot be changed.
 
 ![The payment to sign in the Signatures tab of another signer](../../../assets/screens/multisig/10-sign-transaction.png)
 
-- A signer **in between** sees the fee options as text, types the password and signs.
-- The **last signer** chooses the fee to pay (the calculated one or one of the options). He signs only that
-  transaction and it is sent to the network.
+- A signer **in between** sees the two fees as text, types the password and signs both.
+- The **last signer** chooses the fee to pay: the **normal fee** (he signs the higher one too, and it stays ready
+  for any signer) or the **higher fee now** (he signs only that one). The payment is sent to the network.
 
-![The last signer chooses the fee to pay](../../../assets/screens/multisig/11-choose-fee.png)
+![The last signer chooses the fee to pay: the normal fee or the higher fee now](../../../assets/screens/multisig/11-choose-fee.png)
 
 ![Transaction broadcast](../../../assets/screens/multisig/12-broadcast.png)
 
@@ -171,6 +179,28 @@ The balance follows the payment by itself: the payment shows up at once as *Sent
 already in the balance, and every signer sees it the next time they open the group, with its confirmations
 going up. Opening a group with a payment on its way takes a few seconds more, because the app reads its
 balance first.
+
+### If the payment gets stuck: Increase fee
+
+When the last signer chose the **normal fee**, the higher fee is already signed by everybody who signed the
+payment. If the payment waits too long for a block, **any signer** of the group can send it, with no password
+and no new signatures:
+
+<Steps>
+
+1. Open the group, go to the **Transactions** tab and click the payment (it is *Sent*, not in a block yet).
+
+2. The window says **The group signed a higher fee for this payment** and how much it is. Click **Increase fee**.
+
+</Steps>
+
+The app shows **Payment sent with the higher fee**: the new transaction replaces the payment. It pays the same
+address the same amount with the same coins; only the change is smaller, by the difference of the fees. Only one of
+the two is ever paid. The other members see the new transaction the next time they open the group.
+
+If the higher fee is not enough either, or the last signer chose it already, the group starts a new payment.
+The windows are the same as in a
+[Delegated group](/groups/delegated-multisignature/#if-the-payment-gets-stuck-increase-fee).
 
 ## 7. See the group in another wallet (descriptors)
 
@@ -192,7 +222,7 @@ A [Ruby wallet](/wallet/ruby/) can **create** the group or be one of its **signe
 activating are the same as above (the creator activates with the password of the wallet file; nothing is asked on
 Ruby). To start a payment or sign one, no password is asked: the button says **Send Coins (confirm on Ruby)**, and
 you check and approve the payment on Ruby. Ruby checks that what it signs belongs to the coins of the group and holds
-its key; as the first signer, the extra fee options are approved with **one** screen.
+its key; as the first signer, the fees are approved with **one** screen.
 
 The first payment registers the group on Ruby, so that Ruby recognises its change and does not show it. The screens
 of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-ruby).
