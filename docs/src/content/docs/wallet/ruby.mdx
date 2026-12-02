@@ -70,7 +70,8 @@ reach 17 KB, but a larger group does quickly.
 | Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
 | Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
 | Personal wallet: coins in one payment | up to 89 | up to 256 |
-| A member of a Delegated or Multi Signature group of 2 of 3 / 3 of 5 / 4 of 8 | 32 / 9 / 1 coins | 256 / 220 / 28 coins |
+| A member of a Delegated or Multi Signature group of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
+| The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
 | A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
 | Ruby firmware | ruby-1.0.1 | its own firmware, with the next Ruby version (in testing) |
@@ -196,13 +197,15 @@ change is registered again under a new name.
 | ![Output 1/1](../../../assets/screens/ruby/group-04-ruby-output.png) | **Output 1/1**: the address paid and the amount. The change back to the group is not shown. **B**. |
 | ![Send Transaction, X selected](../../../assets/screens/ruby/group-05-ruby-fee.png) | **Send Transaction**: the fee. **X** is selected first: **C** moves to ✓, **B** approves. |
 
-In a Delegated or Multi Signature group, **when Ruby starts a payment with extra fee options** it signs one
-transaction per option, but asks only once: the payment, then one screen with every fee.
+In a Delegated or Multi Signature group, **when Ruby starts a payment with a higher fee** it signs two
+transactions, one per fee, but asks only once: the payment, then one screen with both fees. Ruby sees the same screen
+when it gives the **last** signature and keeps the normal fee: it signs the higher fee too, so that any member can
+send it later.
 
-![Sign 3 Fees: the calculated fee, +10 % and +50 %](../../../assets/screens/ruby/group-06-ruby-sign-fees.png)
+![Sign 2 Fees: the calculated fee and the higher fee, +50 %](../../../assets/screens/ruby/group-06-ruby-sign-fees.png)
 
-Ruby accepts the other fees with that one approval only because each of them pays exactly the same outputs and only
-the change gets less, by exactly the extra fee. Anything else asks again on Ruby.
+Ruby accepts the higher fee with that one approval only because it pays exactly the same outputs and only the change
+gets less, by exactly the extra fee. Anything else asks again on Ruby.
 
 To decline, go to **X** (**A**) and press **B** on any of those screens: the application says *The payment was
 declined on Ruby*, and nothing is signed or sent.

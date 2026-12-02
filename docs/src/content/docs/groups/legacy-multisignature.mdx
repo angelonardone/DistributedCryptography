@@ -262,13 +262,14 @@ which it then does not show.
 | ![Output 1/1](../../../assets/screens/ruby/legacy-05-ruby-output.png) | **Output 1/1**: the address paid and the amount. The change, back to the group, is not shown. **B**. |
 | ![Send Transaction, tick selected](../../../assets/screens/ruby/legacy-06-ruby-fee-confirm.png) | **Send Transaction**: the fee you chose (when Ruby gives the last signature) or the calculated fee. **X** is selected first: **C** moves to ✓, **B** approves. |
 
-**When Ruby starts a payment with a higher fee**, it signs one transaction per option, but asks only **once**:
-the payment, and then one screen with every fee.
+**When Ruby starts a payment with a higher fee**, it signs two transactions, one per fee, but asks only **once**:
+the payment, and then one screen with both fees. Ruby sees the same screen when it gives the **last** signature and
+keeps the normal fee: it signs the higher fee too, so that any member can send it later.
 
 | | |
 |---|---|
-| ![Sign 3 Fees](../../../assets/screens/ruby/legacy-07-ruby-sign-fees.png) | **Sign 3 Fees**: the calculated fee and the options (+10 %, +50 %). |
-| ![Sign 3 Fees, tick selected](../../../assets/screens/ruby/legacy-08-ruby-sign-fees-confirm.png) | **C** moves to ✓, **B** approves them all. Ruby signs the other options only if they spend the same coins and pay the same address and amount. |
+| ![Sign 2 Fees](../../../assets/screens/ruby/legacy-07-ruby-sign-fees.png) | **Sign 2 Fees**: the calculated fee and the higher fee (+50 %). |
+| ![Sign 2 Fees, tick selected](../../../assets/screens/ruby/legacy-08-ruby-sign-fees-confirm.png) | **C** moves to ✓, **B** approves both. Ruby signs the higher fee only if it spends the same coins and pays the same address and amount. |
 
 To decline, go to **X** (**A**) and press **B** on any of those screens: the application says *The payment was
 declined on Ruby*, and nothing is signed or sent.
