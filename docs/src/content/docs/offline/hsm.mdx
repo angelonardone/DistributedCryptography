@@ -41,7 +41,8 @@ needs it.
 </Steps>
 
 The page shows the **HSM derivation path**: the keys the HSM uses come from that branch of your wallet, so they
-are covered by the same words and the same backups.
+are covered by the same words and the same backups. In the next release the path ends in
+`/<generation>'/<index>'`: see [Rotate the keys](#rotate-the-keys).
 
 To turn it off, clear **Activate** and save. The API key is deleted with it: turning the HSM on again makes a new
 one.
@@ -65,6 +66,68 @@ Every call to the HSM must carry its API key, **including the ones that only use
 
 The key is kept in the wallet's encrypted files. The page never shows it again: if you lose it, regenerate it.
 
+## Rotate the keys
+
+:::note
+Key rotation is new in the next release.
+:::
+
+The keys of the HSM come in **generations**. If you think a key of the HSM may have been copied (for example, the
+computer that runs the wallet was compromised), **rotate** them: the HSM moves to a new generation, and nothing
+of the old one helps to find the new one.
+
+<Steps>
+
+1. On **Off-line → HSM**, the section **HSM key generation** shows the generation in use. **Write this number
+   down**: you need it to finish rotations, and after a restore of the wallet.
+
+   ![The HSM key generation and Rotate HSM keys](../../../assets/screens/offline/hsm-05-generation.png)
+
+2. Click **Rotate HSM keys** and confirm. The page shows the next generation, and says that it **starts when the
+   wallet is opened again**: the new keys are made from your wallet when you open it. Until then the HSM keeps
+   using the old generation.
+
+   ![After Rotate: the new generation starts when the wallet is opened again](../../../assets/screens/offline/hsm-06-rotated.png)
+
+3. **Open the wallet again.** From now on the HSM signs, encrypts and gives public keys with the new generation.
+   The old generation **only decrypts**, so the data your programs encrypted before still opens. The page reminds
+   you of every rotation not finished yet.
+
+   ![The rotation of generation 1 has not been finished](../../../assets/screens/offline/hsm-07-unfinished.png)
+
+4. In your programs, move the stored encrypted data to the new generation with `reencrypt`, fetch the new public
+   keys, and keep with every old signature the public key that made it.
+
+5. Choose the old generation and click **Finish rotation**, then confirm. From now on the HSM no longer decrypts
+   anything encrypted to it, and no longer gives its public keys.
+
+   ![All rotations finished](../../../assets/screens/offline/hsm-08-finished.png)
+
+</Steps>
+
+You can rotate again before you finish a rotation: every unfinished generation keeps decrypting until you finish
+it. The **API key does not change** when you rotate. Use **Regenerate API key** if you want a new one too.
+
+Rotate and Finish are only on this page: the REST service cannot rotate or finish.
+
+:::caution[A rotation does not protect your words]
+Rotating helps when a key of the HSM may have been copied. If your **words** (or the wallet file with its password)
+may have been copied, every generation can be made from them: move your funds to a new wallet with new words.
+:::
+
+### After a restore of the wallet
+
+A wallet restored from its words starts at **generation 1**: the generation in use is not in the words. If its HSM
+had rotated its keys, tell the HSM which generation to use, **before any new rotation**:
+
+- type the generation you wrote down and click **Set generation**; or
+- paste one public key your programs know, with its index, and click **Find my generation**.
+
+Then open the wallet again. With a public key, the wallet searches generations 1 to 1000 when it opens and shows
+which one it found.
+
+![After a restore: Set generation or Find my generation](../../../assets/screens/offline/hsm-04-restore.png)
+
 ## Use it from your programs
 
 The HSM is a REST service at:
@@ -84,10 +147,14 @@ to generate a client or to see every operation and its parameters.
 | `encryptToPubKey` | POST | `message`, `publicKey` | `encryptedMessage`: the message encrypted to any public key |
 | `decrypt` | POST | `encryptedMessage`, `indexKey` | `message` |
 | `sign` | POST | `message`, `indexKey` | `signature`: compact ECDSA signature of the double SHA-256 of the message |
-| `SignSchnorr` | POST | `message`, `indexKey` | `signature`: Schnorr signature (BIP340) of the double SHA-256 of the message |
+| `SignSchnorr` | POST | `message`, `indexKey` | `signature`: Schnorr signature (BIP340, Taproot key path) of the double SHA-256 of the message |
+| `reencrypt` | POST | `encryptedMessage`, `indexKey` | `newEncryptedMessage`: the same message, encrypted to the current generation (next release) |
+| `getPubKeyOfGeneration` | GET | `indexKey`, `keyGeneration` (in the URL; `0` = the current one) | `publicKey` of an older generation not finished yet, to verify old signatures (next release) |
 
 Every answer also has `error`: empty when it worked, `Unauthorized` without a valid key, `HSM not active` when the
-HSM is not running (open the wallet once after turning it on).
+HSM is not running (open the wallet once after turning it on). In the next release every answer also has
+`generation`: the [key generation](#rotate-the-keys) it used (`0` for `encryptToPubKey`, which uses no key of the
+HSM).
 
 ### With the API key (Bearer)
 
@@ -127,8 +194,8 @@ DC-HSM-HMAC-SHA256
 <SHA-256 of the 2nd parameter, in lowercase hex>
 ```
 
-The parameters go in the order of the table above (`getPubKey` has only `indexKey`). Write `indexKey` in decimal,
-`0` for example, and always send it. Text is encoded in UTF-8.
+The parameters go in the order of the table above (`getPubKey` has only `indexKey`). Write `indexKey` (and
+`keyGeneration`) in decimal, `0` for example, and always send them. Text is encoded in UTF-8.
 
 A complete client in Python, with the standard library only:
 
