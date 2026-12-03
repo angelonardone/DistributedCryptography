@@ -79,6 +79,7 @@ export default defineConfig({
 						{ label: 'Ruby hardware key', slug: 'wallet/ruby', badge: nextRelease },
 						{ label: 'Create a wallet with Ruby', slug: 'wallet/ruby-create' },
 						{ label: 'Restore a Ruby wallet', slug: 'wallet/ruby-restore' },
+						{ label: 'Replace a lost or broken Ruby', slug: 'wallet/ruby-replace', badge: nextRelease },
 						{ label: 'Hot wallets from Ruby', slug: 'wallet/ruby-hot-wallets' },
 						{ label: 'Trezor', slug: 'hardware-keys/trezor' },
 						{ label: 'Jade', slug: 'hardware-keys/jade' },

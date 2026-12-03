@@ -1,0 +1,73 @@
+---
+title: Replace a lost or broken Ruby
+description: Put a new Ruby in the place of a lost, broken or erased one, in the same wallet, keeping its contacts, groups, HSM and history.
+---
+
+:::note
+New in the next release. What Ruby is: [Ruby hardware key](/wallet/ruby/).
+:::
+
+Use this when the Ruby of a wallet is **lost, broken or erased** (three wrong PINs) and **this computer still has the
+wallet**. A blank Ruby takes the place of the old one **in the same wallet**: the wallet keeps its contacts, its
+groups, its [HSM](/offline/hsm/) and API key, its transactions and its settings. Nothing has to be set up again.
+
+If the computer with the wallet is lost too, use [Restore a Ruby wallet](/wallet/ruby-restore/) instead: it makes a
+new wallet from the words.
+
+You need:
+
+- the **password** of the wallet (and the 6-digit code, if the wallet uses an authenticator);
+- the **words** of the wallet, on paper, in order. They are typed **on Ruby**, never in the application;
+- a **blank Ruby**: a new one, or a Ruby after a *Factory Reset* (below).
+
+After the replacement **the old Ruby can no longer open this wallet**, even if someone finds it and knows its PIN.
+
+## 1. A blank Ruby
+
+A new Ruby is blank: its home screen says *Uninitialized*. To use a Ruby that has a wallet (for example, the old one
+after three wrong PINs, or another one you own), reset it:
+
+| | |
+|---|---|
+| ![Options](../../../assets/screens/ruby/replace-03-ruby-options.png) | On the home screen go to **Options** (C) and select it (B), then **Device**. |
+| ![Device](../../../assets/screens/ruby/replace-04-ruby-device.png) | Go to **Factory Reset** and select it. |
+| ![Reset Ruby?](../../../assets/screens/ruby/replace-05-ruby-reset-confirm.png) | Ruby asks if it should erase all PIN and wallet data: go to **Yes** (C) and press **B**. |
+| ![Confirm reset code](../../../assets/screens/ruby/replace-06-ruby-reset-code.png) | Type the 6 digits Ruby shows (*Confirm reset*) on the wheels, as a PIN. |
+| ![Uninitialized](../../../assets/screens/ruby/replace-07-ruby-uninitialized.png) | Ruby restarts blank: **Set Up Ruby**, *Uninitialized*. |
+
+## 2. Replace Ruby in the application
+
+On the wallets page click the wallet. Its password page has the button **Replace Ruby (lost or broken Ruby)**.
+
+![The password page of a Ruby wallet](../../../assets/screens/ruby/replace-01-app-password.png)
+
+On the next page type the **password** of the wallet (and the authenticator code), choose the blank Ruby in **Ruby
+device** (press **Find Ruby** after connecting it) and press **Replace Ruby**. The page waits for Ruby.
+
+![The Replace Ruby page](../../../assets/screens/ruby/replace-02-app-page.png)
+
+## 3. Restore the words on Ruby
+
+On Ruby choose **Restore Wallet**, type the words of **this wallet** and choose a **new PIN** (twice). The screens are
+the same as in [Restore a Ruby wallet](/wallet/ruby-restore/#2-restore-the-words-on-ruby). The new PIN can be
+different from the old one.
+
+When Ruby is done, the page says **Ruby replaced** and shows **Open wallet**. Open the wallet as always, with the new
+PIN on the new Ruby: everything is there.
+
+![Ruby replaced](../../../assets/screens/ruby/replace-08-app-done.png)
+
+## If something is wrong
+
+Nothing in the wallet changes when the replacement does not finish: fix the cause and start again.
+
+- **Wrong password** or **wrong authenticator code**: the page says so before Ruby is used.
+- **The Ruby is not blank** (it has a wallet with a PIN): *Reset Ruby first*. Do the Factory Reset of step 1.
+
+  ![Reset Ruby first](../../../assets/screens/ruby/replace-10-app-not-blank.png)
+
+- **The words of another wallet**: the application compares the fingerprint of the wallet restored on Ruby with the
+  fingerprint of this wallet. If they differ it refuses (*The words restored on Ruby are of another wallet*) and
+  changes nothing. Reset Ruby (step 1) and type the right words.
+
+  ![The words of another wallet](../../../assets/screens/ruby/replace-09-app-wrong-words.png)
