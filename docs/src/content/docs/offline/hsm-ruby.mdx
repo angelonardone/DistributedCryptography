@@ -1,0 +1,104 @@
+---
+title: The HSM on Ruby
+description: Keep the keys of the HSM inside Ruby, which checks every request itself, so that the computer that runs the HSM can use it but never take its keys.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+New in the next release. Only for a wallet on [Ruby](/wallet/ruby/). How the HSM works and how your programs call
+it: [HSM](/offline/hsm/).
+:::
+
+The [HSM](/offline/hsm/) of a wallet keeps its keys in the memory of the computer that runs it. If that computer is
+compromised, its keys can be copied and used from anywhere.
+
+With **the HSM on Ruby**, the keys of the HSM **never leave Ruby**:
+
+- Ruby signs and decrypts itself, and **checks every request itself** (HMAC-signed requests only: an API key sent
+  as a Bearer token would be seen by the computer).
+- The computer only passes the requests to Ruby. A compromised computer can at most use the HSM while it controls
+  it and Ruby is connected; it can never take the keys.
+- While Ruby is the HSM, **it is not a wallet**: Ruby forgets its words until it restarts. Nobody can pay with it,
+  even from that computer.
+
+:::caution[The keys change]
+On Ruby the HSM uses other keys (`m/86'/<coin>'/0'/7000'/<generation>'/<index>'` instead of `6000'`). Before you
+move the HSM to Ruby, encrypt your data again to the new keys (the HSM page offers `reencrypt`) and give your
+programs the new public keys. The API key does not change.
+:::
+
+## 1. Move the HSM to Ruby
+
+<Steps>
+
+1. Open the wallet and open **Off-line → HSM**. The HSM must be active, with its API key (see
+   [Turn it on](/offline/hsm/#turn-it-on)).
+
+2. Tick **The HSM lives on Ruby (branch 7000)** and accept the warning. The HSM in the memory of the computer stops
+   at once; the derivation path now shows `7000'`.
+
+   ![The HSM page of a Ruby wallet with the HSM on Ruby](../../../assets/screens/ruby/hsm-01-app-option.png)
+
+</Steps>
+
+## 2. Rotate the keys, confirmed on Ruby
+
+The key generations of the HSM on Ruby are kept **by Ruby**. **Rotate HSM keys**, **Finish rotation** and **Set
+generation** (after a restore) work as for the [HSM in memory](/offline/hsm/#rotate-the-keys), but Ruby asks first:
+
+| | |
+|---|---|
+| ![Rotate HSM keys on Ruby](../../../assets/screens/ruby/hsm-02-ruby-rotate.png) | Ruby shows the change of generation: **Yes** (C, then B) to rotate. |
+
+![The new generation on the HSM page](../../../assets/screens/ruby/hsm-03-app-rotated.png)
+
+## 3. Start the HSM on Ruby
+
+<Steps>
+
+1. On the wallets page click the wallet. On its password page type the password and click **Start the HSM on
+   Ruby** (not Confirm).
+
+   ![The password page with Start the HSM on Ruby](../../../assets/screens/ruby/hsm-04-app-password.png)
+
+2. If Ruby is locked, type the PIN on Ruby. Then Ruby asks to start the HSM: check the wallet fingerprint and the
+   generation, and answer **Yes**.
+
+   ![Start the HSM on Ruby?](../../../assets/screens/ruby/hsm-05-ruby-start.png)
+
+3. The page says that the HSM runs on Ruby, and closes the wallet.
+
+   ![The HSM runs on Ruby](../../../assets/screens/ruby/hsm-06-app-started.png)
+
+</Steps>
+
+Ruby shows **HSM mode**: the wallet, the key generation and the number of operations, and the last one.
+
+| | |
+|---|---|
+| ![HSM mode, waiting for requests](../../../assets/screens/ruby/hsm-07-ruby-hsm-mode.png) | Ready for requests. |
+| ![HSM mode after some requests](../../../assets/screens/ruby/hsm-08-ruby-operations.png) | After some requests: the count and the last operation. |
+
+Your programs call the HSM exactly as before, with [HMAC-signed requests](/offline/hsm/#hmac-signed-requests). The
+answers carry the key generation, as always.
+
+## 4. Stop the HSM on Ruby
+
+Any of these ends HSM mode and clears the keys from Ruby:
+
+- **Exit HSM** on Ruby, then **Yes**. Ruby restarts and is a wallet again.
+
+  ![Exit HSM?](../../../assets/screens/ruby/hsm-09-ruby-exit.png)
+
+- Turning Ruby off, or a restart.
+- **Unplugging the USB cable**: on its battery Ruby clears the keys and turns off.
+
+The HSM then answers *HSM not available* to every request: it never goes back to keys in memory. To start it again,
+repeat step 3.
+
+## If Ruby is lost
+
+The HSM on Ruby comes from the words of the wallet: a new Ruby with the same words serves the same keys. After
+[Replace a lost or broken Ruby](/wallet/ruby-replace/) (or a restore of the words), open the HSM page and set the
+generation you wrote down with **Set generation** (Ruby asks): a new Ruby starts at generation 1.

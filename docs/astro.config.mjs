@@ -122,6 +122,7 @@ export default defineConfig({
 						{ label: 'Create QR codes', slug: 'offline/qr-codes' },
 						{ label: 'Split a secret', slug: 'offline/split-a-secret' },
 						{ label: 'HSM', slug: 'offline/hsm' },
+						{ label: 'The HSM on Ruby', slug: 'offline/hsm-ruby', badge: nextRelease },
 					],
 				},
 				{
