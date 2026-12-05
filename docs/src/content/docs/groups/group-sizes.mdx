@@ -114,8 +114,8 @@ payment with change):
 
 | Group | Ruby is | Group size | M5Stack Basic | … with a higher fee | M5Stack FIRE ³ | … with a higher fee |
 |---|---|---|---:|---:|---:|---:|
-| Personal wallet | the wallet | — | 89 | — | 256 | — |
-| Delegated | the owner, alone | any | 75 | — | 256 | — |
+| Personal wallet | the wallet | — | 84 ⁴ | — | 256 | — |
+| Delegated | the owner, alone | any | 70 ⁴ | — | 256 | — |
 | Delegated / Multi Signature | a member (first or last signer) | 2 of 3 | 30 | 16 | 256 | 256 |
 | | | 2 of 4 | 21 | 10 | 256 | 240 |
 | | | 3 of 5 | 9 | 4 | 220 | 110 |
@@ -139,21 +139,27 @@ payment with change):
   when he keeps the normal fee (he signs the higher one too, ready for any member to send). A last signer who pays
   the higher fee at once signs only that one: the first column. In Legacy the last signer also receives the
   signatures of the others, so he fits fewer coins than the first one.
-- **³ M5Stack FIRE:** with the next Ruby firmware, now in testing. Each number is limited by the 256 coins or by the
-  401 KB.
+- **³ M5Stack FIRE:** firmware ruby-1.0.2. Each number is limited by the 256 coins or by the 401 KB.
+- **⁴ Many coins of one key on the M5Stack Basic:** a payment of 64 coins or more that is close to the 17 KB limit
+  (a personal wallet, or the owner of a Delegated group paying alone) makes a Ruby without PSRAM run out of memory
+  after you confirmed it, so the application stops a little earlier (84 and 70 coins, from version 1.020; Ruby
+  itself signed 86 and 74). A group member never gets there.
 - With a 5 of 9 group or larger, a **Ruby member on an M5Stack Basic can not sign at all**: use an M5Stack FIRE, or
   a software wallet for that member. The owner of a Delegated group, who pays alone, is not affected.
 
-**When a payment is too large**, Ruby refuses it before showing anything, and the application says *There was a
-problem building the final transaction: Invalid RPC Request message*. Nothing is signed or sent. Pay with fewer
-coins (choose them in **Coin control**, or send a smaller amount), or without a higher fee. Right after that refusal
-the next request to Ruby can fail once with the same message (for example, opening the wallet): try again.
+**When a payment is too large**, the application refuses it before sending anything to Ruby (since version 1.020):
+*This payment is too large for Ruby (N coins, N bytes): this Ruby takes at most 17408 bytes in one message. Pay with
+fewer coins (Coin control), or send a smaller amount, or without the higher fee.* Nothing is signed or sent. Pay with
+fewer coins (choose them in **Coin control**, or send a smaller amount), or without the higher fee. Before version
+1.020 the payment reached Ruby, which refused it with *Invalid RPC Request message*, and the next request to Ruby
+could fail once with the same message.
 
 :::caution[On the M5Stack Basic, stay within the table]
-A personal wallet payment with 90 to 95 coins, or a Delegated owner's payment with 76 to 78, is accepted by an
-M5Stack Basic, shown, and approved, and then Ruby runs out of memory and restarts, locked. Nothing is signed or
-sent, but the application keeps waiting for Ruby. Keep the payments of a Ruby on an M5Stack Basic at or below the
-numbers of the table.
+Before version 1.020, a personal wallet payment with 87 to 95 coins, or a Delegated owner's payment with 75 to 78,
+was accepted by an M5Stack Basic, shown, and approved, and then Ruby ran out of memory and restarted, locked. Nothing
+was signed or sent, but the application kept waiting for Ruby. Since version 1.020 the application refuses those
+payments before sending them (⁴). Keep the payments of a Ruby on an M5Stack Basic at or below the numbers of the
+table.
 :::
 
 ### Under BIP-110 (the BLAKE2b fork)

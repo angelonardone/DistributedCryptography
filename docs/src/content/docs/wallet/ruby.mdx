@@ -10,8 +10,8 @@ instead). To compare Ruby with Trezor and Jade, see [Hardware keys](/hardware-ke
 
 ![Ruby on the two boards: a red M5Stack FIRE and a black M5Stack Basic, side by side, each showing Ruby's home screen](../../../assets/screens/ruby/ruby-m5stack-both.jpg)
 
-Ruby runs on the **M5Stack Basic**, a small development kit sold all over the world, and from the next Ruby
-firmware also on its bigger brother, the **M5Stack FIRE** ([which one to choose](#two-boards-m5stack-basic-and-m5stack-fire)).
+Ruby runs on the **M5Stack Basic**, a small development kit sold all over the world, and, since the firmware
+ruby-1.0.2, also on its bigger brother, the **M5Stack FIRE** ([which one to choose](#two-boards-m5stack-basic-and-m5stack-fire)).
 Both already have everything a hardware key needs, in one case: the ESP32 processor (with the hardware for secure
 boot and flash encryption), a colour screen to check what you sign, three buttons to confirm, USB, and a battery. No
 soldering and no extra parts. And they are **extremely cheap**: about USD 40 and USD 50, a fraction of the price of
@@ -39,14 +39,16 @@ and to test, on TestNet or with small amounts.
 ## What you need
 
 - An **M5Stack Basic Core v2.7** (about USD 40, the black one in the picture above), or an **M5Stack FIRE v2.7
-  (PSRAM)** (about USD 50, the red one; with the next Ruby firmware). These are the boards we test. Other ESP32 boards supported by Jade
+  (PSRAM)** (about USD 50, the red one; firmware ruby-1.0.2 or later). These are the boards we test. Other ESP32 boards supported by Jade
   can run Ruby too, but we do not test each one.
 - The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
-  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `m5stack-basic`), and written to
+  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.2`;
+  `Dockerfile.m5basic` for the M5Stack Basic, `Dockerfile.m5fire` for the FIRE), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
   by the [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) of a Ruby wallet); **ruby-1.0.1** also
-  signs the bounty of a [Time-Encrypted Vault](/groups/time-encrypted-vault/#with-a-ruby-wallet).
+  signs the bounty of a [Time-Encrypted Vault](/groups/time-encrypted-vault/#with-a-ruby-wallet); **ruby-1.0.2** runs on the
+  M5Stack FIRE too, keeps [the HSM on Ruby](/offline/hsm-ruby/), and refuses a payment it can not sign before showing it.
 - A **USB cable** between the board and the computer that runs Distributed Cryptography.
 
 ### Two boards: M5Stack Basic and M5Stack FIRE
@@ -74,7 +76,7 @@ reach 17 KB, but a larger group does quickly.
 | The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
 | A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
-| Ruby firmware | ruby-1.0.1 | its own firmware, with the next Ruby version (in testing) |
+| Ruby firmware | ruby-1.0.2 (`Dockerfile.m5basic`) | ruby-1.0.2 (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
 | Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
 
 The numbers for every group, with and without a higher fee, are in
@@ -119,10 +121,10 @@ The application looks for Ruby by itself; **Find Ruby** searches again if you pl
 ## How to
 
 - [Create a wallet with Ruby](/wallet/ruby-create/), step by step.
-- [The HSM on Ruby](/offline/hsm-ruby/): the keys of the HSM inside Ruby, which checks every request (next
-  release).
+- [The HSM on Ruby](/offline/hsm-ruby/): the keys of the HSM inside Ruby, which checks every request (since
+  version 1.020).
 - [Replace a lost or broken Ruby](/wallet/ruby-replace/) in the same wallet, which keeps its contacts, groups,
-  HSM and history (next release).
+  HSM and history (since version 1.020).
 - [Restore a Ruby wallet](/wallet/ruby-restore/) from its words, typed on a Ruby.
 - [Make hot wallets](/wallet/ruby-hot-wallets/): everyday software wallets made by Ruby from its words (BIP85),
   for small amounts.
@@ -152,7 +154,7 @@ says *The payment was declined on Ruby*: nothing is sent, and the Send page stay
 
 ## Smart Groups with Ruby
 
-Ruby wallets in Smart Groups need the current Ruby firmware (ruby-1.0.1).
+Ruby wallets in Smart Groups need the current Ruby firmware (ruby-1.0.2).
 
 A Ruby wallet takes part in a group like any other wallet: it is invited, accepts and is activated in the same way,
 and nothing is asked on Ruby for that (the group needs only public keys, which Ruby gave the wallet when it was

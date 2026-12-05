@@ -22,7 +22,7 @@ needs it.
 
 :::tip[A Ruby wallet]
 With a wallet on Ruby the keys of the HSM can live **inside Ruby** instead of in the memory of this computer:
-[The HSM on Ruby](/offline/hsm-ruby/) (next release).
+[The HSM on Ruby](/offline/hsm-ruby/) (since version 1.020).
 :::
 
 ## Turn it on
@@ -46,7 +46,7 @@ With a wallet on Ruby the keys of the HSM can live **inside Ruby** instead of in
 </Steps>
 
 The page shows the **HSM derivation path**: the keys the HSM uses come from that branch of your wallet, so they
-are covered by the same words and the same backups. In the next release the path ends in
+are covered by the same words and the same backups. Since version 1.020 the path ends in
 `/<generation>'/<index>'`: see [Rotate the keys](#rotate-the-keys).
 
 To turn it off, clear **Activate** and save. The API key is deleted with it: turning the HSM on again makes a new
@@ -74,7 +74,7 @@ The key is kept in the wallet's encrypted files. The page never shows it again: 
 ## Rotate the keys
 
 :::note
-Key rotation is new in the next release.
+Key rotation is in the application since version 1.020.
 :::
 
 The keys of the HSM come in **generations**. If you think a key of the HSM may have been copied (for example, the
@@ -153,11 +153,11 @@ to generate a client or to see every operation and its parameters.
 | `decrypt` | POST | `encryptedMessage`, `indexKey` | `message` |
 | `sign` | POST | `message`, `indexKey` | `signature`: compact ECDSA signature of the double SHA-256 of the message |
 | `SignSchnorr` | POST | `message`, `indexKey` | `signature`: Schnorr signature (BIP340, Taproot key path) of the double SHA-256 of the message |
-| `reencrypt` | POST | `encryptedMessage`, `indexKey` | `newEncryptedMessage`: the same message, encrypted to the current generation (next release) |
-| `getPubKeyOfGeneration` | GET | `indexKey`, `keyGeneration` (in the URL; `0` = the current one) | `publicKey` of an older generation not finished yet, to verify old signatures (next release) |
+| `reencrypt` | POST | `encryptedMessage`, `indexKey` | `newEncryptedMessage`: the same message, encrypted to the current generation (since version 1.020) |
+| `getPubKeyOfGeneration` | GET | `indexKey`, `keyGeneration` (in the URL; `0` = the current one) | `publicKey` of an older generation not finished yet, to verify old signatures (since version 1.020) |
 
 Every answer also has `error`: empty when it worked, `Unauthorized` without a valid key, `HSM not active` when the
-HSM is not running (open the wallet once after turning it on). In the next release every answer also has
+HSM is not running (open the wallet once after turning it on). Since version 1.020 every answer also has
 `generation`: the [key generation](#rotate-the-keys) it used (`0` for `encryptToPubKey`, which uses no key of the
 HSM).
 
