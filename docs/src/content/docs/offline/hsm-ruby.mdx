@@ -22,10 +22,17 @@ With **the HSM on Ruby**, the keys of the HSM **never leave Ruby**:
 - While Ruby is the HSM, **it is not a wallet**: Ruby forgets its words until it restarts. Nobody can pay with it,
   even from that computer.
 
-:::caution[The keys change]
-On Ruby the HSM uses other keys (`m/86'/<coin>'/0'/7000'/<generation>'/<index>'` instead of `6000'`). Before you
-move the HSM to Ruby, encrypt your data again to the new keys (the HSM page offers `reencrypt`) and give your
-programs the new public keys. The API key does not change.
+:::caution[Two different HSMs]
+The HSM on Ruby and the HSM in memory are **two different HSMs, with different keys**: on Ruby
+`m/86'/<coin>'/0'/7000'/<generation>'/<index>'`, in memory `6000'`.
+
+- Data encrypted with one of them **can not be decrypted by the other**. Moving the HSM to Ruby, or back to memory,
+  does not move your data: `reencrypt` only works inside the same HSM.
+- **Each one keeps its own key generations.** A rotation of one does not change the other; when you move back, the
+  HSM in memory goes on with its generations where you left them.
+- Your programs must fetch the public keys again after every move. The API key does not change.
+
+Decide where the HSM lives **before** your programs encrypt data you must keep.
 :::
 
 ## 1. Move the HSM to Ruby
