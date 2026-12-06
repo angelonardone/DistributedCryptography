@@ -33,6 +33,8 @@ namespace GeneXus.Programs.wallet.registered
 		public SdtDelegatedSpendInfo_levelsItem( )
 		{
 			/* Constructor for serialization */
+			gxTv_SdtDelegatedSpendInfo_levelsItem_Txid = "";
+
 		}
 
 		public SdtDelegatedSpendInfo_levelsItem(IGxContext context)
@@ -70,6 +72,9 @@ namespace GeneXus.Programs.wallet.registered
 
 
 			AddObjectProperty("changeBtc", StringUtil.LTrim( StringUtil.Str( (decimal)gxTpr_Changebtc, 16, 8)), false);
+
+
+			AddObjectProperty("txId", gxTpr_Txid, false);
 
 			return;
 		}
@@ -167,6 +172,22 @@ namespace GeneXus.Programs.wallet.registered
 
 
 
+
+		[SoapElement(ElementName="txId")]
+		[XmlElement(ElementName="txId")]
+		public string gxTpr_Txid
+		{
+			get {
+				return gxTv_SdtDelegatedSpendInfo_levelsItem_Txid; 
+			}
+			set {
+				gxTv_SdtDelegatedSpendInfo_levelsItem_Txid = value;
+				SetDirty("Txid");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -188,6 +209,7 @@ namespace GeneXus.Programs.wallet.registered
 
 		public void initialize( )
 		{
+			gxTv_SdtDelegatedSpendInfo_levelsItem_Txid = "";
 			return  ;
 		}
 
@@ -207,6 +229,9 @@ namespace GeneXus.Programs.wallet.registered
 		 
 
 		protected decimal gxTv_SdtDelegatedSpendInfo_levelsItem_Changebtc;
+		 
+
+		protected string gxTv_SdtDelegatedSpendInfo_levelsItem_Txid;
 		 
 
 
@@ -279,6 +304,20 @@ namespace GeneXus.Programs.wallet.registered
 			}
 			set { 
 				sdt.gxTpr_Changebtc =  NumberUtil.Val( value, ".");
+			}
+		}
+
+		[JsonPropertyName("txId")]
+		[JsonPropertyOrder(4)]
+		[DataMember(Name="txId", Order=4)]
+		public  string gxTpr_Txid
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Txid);
+
+			}
+			set { 
+				 sdt.gxTpr_Txid = value;
 			}
 		}
 

@@ -140,18 +140,13 @@ namespace GeneXus.Programs.wallet {
             cleanup();
             if (true) return;
          }
-         AV12HSMconfigSDT.FromJSonString(new GeneXus.Programs.wallet.readjsonencfile(context).executeUdp(  "hsm.dat", out  AV8auxError), null);
-         if ( AV12HSMconfigSDT.gxTpr_Isactive )
+         GXt_SdtWallet3 = AV18wallet;
+         new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet3) ;
+         AV18wallet = GXt_SdtWallet3;
+         new GeneXus.Programs.hsm.starthsm(context ).execute(  AV16rubyKeys.gxTpr_Hsm,  AV18wallet.gxTpr_Networktype, out  AV8auxError) ;
+         if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV8auxError)) )
          {
-            GXt_SdtWallet3 = AV18wallet;
-            new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet3) ;
-            AV18wallet = GXt_SdtWallet3;
-            AV13HsmManager.clear();
-            AV14initOk = AV13HsmManager.initialize(AV16rubyKeys.gxTpr_Hsm, AV18wallet.gxTpr_Networktype, AV12HSMconfigSDT.gxTpr_Apikey, AV12HSMconfigSDT.gxTpr_Requirehmac);
-            if ( ! AV14initOk )
-            {
-               AV9error = "There is a problem initializing the HSM module: " + AV13HsmManager.getlasterror();
-            }
+            AV9error = AV8auxError;
          }
          AV15keyInfo.gxTpr_Privatekey = "";
          cleanup();
@@ -176,18 +171,15 @@ namespace GeneXus.Programs.wallet {
          AV10externalUser = new GeneXus.Programs.distcrypt.SdtExternalUser(context);
          GXt_SdtExternalUser2 = new GeneXus.Programs.distcrypt.SdtExternalUser(context);
          GXt_char1 = "";
-         AV12HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
-         AV8auxError = "";
          AV18wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet3 = new GeneXus.Programs.wallet.SdtWallet(context);
-         AV13HsmManager = new GeneXus.Programs.hsm.SdtHsmManager(context);
+         AV8auxError = "";
          /* GeneXus formulas. */
       }
 
       private string AV9error ;
       private string GXt_char1 ;
       private string AV8auxError ;
-      private bool AV14initOk ;
       private IGxSession AV19WebSession ;
       private GeneXus.Programs.wallet.SdtRubyResult AV17rubyPublic ;
       private GeneXus.Programs.wallet.SdtRubyResult AV16rubyKeys ;
@@ -195,10 +187,8 @@ namespace GeneXus.Programs.wallet {
       private GeneXus.Programs.nbitcoin.SdtKeyInfo AV15keyInfo ;
       private GeneXus.Programs.distcrypt.SdtExternalUser AV10externalUser ;
       private GeneXus.Programs.distcrypt.SdtExternalUser GXt_SdtExternalUser2 ;
-      private GeneXus.Programs.hsm.SdtHSMconfigSDT AV12HSMconfigSDT ;
       private GeneXus.Programs.wallet.SdtWallet AV18wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet3 ;
-      private GeneXus.Programs.hsm.SdtHsmManager AV13HsmManager ;
       private string aP2_error ;
    }
 

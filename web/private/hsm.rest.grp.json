@@ -17,6 +17,18 @@
 
 },
 {
+"Verb":"GET",
+"Name":"getpubkeyofgeneration",
+"Bodystyle":"Wrapped",
+"HeaderVariables": [],
+"VariableAlias": [],
+"ServiceMethod":"gxep_getpubkeyofgeneration",
+"Implementation":"HSM\\getPubKeyOfGeneration",
+"PathRegexp":"getpubkeyofgeneration",
+"Path":"getpubkeyofgeneration"
+
+},
+{
 "Verb":"POST",
 "Name":"encrypt",
 "Bodystyle":"Wrapped",
@@ -50,6 +62,18 @@
 "Implementation":"HSM\\decrypt",
 "PathRegexp":"decrypt",
 "Path":"decrypt"
+
+},
+{
+"Verb":"POST",
+"Name":"reencrypt",
+"Bodystyle":"Wrapped",
+"HeaderVariables": [],
+"VariableAlias": [],
+"ServiceMethod":"gxep_reencrypt",
+"Implementation":"HSM\\reencrypt",
+"PathRegexp":"reencrypt",
+"Path":"reencrypt"
 
 },
 {

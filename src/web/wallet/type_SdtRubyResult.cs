@@ -70,6 +70,11 @@ namespace GeneXus.Programs.wallet
 
 			gxTv_SdtRubyResult_Utilitywords = "";
 
+			gxTv_SdtRubyResult_Decryptonly = "";
+
+			gxTv_SdtRubyResult_Pubkey = "";
+
+
 		}
 
 		public SdtRubyResult(IGxContext context)
@@ -176,6 +181,27 @@ namespace GeneXus.Programs.wallet
 
 
 			AddObjectProperty("utilityWords", gxTpr_Utilitywords, false);
+
+
+			AddObjectProperty("notBlank", gxTpr_Notblank, false);
+
+
+			AddObjectProperty("wrongWords", gxTpr_Wrongwords, false);
+
+
+			AddObjectProperty("removedRecords", gxTpr_Removedrecords, false);
+
+
+			AddObjectProperty("current", gxTpr_Current, false);
+
+
+			AddObjectProperty("decryptOnly", gxTpr_Decryptonly, false);
+
+
+			AddObjectProperty("pubkey", gxTpr_Pubkey, false);
+
+
+			AddObjectProperty("generation", gxTpr_Generation, false);
 
 			return;
 		}
@@ -654,6 +680,118 @@ namespace GeneXus.Programs.wallet
 
 
 
+
+		[SoapElement(ElementName="notBlank")]
+		[XmlElement(ElementName="notBlank")]
+		public bool gxTpr_Notblank
+		{
+			get {
+				return gxTv_SdtRubyResult_Notblank; 
+			}
+			set {
+				gxTv_SdtRubyResult_Notblank = value;
+				SetDirty("Notblank");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="wrongWords")]
+		[XmlElement(ElementName="wrongWords")]
+		public bool gxTpr_Wrongwords
+		{
+			get {
+				return gxTv_SdtRubyResult_Wrongwords; 
+			}
+			set {
+				gxTv_SdtRubyResult_Wrongwords = value;
+				SetDirty("Wrongwords");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="removedRecords")]
+		[XmlElement(ElementName="removedRecords")]
+		public short gxTpr_Removedrecords
+		{
+			get {
+				return gxTv_SdtRubyResult_Removedrecords; 
+			}
+			set {
+				gxTv_SdtRubyResult_Removedrecords = value;
+				SetDirty("Removedrecords");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="current")]
+		[XmlElement(ElementName="current")]
+		public int gxTpr_Current
+		{
+			get {
+				return gxTv_SdtRubyResult_Current; 
+			}
+			set {
+				gxTv_SdtRubyResult_Current = value;
+				SetDirty("Current");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="decryptOnly")]
+		[XmlElement(ElementName="decryptOnly")]
+		public string gxTpr_Decryptonly
+		{
+			get {
+				return gxTv_SdtRubyResult_Decryptonly; 
+			}
+			set {
+				gxTv_SdtRubyResult_Decryptonly = value;
+				SetDirty("Decryptonly");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="pubkey")]
+		[XmlElement(ElementName="pubkey")]
+		public string gxTpr_Pubkey
+		{
+			get {
+				return gxTv_SdtRubyResult_Pubkey; 
+			}
+			set {
+				gxTv_SdtRubyResult_Pubkey = value;
+				SetDirty("Pubkey");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="generation")]
+		[XmlElement(ElementName="generation")]
+		public int gxTpr_Generation
+		{
+			get {
+				return gxTv_SdtRubyResult_Generation; 
+			}
+			set {
+				gxTv_SdtRubyResult_Generation = value;
+				SetDirty("Generation");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -706,6 +844,13 @@ namespace GeneXus.Programs.wallet
 
 
 			gxTv_SdtRubyResult_Utilitywords = "";
+
+
+
+
+			gxTv_SdtRubyResult_Decryptonly = "";
+			gxTv_SdtRubyResult_Pubkey = "";
+
 			return  ;
 		}
 
@@ -793,6 +938,27 @@ namespace GeneXus.Programs.wallet
 		 
 
 		protected string gxTv_SdtRubyResult_Utilitywords;
+		 
+
+		protected bool gxTv_SdtRubyResult_Notblank;
+		 
+
+		protected bool gxTv_SdtRubyResult_Wrongwords;
+		 
+
+		protected short gxTv_SdtRubyResult_Removedrecords;
+		 
+
+		protected int gxTv_SdtRubyResult_Current;
+		 
+
+		protected string gxTv_SdtRubyResult_Decryptonly;
+		 
+
+		protected string gxTv_SdtRubyResult_Pubkey;
+		 
+
+		protected int gxTv_SdtRubyResult_Generation;
 		 
 
 
@@ -1190,6 +1356,106 @@ namespace GeneXus.Programs.wallet
 			}
 			set { 
 				 sdt.gxTpr_Utilitywords = value;
+			}
+		}
+
+		[JsonPropertyName("notBlank")]
+		[JsonPropertyOrder(26)]
+		[JsonConverter(typeof(BoolStringJsonConverter))]
+		[DataMember(Name="notBlank", Order=26)]
+		public bool gxTpr_Notblank
+		{
+			get { 
+				return sdt.gxTpr_Notblank;
+
+			}
+			set { 
+				sdt.gxTpr_Notblank = value;
+			}
+		}
+
+		[JsonPropertyName("wrongWords")]
+		[JsonPropertyOrder(27)]
+		[JsonConverter(typeof(BoolStringJsonConverter))]
+		[DataMember(Name="wrongWords", Order=27)]
+		public bool gxTpr_Wrongwords
+		{
+			get { 
+				return sdt.gxTpr_Wrongwords;
+
+			}
+			set { 
+				sdt.gxTpr_Wrongwords = value;
+			}
+		}
+
+		[JsonPropertyName("removedRecords")]
+		[JsonPropertyOrder(28)]
+		[DataMember(Name="removedRecords", Order=28)]
+		public short gxTpr_Removedrecords
+		{
+			get { 
+				return sdt.gxTpr_Removedrecords;
+
+			}
+			set { 
+				sdt.gxTpr_Removedrecords = value;
+			}
+		}
+
+		[JsonPropertyName("current")]
+		[JsonPropertyOrder(29)]
+		[DataMember(Name="current", Order=29)]
+		public  string gxTpr_Current
+		{
+			get { 
+				return StringUtil.LTrim( StringUtil.Str( (decimal) sdt.gxTpr_Current, 7, 0));
+
+			}
+			set { 
+				sdt.gxTpr_Current = (int) NumberUtil.Val( value, ".");
+			}
+		}
+
+		[JsonPropertyName("decryptOnly")]
+		[JsonPropertyOrder(30)]
+		[DataMember(Name="decryptOnly", Order=30)]
+		public  string gxTpr_Decryptonly
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Decryptonly);
+
+			}
+			set { 
+				 sdt.gxTpr_Decryptonly = value;
+			}
+		}
+
+		[JsonPropertyName("pubkey")]
+		[JsonPropertyOrder(31)]
+		[DataMember(Name="pubkey", Order=31)]
+		public  string gxTpr_Pubkey
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Pubkey);
+
+			}
+			set { 
+				 sdt.gxTpr_Pubkey = value;
+			}
+		}
+
+		[JsonPropertyName("generation")]
+		[JsonPropertyOrder(32)]
+		[DataMember(Name="generation", Order=32)]
+		public  string gxTpr_Generation
+		{
+			get { 
+				return StringUtil.LTrim( StringUtil.Str( (decimal) sdt.gxTpr_Generation, 7, 0));
+
+			}
+			set { 
+				sdt.gxTpr_Generation = (int) NumberUtil.Val( value, ".");
 			}
 		}
 

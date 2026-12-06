@@ -240,20 +240,34 @@ namespace GeneXus.Programs.wallet.registered {
          AV65signatureID = AV32oneMuSigSignatures.gxTpr_Id;
          AV49maxPercent = 0;
          AV63percentTokens = (GxSimpleCollection<string>)(GxRegex.Split(AV61percentages,","));
-         AV81GXV1 = 1;
-         while ( AV81GXV1 <= AV63percentTokens.Count )
+         AV85GXV1 = 1;
+         while ( AV85GXV1 <= AV63percentTokens.Count )
          {
-            AV62percentToken = ((string)AV63percentTokens.Item(AV81GXV1));
+            AV62percentToken = ((string)AV63percentTokens.Item(AV85GXV1));
             if ( ( NumberUtil.Val( StringUtil.Trim( AV62percentToken), ".") > Convert.ToDecimal( AV49maxPercent )) )
             {
                AV49maxPercent = (short)(Math.Round(NumberUtil.Val( StringUtil.Trim( AV62percentToken), "."), 18, MidpointRounding.ToEven));
             }
-            AV81GXV1 = (int)(AV81GXV1+1);
+            AV85GXV1 = (int)(AV85GXV1+1);
          }
          AV58maxFee = (decimal)(AV23fee*(100+AV49maxPercent)/ (decimal)(100));
          GXt_objcol_SdtSDTAddressHistory4 = AV43transactionsToSend;
          new GeneXus.Programs.wallet.selectcoinstosend(context ).execute(  AV15description,  AV9amount,  AV58maxFee, out  GXt_objcol_SdtSDTAddressHistory4) ;
          AV43transactionsToSend = GXt_objcol_SdtSDTAddressHistory4;
+         if ( ( AV49maxPercent > 0 ) && ! AV8allCoins )
+         {
+            AV81numInputs = (short)(AV43transactionsToSend.Count+1);
+            AV82numKeys = (short)(AV25group_sdt.gxTpr_Contact.Count+1);
+            new GeneXus.Programs.wallet.registered.estimatelegacyvsize(context ).execute(  AV81numInputs,  2,  AV25group_sdt.gxTpr_Minimumshares,  AV82numKeys, out  AV84virtualSize) ;
+            AV83floorFee = (decimal)(AV23fee+AV84virtualSize/ (decimal)(100000000));
+            if ( AV83floorFee > AV58maxFee )
+            {
+               AV58maxFee = AV83floorFee;
+               GXt_objcol_SdtSDTAddressHistory4 = AV43transactionsToSend;
+               new GeneXus.Programs.wallet.selectcoinstosend(context ).execute(  AV15description,  AV9amount,  AV58maxFee, out  GXt_objcol_SdtSDTAddressHistory4) ;
+               AV43transactionsToSend = GXt_objcol_SdtSDTAddressHistory4;
+            }
+         }
          GXt_char5 = AV12changeTo;
          new GeneXus.Programs.wallet.pulloneaddress(context ).execute(  (short)(Math.Round(NumberUtil.Val( "3", "."), 18, MidpointRounding.ToEven)), out  GXt_char5) ;
          AV12changeTo = GXt_char5;
@@ -425,12 +439,12 @@ namespace GeneXus.Programs.wallet.registered {
                new GeneXus.Programs.wallet.recordsentoutputs(context ).execute(  AV42transactionFileName,  AV41TransactionId,  AV67spendResult.gxTpr_Txhex, out  GXt_char5) ;
                AV18errorAfter = GXt_char5;
             }
-            AV82GXV2 = 1;
-            while ( AV82GXV2 <= AV43transactionsToSend.Count )
+            AV86GXV2 = 1;
+            while ( AV86GXV2 <= AV43transactionsToSend.Count )
             {
-               AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV82GXV2));
+               AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV86GXV2));
                AV33oneTransaction.gxTpr_Senttransactionid = StringUtil.Trim( AV41TransactionId);
-               AV82GXV2 = (int)(AV82GXV2+1);
+               AV86GXV2 = (int)(AV86GXV2+1);
             }
             AV10broadcast = true;
          }
@@ -447,16 +461,16 @@ namespace GeneXus.Programs.wallet.registered {
          if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV79trezorDevice)) )
          {
             AV78prevTxs.Clear();
-            AV83GXV3 = 1;
-            while ( AV83GXV3 <= AV43transactionsToSend.Count )
+            AV87GXV3 = 1;
+            while ( AV87GXV3 <= AV43transactionsToSend.Count )
             {
-               AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV83GXV3));
+               AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV87GXV3));
                new GeneXus.Programs.wallet.getanytransactionhex(context ).execute(  AV42transactionFileName,  StringUtil.Trim( AV33oneTransaction.gxTpr_Receivedtransactionid), out  AV77prevHex, out  AV76prevError) ;
                if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV77prevHex)) )
                {
                   AV78prevTxs.Add(AV77prevHex, 0);
                }
-               AV83GXV3 = (int)(AV83GXV3+1);
+               AV87GXV3 = (int)(AV87GXV3+1);
             }
             AV57jsonText = AV54groupProcessor.signlegacyspendwithtrezor(AV73bundleToSign, AV79trezorDevice, StringUtil.Trim( AV25group_sdt.gxTpr_Extpubkeymultisigreceiving), StringUtil.Trim( AV25group_sdt.gxTpr_Extpubkeymultisigchange), AV47chosenPercent, AV30networkType, AV78prevTxs.ToJSonString(false));
             AV78prevTxs.Clear();
@@ -487,10 +501,10 @@ namespace GeneXus.Programs.wallet.registered {
          /* 'BUILD UTXOS' Routine */
          returnInSub = false;
          AV68utxos = new GXBaseCollection<GeneXus.Programs.wallet.registered.SdtDelegatedUtxo>( context, "DelegatedUtxo", "distributedcryptography");
-         AV84GXV4 = 1;
-         while ( AV84GXV4 <= AV43transactionsToSend.Count )
+         AV88GXV4 = 1;
+         while ( AV88GXV4 <= AV43transactionsToSend.Count )
          {
-            AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV84GXV4));
+            AV33oneTransaction = ((GeneXus.Programs.wallet.SdtSDTAddressHistory)AV43transactionsToSend.Item(AV88GXV4));
             AV60oneUtxo = new GeneXus.Programs.wallet.registered.SdtDelegatedUtxo(context);
             AV60oneUtxo.gxTpr_Txid = StringUtil.Trim( AV33oneTransaction.gxTpr_Receivedtransactionid);
             AV60oneUtxo.gxTpr_Vout = AV33oneTransaction.gxTpr_Recivedn;
@@ -506,7 +520,7 @@ namespace GeneXus.Programs.wallet.registered {
             }
             AV60oneUtxo.gxTpr_Address = StringUtil.Trim( AV33oneTransaction.gxTpr_Receivedaddress);
             AV68utxos.Add(AV60oneUtxo, 0);
-            AV84GXV4 = (int)(AV84GXV4+1);
+            AV88GXV4 = (int)(AV88GXV4+1);
          }
       }
 
@@ -599,15 +613,19 @@ namespace GeneXus.Programs.wallet.registered {
       private short AV48finalPercent ;
       private short AV47chosenPercent ;
       private short AV49maxPercent ;
-      private int AV81GXV1 ;
-      private int AV82GXV2 ;
-      private int AV83GXV3 ;
-      private int AV84GXV4 ;
+      private short AV81numInputs ;
+      private short AV82numKeys ;
+      private int AV85GXV1 ;
+      private int AV86GXV2 ;
+      private int AV87GXV3 ;
+      private int AV88GXV4 ;
+      private long AV84virtualSize ;
       private decimal AV37sendCoins ;
       private decimal AV51baseFee ;
       private decimal AV9amount ;
       private decimal AV23fee ;
       private decimal AV58maxFee ;
+      private decimal AV83floorFee ;
       private decimal AV72totalBalance ;
       private string AV38sendTo ;
       private string AV19errorTitle ;

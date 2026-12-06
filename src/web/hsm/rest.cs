@@ -59,28 +59,48 @@ namespace GeneXus.Programs.hsm {
 
       public void gxep_getpubkey( short aP0_indexKey ,
                                   out string aP1_publicKey ,
-                                  out string aP2_error )
+                                  out int aP2_generation ,
+                                  out string aP3_error )
       {
          this.AV5indexKey = aP0_indexKey;
          initialize();
          /* getPubKey Constructor */
-         new GeneXus.Programs.hsm.getpubkey(context ).execute(  AV5indexKey, out  AV6publicKey, out  AV7error) ;
+         new GeneXus.Programs.hsm.getpubkey(context ).execute(  AV5indexKey, out  AV6publicKey, out  AV12generation, out  AV7error) ;
          aP1_publicKey=this.AV6publicKey;
-         aP2_error=this.AV7error;
+         aP2_generation=this.AV12generation;
+         aP3_error=this.AV7error;
+      }
+
+      public void gxep_getpubkeyofgeneration( short aP0_indexKey ,
+                                              int aP1_keyGeneration ,
+                                              out string aP2_publicKey ,
+                                              out int aP3_generation ,
+                                              out string aP4_error )
+      {
+         this.AV5indexKey = aP0_indexKey;
+         this.AV13keyGeneration = aP1_keyGeneration;
+         initialize();
+         /* getPubKeyOfGeneration Constructor */
+         new GeneXus.Programs.hsm.getpubkeyofgeneration(context ).execute(  AV5indexKey,  AV13keyGeneration, out  AV6publicKey, out  AV12generation, out  AV7error) ;
+         aP2_publicKey=this.AV6publicKey;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
       }
 
       public void gxep_encrypt( string aP0_message ,
                                 short aP1_indexKey ,
                                 out string aP2_encryptedMessage ,
-                                out string aP3_error )
+                                out int aP3_generation ,
+                                out string aP4_error )
       {
          this.AV9message = aP0_message;
          this.AV5indexKey = aP1_indexKey;
          initialize();
          /* encrypt Constructor */
-         new GeneXus.Programs.hsm.encrypt(context ).execute(  AV9message,  AV5indexKey, out  AV10encryptedMessage, out  AV7error) ;
+         new GeneXus.Programs.hsm.encrypt(context ).execute(  AV9message,  AV5indexKey, out  AV10encryptedMessage, out  AV12generation, out  AV7error) ;
          aP2_encryptedMessage=this.AV10encryptedMessage;
-         aP3_error=this.AV7error;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
       }
 
       public void gxep_encrypttopubkey( string aP0_message ,
@@ -100,43 +120,65 @@ namespace GeneXus.Programs.hsm {
       public void gxep_decrypt( string aP0_encryptedMessage ,
                                 short aP1_indexKey ,
                                 out string aP2_message ,
-                                out string aP3_error )
+                                out int aP3_generation ,
+                                out string aP4_error )
       {
          this.AV10encryptedMessage = aP0_encryptedMessage;
          this.AV5indexKey = aP1_indexKey;
          initialize();
          /* decrypt Constructor */
-         new GeneXus.Programs.hsm.decrypt(context ).execute(  AV10encryptedMessage,  AV5indexKey, out  AV9message, out  AV7error) ;
+         new GeneXus.Programs.hsm.decrypt(context ).execute(  AV10encryptedMessage,  AV5indexKey, out  AV9message, out  AV12generation, out  AV7error) ;
          aP2_message=this.AV9message;
-         aP3_error=this.AV7error;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
+      }
+
+      public void gxep_reencrypt( string aP0_encryptedMessage ,
+                                  short aP1_indexKey ,
+                                  out string aP2_newEncryptedMessage ,
+                                  out int aP3_generation ,
+                                  out string aP4_error )
+      {
+         this.AV10encryptedMessage = aP0_encryptedMessage;
+         this.AV5indexKey = aP1_indexKey;
+         initialize();
+         /* reencrypt Constructor */
+         new GeneXus.Programs.hsm.reencrypt(context ).execute(  AV10encryptedMessage,  AV5indexKey, out  AV14newEncryptedMessage, out  AV12generation, out  AV7error) ;
+         aP2_newEncryptedMessage=this.AV14newEncryptedMessage;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
       }
 
       public void gxep_sign( string aP0_message ,
                              short aP1_indexKey ,
                              out string aP2_signature ,
-                             out string aP3_error )
+                             out int aP3_generation ,
+                             out string aP4_error )
       {
          this.AV9message = aP0_message;
          this.AV5indexKey = aP1_indexKey;
          initialize();
          /* sign Constructor */
-         new GeneXus.Programs.hsm.sign(context ).execute(  AV9message,  AV5indexKey, out  AV11signature, out  AV7error) ;
+         new GeneXus.Programs.hsm.sign(context ).execute(  AV9message,  AV5indexKey, out  AV11signature, out  AV12generation, out  AV7error) ;
          aP2_signature=this.AV11signature;
-         aP3_error=this.AV7error;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
       }
 
       public void gxep_signschnorr( string aP0_message ,
                                     short aP1_indexKey ,
                                     out string aP2_signature ,
-                                    out string aP3_error )
+                                    out int aP3_generation ,
+                                    out string aP4_error )
       {
          this.AV9message = aP0_message;
          this.AV5indexKey = aP1_indexKey;
          initialize();
          /* SignSchnorr Constructor */
-         new GeneXus.Programs.hsm.signschnorr(context ).execute(  AV9message,  AV5indexKey, out  AV11signature, out  AV7error) ;
+         new GeneXus.Programs.hsm.signschnorr(context ).execute(  AV9message,  AV5indexKey, out  AV11signature, out  AV12generation, out  AV7error) ;
          aP2_signature=this.AV11signature;
-         aP3_error=this.AV7error;
+         aP3_generation=this.AV12generation;
+         aP4_error=this.AV7error;
       }
 
       public override void cleanup( )
@@ -147,6 +189,7 @@ namespace GeneXus.Programs.hsm {
       public override void initialize( )
       {
          AV7error = "";
+         AV14newEncryptedMessage = "";
          AV11signature = "";
          pr_default = new DataStoreProvider(context, new GeneXus.Programs.hsm.rest__default(),
             new Object[][] {
@@ -156,18 +199,25 @@ namespace GeneXus.Programs.hsm {
       }
 
       protected short AV5indexKey ;
+      protected int AV12generation ;
+      protected int AV13keyGeneration ;
       protected string Gx_restmethod ;
       protected string AV6publicKey ;
       protected string AV7error ;
       protected string AV11signature ;
       protected string AV9message ;
       protected string AV10encryptedMessage ;
+      protected string AV14newEncryptedMessage ;
       protected IGxDataStore dsDefault ;
       protected string aP1_publicKey ;
-      protected string aP2_error ;
-      protected string aP2_encryptedMessage ;
+      protected int aP2_generation ;
       protected string aP3_error ;
+      protected string aP2_publicKey ;
+      protected int aP3_generation ;
+      protected string aP4_error ;
+      protected string aP2_encryptedMessage ;
       protected string aP2_message ;
+      protected string aP2_newEncryptedMessage ;
       protected string aP2_signature ;
       protected IDataStoreProvider pr_default ;
    }

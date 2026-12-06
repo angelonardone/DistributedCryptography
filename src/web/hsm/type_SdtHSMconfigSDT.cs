@@ -34,6 +34,12 @@ namespace GeneXus.Programs.hsm
 			/* Constructor for serialization */
 			gxTv_SdtHSMconfigSDT_Apikey = "";
 
+			gxTv_SdtHSMconfigSDT_Decryptonlygenerations = "";
+
+			gxTv_SdtHSMconfigSDT_Findpubkey = "";
+
+			gxTv_SdtHSMconfigSDT_Findresult = "";
+
 
 		}
 
@@ -69,6 +75,24 @@ namespace GeneXus.Programs.hsm
 
 
 			AddObjectProperty("requireHmac", gxTpr_Requirehmac, false);
+
+
+			AddObjectProperty("generation", gxTpr_Generation, false);
+
+
+			AddObjectProperty("decryptOnlyGenerations", gxTpr_Decryptonlygenerations, false);
+
+
+			AddObjectProperty("findIndex", gxTpr_Findindex, false);
+
+
+			AddObjectProperty("findPubKey", gxTpr_Findpubkey, false);
+
+
+			AddObjectProperty("findResult", gxTpr_Findresult, false);
+
+
+			AddObjectProperty("onRuby", gxTpr_Onruby, false);
 
 			return;
 		}
@@ -123,6 +147,102 @@ namespace GeneXus.Programs.hsm
 
 
 
+
+		[SoapElement(ElementName="generation")]
+		[XmlElement(ElementName="generation")]
+		public int gxTpr_Generation
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Generation; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Generation = value;
+				SetDirty("Generation");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="decryptOnlyGenerations")]
+		[XmlElement(ElementName="decryptOnlyGenerations")]
+		public string gxTpr_Decryptonlygenerations
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Decryptonlygenerations; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Decryptonlygenerations = value;
+				SetDirty("Decryptonlygenerations");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="findIndex")]
+		[XmlElement(ElementName="findIndex")]
+		public int gxTpr_Findindex
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Findindex; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Findindex = value;
+				SetDirty("Findindex");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="findPubKey")]
+		[XmlElement(ElementName="findPubKey")]
+		public string gxTpr_Findpubkey
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Findpubkey; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Findpubkey = value;
+				SetDirty("Findpubkey");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="findResult")]
+		[XmlElement(ElementName="findResult")]
+		public string gxTpr_Findresult
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Findresult; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Findresult = value;
+				SetDirty("Findresult");
+			}
+		}
+
+
+
+
+		[SoapElement(ElementName="onRuby")]
+		[XmlElement(ElementName="onRuby")]
+		public bool gxTpr_Onruby
+		{
+			get {
+				return gxTv_SdtHSMconfigSDT_Onruby; 
+			}
+			set {
+				gxTv_SdtHSMconfigSDT_Onruby = value;
+				SetDirty("Onruby");
+			}
+		}
+
+
+
 		public override bool ShouldSerializeSdtJson()
 		{
 			return true;
@@ -146,6 +266,12 @@ namespace GeneXus.Programs.hsm
 		{
 			gxTv_SdtHSMconfigSDT_Apikey = "";
 
+
+			gxTv_SdtHSMconfigSDT_Decryptonlygenerations = "";
+
+			gxTv_SdtHSMconfigSDT_Findpubkey = "";
+			gxTv_SdtHSMconfigSDT_Findresult = "";
+
 			return  ;
 		}
 
@@ -162,6 +288,24 @@ namespace GeneXus.Programs.hsm
 		 
 
 		protected bool gxTv_SdtHSMconfigSDT_Requirehmac;
+		 
+
+		protected int gxTv_SdtHSMconfigSDT_Generation;
+		 
+
+		protected string gxTv_SdtHSMconfigSDT_Decryptonlygenerations;
+		 
+
+		protected int gxTv_SdtHSMconfigSDT_Findindex;
+		 
+
+		protected string gxTv_SdtHSMconfigSDT_Findpubkey;
+		 
+
+		protected string gxTv_SdtHSMconfigSDT_Findresult;
+		 
+
+		protected bool gxTv_SdtHSMconfigSDT_Onruby;
 		 
 
 
@@ -222,6 +366,91 @@ namespace GeneXus.Programs.hsm
 			}
 			set { 
 				sdt.gxTpr_Requirehmac = value;
+			}
+		}
+
+		[JsonPropertyName("generation")]
+		[JsonPropertyOrder(3)]
+		[DataMember(Name="generation", Order=3)]
+		public  string gxTpr_Generation
+		{
+			get { 
+				return StringUtil.LTrim( StringUtil.Str( (decimal) sdt.gxTpr_Generation, 7, 0));
+
+			}
+			set { 
+				sdt.gxTpr_Generation = (int) NumberUtil.Val( value, ".");
+			}
+		}
+
+		[JsonPropertyName("decryptOnlyGenerations")]
+		[JsonPropertyOrder(4)]
+		[DataMember(Name="decryptOnlyGenerations", Order=4)]
+		public  string gxTpr_Decryptonlygenerations
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Decryptonlygenerations);
+
+			}
+			set { 
+				 sdt.gxTpr_Decryptonlygenerations = value;
+			}
+		}
+
+		[JsonPropertyName("findIndex")]
+		[JsonPropertyOrder(5)]
+		[DataMember(Name="findIndex", Order=5)]
+		public  string gxTpr_Findindex
+		{
+			get { 
+				return StringUtil.LTrim( StringUtil.Str( (decimal) sdt.gxTpr_Findindex, 9, 0));
+
+			}
+			set { 
+				sdt.gxTpr_Findindex = (int) NumberUtil.Val( value, ".");
+			}
+		}
+
+		[JsonPropertyName("findPubKey")]
+		[JsonPropertyOrder(6)]
+		[DataMember(Name="findPubKey", Order=6)]
+		public  string gxTpr_Findpubkey
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Findpubkey);
+
+			}
+			set { 
+				 sdt.gxTpr_Findpubkey = value;
+			}
+		}
+
+		[JsonPropertyName("findResult")]
+		[JsonPropertyOrder(7)]
+		[DataMember(Name="findResult", Order=7)]
+		public  string gxTpr_Findresult
+		{
+			get { 
+				return StringUtil.RTrim( sdt.gxTpr_Findresult);
+
+			}
+			set { 
+				 sdt.gxTpr_Findresult = value;
+			}
+		}
+
+		[JsonPropertyName("onRuby")]
+		[JsonPropertyOrder(8)]
+		[JsonConverter(typeof(BoolStringJsonConverter))]
+		[DataMember(Name="onRuby", Order=8)]
+		public bool gxTpr_Onruby
+		{
+			get { 
+				return sdt.gxTpr_Onruby;
+
+			}
+			set { 
+				sdt.gxTpr_Onruby = value;
 			}
 		}
 

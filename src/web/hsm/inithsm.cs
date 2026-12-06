@@ -65,12 +65,13 @@ namespace GeneXus.Programs.hsm {
          GXt_SdtWallet1 = AV59wallet;
          new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
          AV59wallet = GXt_SdtWallet1;
-         GXt_SdtExtKeyInfo2 = AV22extKeyInfo;
-         new GeneXus.Programs.wallet.getextkey(context ).execute( out  GXt_SdtExtKeyInfo2) ;
-         AV22extKeyInfo = GXt_SdtExtKeyInfo2;
          AV58HSMconfigSDT.FromJSonString(new GeneXus.Programs.wallet.readjsonencfile(context).executeUdp(  "hsm.dat", out  AV18error), null);
+         AV18error = "";
          if ( AV58HSMconfigSDT.gxTpr_Isactive )
          {
+            GXt_SdtExtKeyInfo2 = AV22extKeyInfo;
+            new GeneXus.Programs.wallet.getextkey(context ).execute( out  GXt_SdtExtKeyInfo2) ;
+            AV22extKeyInfo = GXt_SdtExtKeyInfo2;
             AV21extKeyCreate.gxTpr_Networktype = AV59wallet.gxTpr_Networktype;
             AV21extKeyCreate.gxTpr_Createextkeytype = 70;
             AV21extKeyCreate.gxTpr_Extendedprivatekey = AV22extKeyInfo.gxTpr_Extended.gxTpr_Privatekeytaproot;
@@ -80,18 +81,14 @@ namespace GeneXus.Programs.hsm {
             AV18error = GXt_char3;
             if ( String.IsNullOrEmpty(StringUtil.RTrim( AV18error)) )
             {
-               AV55HsmManager.clear();
-               AV56initOk = AV55HsmManager.initialize(AV22extKeyInfo.gxTpr_Extended.gxTpr_Privatekeytaproot, AV59wallet.gxTpr_Networktype, AV58HSMconfigSDT.gxTpr_Apikey, AV58HSMconfigSDT.gxTpr_Requirehmac);
-               if ( ! AV56initOk )
-               {
-                  AV18error = "There is a problem initializing the HSM module: " + AV55HsmManager.getlasterror();
-               }
+               new GeneXus.Programs.hsm.starthsm(context ).execute(  AV22extKeyInfo.gxTpr_Extended.gxTpr_Privatekeytaproot,  AV59wallet.gxTpr_Networktype, out  AV18error) ;
             }
             else
             {
                GX_msglist.addItem("Error creating HSM Extended Key: "+AV18error);
             }
             AV22extKeyInfo = new GeneXus.Programs.nbitcoin.SdtExtKeyInfo(context);
+            AV21extKeyCreate = new GeneXus.Programs.nbitcoin.SdtExtKeyCreate(context);
          }
          AV58HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
          cleanup();
@@ -112,25 +109,22 @@ namespace GeneXus.Programs.hsm {
          AV18error = "";
          AV59wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
+         AV58HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
          AV22extKeyInfo = new GeneXus.Programs.nbitcoin.SdtExtKeyInfo(context);
          GXt_SdtExtKeyInfo2 = new GeneXus.Programs.nbitcoin.SdtExtKeyInfo(context);
-         AV58HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
          AV21extKeyCreate = new GeneXus.Programs.nbitcoin.SdtExtKeyCreate(context);
          GXt_char3 = "";
-         AV55HsmManager = new GeneXus.Programs.hsm.SdtHsmManager(context);
          /* GeneXus formulas. */
       }
 
       private string AV18error ;
       private string GXt_char3 ;
-      private bool AV56initOk ;
       private GeneXus.Programs.wallet.SdtWallet AV59wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;
+      private GeneXus.Programs.hsm.SdtHSMconfigSDT AV58HSMconfigSDT ;
       private GeneXus.Programs.nbitcoin.SdtExtKeyInfo AV22extKeyInfo ;
       private GeneXus.Programs.nbitcoin.SdtExtKeyInfo GXt_SdtExtKeyInfo2 ;
-      private GeneXus.Programs.hsm.SdtHSMconfigSDT AV58HSMconfigSDT ;
       private GeneXus.Programs.nbitcoin.SdtExtKeyCreate AV21extKeyCreate ;
-      private GeneXus.Programs.hsm.SdtHsmManager AV55HsmManager ;
       private string aP0_error ;
    }
 

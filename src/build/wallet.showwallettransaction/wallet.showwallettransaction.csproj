@@ -62,6 +62,7 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccenctrypt.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\gettransactionvsize.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\forgetunseenpayment.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\mapgrouptodelegatedeo.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\createkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getwalletinfo.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\walletfilepath.cs" />
@@ -91,6 +92,8 @@
 		<Compile Include = "$(WebDirectory)\wallet\walletspendjson.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\deriveoneaddressfromextpubkey.cs" />
 		<Compile Include = "$(WebDirectory)\openapicommon\callapi.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\mapgrouptolegacyeo.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\getgrouppresignedbump.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getserverparameters.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getanytransactionhex.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\setexternaluser.cs" />
@@ -130,6 +133,7 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\parse_serialized_extended_key.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setalladdress.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\registered\grouprecordkindtag.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\registered\sendgrouppresignedbump.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\derivekeysfromextkey.cs" />
 		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluser.cs" />
 

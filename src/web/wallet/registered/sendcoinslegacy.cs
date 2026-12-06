@@ -55,16 +55,7 @@ namespace GeneXus.Programs.wallet.registered {
          chkavSendallcoins = new GXCheckbox();
          cmbavUserfee = new GXCombobox();
          chkavActivatemanaulfee = new GXCheckbox();
-         chkavPct10 = new GXCheckbox();
-         chkavPct20 = new GXCheckbox();
-         chkavPct30 = new GXCheckbox();
-         chkavPct40 = new GXCheckbox();
-         chkavPct50 = new GXCheckbox();
-         chkavPct60 = new GXCheckbox();
-         chkavPct70 = new GXCheckbox();
-         chkavPct80 = new GXCheckbox();
-         chkavPct90 = new GXCheckbox();
-         chkavPct100 = new GXCheckbox();
+         cmbavExtrapercent = new GXCombobox();
          cmbavFinalpercent = new GXCombobox();
       }
 
@@ -294,10 +285,13 @@ namespace GeneXus.Programs.wallet.registered {
          GxWebStd.gx_hidden_field( context, "gxhash_vAMIGROUPOWNER", GetSecureSignedToken( "", AV69amIgroupOwner, context));
          GxWebStd.gx_boolean_hidden_field( context, "vISLASTSIGNER", AV71isLastSigner);
          GxWebStd.gx_hidden_field( context, "gxhash_vISLASTSIGNER", GetSecureSignedToken( "", AV71isLastSigner, context));
+         GxWebStd.gx_hidden_field( context, "vVIRTUALSIZE", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV55virtualSize), 10, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, "vEXTRAFEE", StringUtil.LTrim( StringUtil.NToC( AV94extraFee, 16, 8, ".", "")));
          GxWebStd.gx_hidden_field( context, "vSELECTEDCOUNT", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV89selectedCount), 10, 0, ".", "")));
          GxWebStd.gx_hidden_field( context, "vPOPUPNAME", StringUtil.RTrim( AV25PopupName));
          GxWebStd.gx_hidden_field( context, "vPERCENTAGES", AV84percentages);
          GxWebStd.gx_hidden_field( context, "vPERCENTTOSEND", StringUtil.LTrim( StringUtil.NToC( (decimal)(AV68percentToSend), 4, 0, ".", "")));
+         GxWebStd.gx_hidden_field( context, "vFLOORFEE", StringUtil.LTrim( StringUtil.NToC( AV96floorFee, 16, 8, ".", "")));
       }
 
       public override void RenderHtmlCloseForm( )
@@ -561,88 +555,24 @@ namespace GeneXus.Programs.wallet.registered {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Text block */
-            GxWebStd.gx_label_ctrl( context, lblTbextrafees_Internalname, "Extra fee options for the last signer (optional, at most 3). Each one is a percentage ABOVE the fee selected above. You and the other signers sign every option; the last signer chooses which one to pay.", "", "", lblTbextrafees_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", 1, 1, 0, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
+            GxWebStd.gx_label_ctrl( context, lblTbextrafees_Internalname, "Higher fee, signed now (optional): ready in case the payment gets stuck. You and the other signers sign both fees; the last signer chooses the normal fee (the higher one then stays ready for any member to send) or the higher fee now. Only one of the two fees is ever paid.", "", "", lblTbextrafees_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", 1, 1, 0, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-3", "start", "top", "", "", "div");
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct10_Internalname+"\"", "", "div");
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+cmbavExtrapercent_Internalname+"\"", "", "div");
             /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct10_Internalname, "+10%", "col-xs-12 AttributeLabel", 1, true, "");
+            GxWebStd.gx_label_element( context, cmbavExtrapercent_Internalname, "Higher fee", "col-sm-3 AttributeLabel", 1, true, "");
             /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
             TempTags = "  onfocus=\"gx.evt.onfocus(this, 60,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct10_Internalname, StringUtil.BoolToStr( AV74pct10), "", "+10%", 1, chkavPct10.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(60, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,60);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-3", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct20_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct20_Internalname, "+20%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 64,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct20_Internalname, StringUtil.BoolToStr( AV76pct20), "", "+20%", 1, chkavPct20.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(64, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,64);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct30_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct30_Internalname, "+30%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 68,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct30_Internalname, StringUtil.BoolToStr( AV77pct30), "", "+30%", 1, chkavPct30.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(68, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,68);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct40_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct40_Internalname, "+40%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 72,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct40_Internalname, StringUtil.BoolToStr( AV78pct40), "", "+40%", 1, chkavPct40.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(72, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,72);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct50_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct50_Internalname, "+50%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 76,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct50_Internalname, StringUtil.BoolToStr( AV79pct50), "", "+50%", 1, chkavPct50.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(76, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,76);\"");
+            /* ComboBox */
+            GxWebStd.gx_combobox_ctrl1( context, cmbavExtrapercent, cmbavExtrapercent_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0)), 1, cmbavExtrapercent_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", 1, cmbavExtrapercent.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,60);\"", "", true, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
+            cmbavExtrapercent.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0));
+            AssignProp("", false, cmbavExtrapercent_Internalname, "Values", (string)(cmbavExtrapercent.ToJavascriptSource()), true);
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -650,84 +580,9 @@ namespace GeneXus.Programs.wallet.registered {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-3", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct60_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct60_Internalname, "+60%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 81,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct60_Internalname, StringUtil.BoolToStr( AV80pct60), "", "+60%", 1, chkavPct60.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(81, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,81);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-3", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct70_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct70_Internalname, "+70%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 85,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct70_Internalname, StringUtil.BoolToStr( AV81pct70), "", "+70%", 1, chkavPct70.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(85, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,85);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct80_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct80_Internalname, "+80%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 89,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct80_Internalname, StringUtil.BoolToStr( AV82pct80), "", "+80%", 1, chkavPct80.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(89, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,89);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct90_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct90_Internalname, "+90%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 93,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct90_Internalname, StringUtil.BoolToStr( AV83pct90), "", "+90%", 1, chkavPct90.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(93, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,93);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 col-sm-2", "start", "top", "", "", "div");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "form-group gx-form-group", "start", "top", ""+" data-gx-for=\""+chkavPct100_Internalname+"\"", "", "div");
-            /* Attribute/Variable Label */
-            GxWebStd.gx_label_element( context, chkavPct100_Internalname, "+100%", "col-xs-12 AttributeLabel", 1, true, "");
-            /* Div Control */
-            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12 gx-attribute", "start", "top", "", "", "div");
-            /* Check box */
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 97,'',false,'',0)\"";
-            ClassString = "Attribute";
-            StyleString = "";
-            GxWebStd.gx_checkbox_ctrl( context, chkavPct100_Internalname, StringUtil.BoolToStr( AV75pct100), "", "+100%", 1, chkavPct100.Enabled, "true", "", StyleString, ClassString, "", "", TempTags+" onclick="+"\"gx.fn.checkboxClick(97, this, 'true', 'false',"+"''"+");"+"gx.evt.onchange(this, event);\""+" onblur=\""+""+";gx.evt.onblur(this,97);\"");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
-            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            /* Text block */
+            GxWebStd.gx_label_ctrl( context, lblTbextrafeeamount_Internalname, lblTbextrafeeamount_Caption, "", "", lblTbextrafeeamount_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", 1, 1, 0, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -751,9 +606,9 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_label_element( context, cmbavFinalpercent_Internalname, "Fee to pay", "col-sm-3 AttributeLabel", 1, true, "");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-sm-9 gx-attribute", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 105,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 71,'',false,'',0)\"";
             /* ComboBox */
-            GxWebStd.gx_combobox_ctrl1( context, cmbavFinalpercent, cmbavFinalpercent_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV65finalPercent), 4, 0)), 1, cmbavFinalpercent_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavFinalpercent.Visible, cmbavFinalpercent.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,105);\"", "", true, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
+            GxWebStd.gx_combobox_ctrl1( context, cmbavFinalpercent, cmbavFinalpercent_Internalname, StringUtil.Trim( StringUtil.Str( (decimal)(AV65finalPercent), 4, 0)), 1, cmbavFinalpercent_Jsonclick, 0, "'"+""+"'"+",false,"+"'"+""+"'", "int", "", cmbavFinalpercent.Visible, cmbavFinalpercent.Enabled, 0, 0, 0, "em", 0, "", "", "Attribute", "", "", TempTags+" onchange=\""+""+";gx.evt.onchange(this, event)\" "+" onblur=\""+""+";gx.evt.onblur(this,71);\"", "", true, 0, "HLP_Wallet/registered/SendCoinsLegacy.htm");
             cmbavFinalpercent.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV65finalPercent), 4, 0));
             AssignProp("", false, cmbavFinalpercent_Internalname, "Values", (string)(cmbavFinalpercent.ToJavascriptSource()), true);
             GxWebStd.gx_div_end( context, "start", "top", "div");
@@ -764,7 +619,7 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 108,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 74,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttNext_Internalname, "", "Next", bttNext_Jsonclick, 5, "Next", "", StyleString, ClassString, bttNext_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'NEXT\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/registered/SendCoinsLegacy.htm");
@@ -774,7 +629,7 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 111,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 77,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttSendcoins_Internalname, "", bttSendcoins_Caption, bttSendcoins_Jsonclick, 5, "Send Coins", "", StyleString, ClassString, bttSendcoins_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'SEND COINS\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/registered/SendCoinsLegacy.htm");
@@ -784,7 +639,7 @@ namespace GeneXus.Programs.wallet.registered {
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "end", "top", "", "", "div");
-            TempTags = "  onfocus=\"gx.evt.onfocus(this, 114,'',false,'',0)\"";
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 80,'',false,'',0)\"";
             ClassString = "Button";
             StyleString = "";
             GxWebStd.gx_button_ctrl( context, bttCancel_Internalname, "", "Cancel", bttCancel_Jsonclick, 5, "Cancel", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'CANCEL\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/registered/SendCoinsLegacy.htm");
@@ -1005,26 +860,16 @@ namespace GeneXus.Programs.wallet.registered {
          }
          AV6activateManaulFee = StringUtil.StrToBool( StringUtil.BoolToStr( AV6activateManaulFee));
          AssignAttri("", false, "AV6activateManaulFee", AV6activateManaulFee);
-         AV74pct10 = StringUtil.StrToBool( StringUtil.BoolToStr( AV74pct10));
-         AssignAttri("", false, "AV74pct10", AV74pct10);
-         AV76pct20 = StringUtil.StrToBool( StringUtil.BoolToStr( AV76pct20));
-         AssignAttri("", false, "AV76pct20", AV76pct20);
-         AV77pct30 = StringUtil.StrToBool( StringUtil.BoolToStr( AV77pct30));
-         AssignAttri("", false, "AV77pct30", AV77pct30);
-         AV78pct40 = StringUtil.StrToBool( StringUtil.BoolToStr( AV78pct40));
-         AssignAttri("", false, "AV78pct40", AV78pct40);
-         AV79pct50 = StringUtil.StrToBool( StringUtil.BoolToStr( AV79pct50));
-         AssignAttri("", false, "AV79pct50", AV79pct50);
-         AV80pct60 = StringUtil.StrToBool( StringUtil.BoolToStr( AV80pct60));
-         AssignAttri("", false, "AV80pct60", AV80pct60);
-         AV81pct70 = StringUtil.StrToBool( StringUtil.BoolToStr( AV81pct70));
-         AssignAttri("", false, "AV81pct70", AV81pct70);
-         AV82pct80 = StringUtil.StrToBool( StringUtil.BoolToStr( AV82pct80));
-         AssignAttri("", false, "AV82pct80", AV82pct80);
-         AV83pct90 = StringUtil.StrToBool( StringUtil.BoolToStr( AV83pct90));
-         AssignAttri("", false, "AV83pct90", AV83pct90);
-         AV75pct100 = StringUtil.StrToBool( StringUtil.BoolToStr( AV75pct100));
-         AssignAttri("", false, "AV75pct100", AV75pct100);
+         if ( cmbavExtrapercent.ItemCount > 0 )
+         {
+            AV95extraPercent = (short)(Math.Round(NumberUtil.Val( cmbavExtrapercent.getValidValue(StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0))), "."), 18, MidpointRounding.ToEven));
+            AssignAttri("", false, "AV95extraPercent", StringUtil.LTrimStr( (decimal)(AV95extraPercent), 3, 0));
+         }
+         if ( context.isAjaxRequest( ) )
+         {
+            cmbavExtrapercent.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0));
+            AssignProp("", false, cmbavExtrapercent_Internalname, "Values", cmbavExtrapercent.ToJavascriptSource(), true);
+         }
          if ( cmbavFinalpercent.ItemCount > 0 )
          {
             AV65finalPercent = (short)(Math.Round(NumberUtil.Val( cmbavFinalpercent.getValidValue(StringUtil.Trim( StringUtil.Str( (decimal)(AV65finalPercent), 4, 0))), "."), 18, MidpointRounding.ToEven));
@@ -1106,6 +951,9 @@ namespace GeneXus.Programs.wallet.registered {
          {
             /* Read saved SDTs. */
             /* Read saved values. */
+            AV94extraFee = context.localUtil.CToN( cgiGet( "vEXTRAFEE"), ".", ",");
+            AV96floorFee = context.localUtil.CToN( cgiGet( "vFLOORFEE"), ".", ",");
+            AV55virtualSize = (long)(Math.Round(context.localUtil.CToN( cgiGet( "vVIRTUALSIZE"), ".", ","), 18, MidpointRounding.ToEven));
             /* Read variables values. */
             if ( ( ( context.localUtil.CToN( cgiGet( edtavTotalbalance_Internalname), ".", ",") < Convert.ToDecimal( 0 )) ) || ( ( context.localUtil.CToN( cgiGet( edtavTotalbalance_Internalname), ".", ",") > 9999999.99999999m ) ) )
             {
@@ -1160,26 +1008,9 @@ namespace GeneXus.Programs.wallet.registered {
                AV21manaulFee = context.localUtil.CToN( cgiGet( edtavManaulfee_Internalname), ".", ",");
                AssignAttri("", false, "AV21manaulFee", StringUtil.LTrimStr( AV21manaulFee, 16, 8));
             }
-            AV74pct10 = StringUtil.StrToBool( cgiGet( chkavPct10_Internalname));
-            AssignAttri("", false, "AV74pct10", AV74pct10);
-            AV76pct20 = StringUtil.StrToBool( cgiGet( chkavPct20_Internalname));
-            AssignAttri("", false, "AV76pct20", AV76pct20);
-            AV77pct30 = StringUtil.StrToBool( cgiGet( chkavPct30_Internalname));
-            AssignAttri("", false, "AV77pct30", AV77pct30);
-            AV78pct40 = StringUtil.StrToBool( cgiGet( chkavPct40_Internalname));
-            AssignAttri("", false, "AV78pct40", AV78pct40);
-            AV79pct50 = StringUtil.StrToBool( cgiGet( chkavPct50_Internalname));
-            AssignAttri("", false, "AV79pct50", AV79pct50);
-            AV80pct60 = StringUtil.StrToBool( cgiGet( chkavPct60_Internalname));
-            AssignAttri("", false, "AV80pct60", AV80pct60);
-            AV81pct70 = StringUtil.StrToBool( cgiGet( chkavPct70_Internalname));
-            AssignAttri("", false, "AV81pct70", AV81pct70);
-            AV82pct80 = StringUtil.StrToBool( cgiGet( chkavPct80_Internalname));
-            AssignAttri("", false, "AV82pct80", AV82pct80);
-            AV83pct90 = StringUtil.StrToBool( cgiGet( chkavPct90_Internalname));
-            AssignAttri("", false, "AV83pct90", AV83pct90);
-            AV75pct100 = StringUtil.StrToBool( cgiGet( chkavPct100_Internalname));
-            AssignAttri("", false, "AV75pct100", AV75pct100);
+            cmbavExtrapercent.CurrentValue = cgiGet( cmbavExtrapercent_Internalname);
+            AV95extraPercent = (short)(Math.Round(NumberUtil.Val( cgiGet( cmbavExtrapercent_Internalname), "."), 18, MidpointRounding.ToEven));
+            AssignAttri("", false, "AV95extraPercent", StringUtil.LTrimStr( (decimal)(AV95extraPercent), 3, 0));
             cmbavFinalpercent.CurrentValue = cgiGet( cmbavFinalpercent_Internalname);
             AV65finalPercent = (short)(Math.Round(NumberUtil.Val( cgiGet( cmbavFinalpercent_Internalname), "."), 18, MidpointRounding.ToEven));
             AssignAttri("", false, "AV65finalPercent", StringUtil.LTrimStr( (decimal)(AV65finalPercent), 4, 0));
@@ -1295,39 +1126,65 @@ namespace GeneXus.Programs.wallet.registered {
             edtavManaulfee_Visible = 1;
             AssignProp("", false, edtavManaulfee_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavManaulfee_Visible), 5, 0), true);
             AV70feeOptionsText = "";
-            AV92GXV1 = 1;
-            while ( AV92GXV1 <= AV85spendInfo.gxTpr_Levels.Count )
+            AV92levelCount = (short)(AV85spendInfo.gxTpr_Levels.Count);
+            AV98GXV1 = 1;
+            while ( AV98GXV1 <= AV85spendInfo.gxTpr_Levels.Count )
             {
-               AV73oneLevel = ((GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem)AV85spendInfo.gxTpr_Levels.Item(AV92GXV1));
+               AV73oneLevel = ((GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem)AV85spendInfo.gxTpr_Levels.Item(AV98GXV1));
                if ( AV73oneLevel.gxTpr_Percent == 0 )
                {
-                  AV72levelCaption = "Calculated fee: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 16, 8)) + " BTC";
+                  if ( AV92levelCount > 1 )
+                  {
+                     AV72levelCaption = "Normal fee: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 17, 8)) + " BTC (the higher one stays ready)";
+                  }
+                  else
+                  {
+                     AV72levelCaption = "Fee: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 17, 8)) + " BTC";
+                  }
+                  AV97textCaption = "normal fee " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 17, 8)) + " BTC";
                }
                else
                {
-                  AV72levelCaption = "+" + StringUtil.Trim( StringUtil.Str( (decimal)(AV73oneLevel.gxTpr_Percent), 4, 0)) + " %: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 16, 8)) + " BTC";
+                  AV72levelCaption = "Higher fee now: " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 17, 8)) + " BTC (+" + StringUtil.Trim( StringUtil.Str( (decimal)(AV73oneLevel.gxTpr_Percent), 4, 0)) + " %)";
+                  AV97textCaption = "higher fee " + StringUtil.Trim( StringUtil.Str( AV73oneLevel.gxTpr_Feebtc, 17, 8)) + " BTC (+" + StringUtil.Trim( StringUtil.Str( (decimal)(AV73oneLevel.gxTpr_Percent), 4, 0)) + " %)";
                }
                cmbavFinalpercent.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(AV73oneLevel.gxTpr_Percent), 4, 0)), AV72levelCaption, 0);
                if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV70feeOptionsText)) )
                {
-                  AV70feeOptionsText += " | ";
+                  AV70feeOptionsText += " and ";
                }
-               AV70feeOptionsText += AV72levelCaption;
-               AV92GXV1 = (int)(AV92GXV1+1);
+               AV70feeOptionsText += AV97textCaption;
+               AV98GXV1 = (int)(AV98GXV1+1);
             }
             if ( AV71isLastSigner )
             {
                AV65finalPercent = 0;
                AssignAttri("", false, "AV65finalPercent", StringUtil.LTrimStr( (decimal)(AV65finalPercent), 4, 0));
-               cmbavFinalpercent.Visible = 1;
-               AssignProp("", false, cmbavFinalpercent_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavFinalpercent.Visible), 5, 0), true);
-               lblTbfeeoptions_Caption = "You are the last signer: choose the fee to pay. You sign only that transaction and it is sent to the network.";
-               AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               if ( AV92levelCount > 1 )
+               {
+                  cmbavFinalpercent.Visible = 1;
+                  AssignProp("", false, cmbavFinalpercent_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(cmbavFinalpercent.Visible), 5, 0), true);
+                  lblTbfeeoptions_Caption = "You are the last signer: choose the fee. Normal fee: the payment is sent with it, and the higher fee stays signed and ready: if the payment gets stuck, any member can send it with one click (Increase fee in the transaction). Higher fee now: it confirms sooner. Only one of the two fees is ever paid.";
+                  AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               }
+               else
+               {
+                  lblTbfeeoptions_Caption = "You are the last signer: your signature sends the payment.";
+                  AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               }
             }
             else
             {
-               lblTbfeeoptions_Caption = "Fee options set by the first signer (the last signer chooses one): "+AV70feeOptionsText;
-               AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               if ( AV92levelCount > 1 )
+               {
+                  lblTbfeeoptions_Caption = "Fees set by the first signer: "+AV70feeOptionsText+". You sign both; the last signer chooses one. Only one of the two fees is ever paid.";
+                  AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               }
+               else
+               {
+                  lblTbfeeoptions_Caption = "Fee set by the first signer: "+AV70feeOptionsText+".";
+                  AssignProp("", false, lblTbfeeoptions_Internalname, "Caption", lblTbfeeoptions_Caption, true);
+               }
             }
             lblTbfeeoptions_Visible = 1;
             AssignProp("", false, lblTbfeeoptions_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblTbfeeoptions_Visible), 5, 0), true);
@@ -1393,6 +1250,8 @@ namespace GeneXus.Programs.wallet.registered {
          /*  Sending Event outputs  */
          cmbavUserfee.CurrentValue = StringUtil.Trim( StringUtil.Str( AV37userFee, 16, 8));
          AssignProp("", false, cmbavUserfee_Internalname, "Values", cmbavUserfee.ToJavascriptSource(), true);
+         cmbavExtrapercent.CurrentValue = StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0));
+         AssignProp("", false, cmbavExtrapercent_Internalname, "Values", cmbavExtrapercent.ToJavascriptSource(), true);
       }
 
       protected void E143C2( )
@@ -1407,126 +1266,24 @@ namespace GeneXus.Programs.wallet.registered {
          {
             AV84percentages = "";
             AssignAttri("", false, "AV84percentages", AV84percentages);
-            AV67percentCount = 0;
-            if ( (Guid.Empty==AV63pendingSpendId) && ! AV69amIgroupOwner && ! AV71isLastSigner )
+            AV87maxPercent = 0;
+            if ( (Guid.Empty==AV63pendingSpendId) && ! AV69amIgroupOwner && ! AV71isLastSigner && ( AV95extraPercent > 0 ) )
             {
-               if ( AV74pct10 )
-               {
-                  AV84percentages += "10,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV76pct20 )
-               {
-                  AV84percentages += "20,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV77pct30 )
-               {
-                  AV84percentages += "30,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV78pct40 )
-               {
-                  AV84percentages += "40,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV79pct50 )
-               {
-                  AV84percentages += "50,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV80pct60 )
-               {
-                  AV84percentages += "60,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV81pct70 )
-               {
-                  AV84percentages += "70,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV82pct80 )
-               {
-                  AV84percentages += "80,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV83pct90 )
-               {
-                  AV84percentages += "90,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
-               if ( AV75pct100 )
-               {
-                  AV84percentages += "100,";
-                  AssignAttri("", false, "AV84percentages", AV84percentages);
-                  AV67percentCount = (short)(AV67percentCount+1);
-               }
+               AV84percentages = StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0));
+               AssignAttri("", false, "AV84percentages", AV84percentages);
+               AV87maxPercent = AV95extraPercent;
             }
-            if ( AV75pct100 )
+            /* Execute user subroutine: 'SHOW EXTRA FEE' */
+            S142 ();
+            if (returnInSub) return;
+            AV88requiredAmount = (decimal)(AV29sendCoins+AV21manaulFee);
+            if ( AV87maxPercent > 0 )
             {
-               AV87maxPercent = 100;
+               AV88requiredAmount = (decimal)(AV29sendCoins+AV94extraFee);
             }
-            else if ( AV83pct90 )
+            if ( (Guid.Empty==AV63pendingSpendId) && ( AV89selectedCount > 0 ) && ! AV28sendAllCoins && ( AV88requiredAmount > AV33totalBalance ) )
             {
-               AV87maxPercent = 90;
-            }
-            else if ( AV82pct80 )
-            {
-               AV87maxPercent = 80;
-            }
-            else if ( AV81pct70 )
-            {
-               AV87maxPercent = 70;
-            }
-            else if ( AV80pct60 )
-            {
-               AV87maxPercent = 60;
-            }
-            else if ( AV79pct50 )
-            {
-               AV87maxPercent = 50;
-            }
-            else if ( AV78pct40 )
-            {
-               AV87maxPercent = 40;
-            }
-            else if ( AV77pct30 )
-            {
-               AV87maxPercent = 30;
-            }
-            else if ( AV76pct20 )
-            {
-               AV87maxPercent = 20;
-            }
-            else if ( AV74pct10 )
-            {
-               AV87maxPercent = 10;
-            }
-            else
-            {
-               AV87maxPercent = 0;
-            }
-            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV84percentages)) )
-            {
-               AV87maxPercent = 0;
-            }
-            AV88requiredAmount = (decimal)(AV29sendCoins+AV21manaulFee*(100+AV87maxPercent)/ (decimal)(100));
-            if ( AV67percentCount > 3 )
-            {
-               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"Too many extra fee options",(string)"Choose at most 3 extra fee options"}, true);
-            }
-            else if ( (Guid.Empty==AV63pendingSpendId) && ( AV89selectedCount > 0 ) && ! AV28sendAllCoins && ( AV88requiredAmount > AV33totalBalance ) )
-            {
-               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"The selected coins are not enough",(string)"The selected coins must cover the amount plus the highest fee option: choose more coins, a lower amount or fewer extra fees"}, true);
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"The selected coins are not enough",(string)"The selected coins must cover the amount plus the higher fee: choose more coins, a lower amount or no higher fee"}, true);
             }
             else
             {
@@ -1692,6 +1449,34 @@ namespace GeneXus.Programs.wallet.registered {
          }
       }
 
+      protected void S142( )
+      {
+         /* 'SHOW EXTRA FEE' Routine */
+         returnInSub = false;
+         AV94extraFee = 0;
+         AssignAttri("", false, "AV94extraFee", StringUtil.LTrimStr( AV94extraFee, 16, 8));
+         lblTbextrafeeamount_Caption = "";
+         AssignProp("", false, lblTbextrafeeamount_Internalname, "Caption", lblTbextrafeeamount_Caption, true);
+         if ( ( AV95extraPercent > 0 ) && ( AV21manaulFee > Convert.ToDecimal( 0 )) )
+         {
+            AV94extraFee = (decimal)(AV21manaulFee*(100+AV95extraPercent)/ (decimal)(100));
+            AssignAttri("", false, "AV94extraFee", StringUtil.LTrimStr( AV94extraFee, 16, 8));
+            AV96floorFee = (decimal)(AV21manaulFee+AV55virtualSize/ (decimal)(100000000));
+            if ( AV96floorFee > AV94extraFee )
+            {
+               AV94extraFee = AV96floorFee;
+               AssignAttri("", false, "AV94extraFee", StringUtil.LTrimStr( AV94extraFee, 16, 8));
+               lblTbextrafeeamount_Caption = "Higher fee: "+StringUtil.Trim( StringUtil.Str( AV94extraFee, 17, 8))+" BTC, raised to the minimum the network needs to replace the payment. Only one of the two fees is ever paid.";
+               AssignProp("", false, lblTbextrafeeamount_Internalname, "Caption", lblTbextrafeeamount_Caption, true);
+            }
+            else
+            {
+               lblTbextrafeeamount_Caption = "Higher fee: "+StringUtil.Trim( StringUtil.Str( AV94extraFee, 17, 8))+" BTC. Only one of the two fees is ever paid.";
+               AssignProp("", false, lblTbextrafeeamount_Internalname, "Caption", lblTbextrafeeamount_Caption, true);
+            }
+         }
+      }
+
       protected void S122( )
       {
          /* 'SHOW SEND' Routine */
@@ -1731,6 +1516,7 @@ namespace GeneXus.Programs.wallet.registered {
             AV48numOutputs = 2;
          }
          new GeneXus.Programs.wallet.registered.estimatelegacyvsize(context ).execute(  AV46numInputs,  AV48numOutputs,  AV45minSig,  AV66numMembers, out  AV55virtualSize) ;
+         AssignAttri("", false, "AV55virtualSize", StringUtil.LTrimStr( (decimal)(AV55virtualSize), 10, 0));
          GXt_char3 = AV12error;
          GXt_int6 = (short)(AV40economicalBlocks);
          new GeneXus.Programs.wallet.getestimatesmartfee(context ).execute(  AV55virtualSize,  60,  "economical", out  AV41economicalFee, out  GXt_int6, out  GXt_char3) ;
@@ -1767,8 +1553,21 @@ namespace GeneXus.Programs.wallet.registered {
                   AssignProp("", false, chkavActivatemanaulfee_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(chkavActivatemanaulfee.Visible), 5, 0), true);
                   if ( ! AV69amIgroupOwner && ! AV71isLastSigner )
                   {
+                     cmbavExtrapercent.removeAllItems();
+                     cmbavExtrapercent.addItem("0", "No higher fee", 0);
+                     AV93onePercent = 10;
+                     while ( AV93onePercent <= 100 )
+                     {
+                        cmbavExtrapercent.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(AV93onePercent), 3, 0)), "+"+StringUtil.Trim( StringUtil.Str( (decimal)(AV93onePercent), 4, 0))+" %", 0);
+                        AV93onePercent = (short)(AV93onePercent+10);
+                     }
+                     AV95extraPercent = 0;
+                     AssignAttri("", false, "AV95extraPercent", StringUtil.LTrimStr( (decimal)(AV95extraPercent), 3, 0));
                      divFeeoptionstable_Visible = 1;
                      AssignProp("", false, divFeeoptionstable_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(divFeeoptionstable_Visible), 5, 0), true);
+                     /* Execute user subroutine: 'SHOW EXTRA FEE' */
+                     S142 ();
+                     if (returnInSub) return;
                   }
                }
                else
@@ -1836,7 +1635,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026113092138", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026126925455", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1853,7 +1652,7 @@ namespace GeneXus.Programs.wallet.registered {
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
          context.AddJavascriptSource("gxdec.js", "?"+context.GetBuildNumber( 1450520), false, true, false);
-         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?2026113092138", false, true, false);
+         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?2026126925455", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }
@@ -1881,76 +1680,13 @@ namespace GeneXus.Programs.wallet.registered {
          chkavActivatemanaulfee.CheckedValue = "false";
          AV6activateManaulFee = StringUtil.StrToBool( StringUtil.BoolToStr( AV6activateManaulFee));
          AssignAttri("", false, "AV6activateManaulFee", AV6activateManaulFee);
-         chkavPct10.Name = "vPCT10";
-         chkavPct10.WebTags = "";
-         chkavPct10.Caption = "+10%";
-         AssignProp("", false, chkavPct10_Internalname, "TitleCaption", chkavPct10.Caption, true);
-         chkavPct10.CheckedValue = "false";
-         AV74pct10 = StringUtil.StrToBool( StringUtil.BoolToStr( AV74pct10));
-         AssignAttri("", false, "AV74pct10", AV74pct10);
-         chkavPct20.Name = "vPCT20";
-         chkavPct20.WebTags = "";
-         chkavPct20.Caption = "+20%";
-         AssignProp("", false, chkavPct20_Internalname, "TitleCaption", chkavPct20.Caption, true);
-         chkavPct20.CheckedValue = "false";
-         AV76pct20 = StringUtil.StrToBool( StringUtil.BoolToStr( AV76pct20));
-         AssignAttri("", false, "AV76pct20", AV76pct20);
-         chkavPct30.Name = "vPCT30";
-         chkavPct30.WebTags = "";
-         chkavPct30.Caption = "+30%";
-         AssignProp("", false, chkavPct30_Internalname, "TitleCaption", chkavPct30.Caption, true);
-         chkavPct30.CheckedValue = "false";
-         AV77pct30 = StringUtil.StrToBool( StringUtil.BoolToStr( AV77pct30));
-         AssignAttri("", false, "AV77pct30", AV77pct30);
-         chkavPct40.Name = "vPCT40";
-         chkavPct40.WebTags = "";
-         chkavPct40.Caption = "+40%";
-         AssignProp("", false, chkavPct40_Internalname, "TitleCaption", chkavPct40.Caption, true);
-         chkavPct40.CheckedValue = "false";
-         AV78pct40 = StringUtil.StrToBool( StringUtil.BoolToStr( AV78pct40));
-         AssignAttri("", false, "AV78pct40", AV78pct40);
-         chkavPct50.Name = "vPCT50";
-         chkavPct50.WebTags = "";
-         chkavPct50.Caption = "+50%";
-         AssignProp("", false, chkavPct50_Internalname, "TitleCaption", chkavPct50.Caption, true);
-         chkavPct50.CheckedValue = "false";
-         AV79pct50 = StringUtil.StrToBool( StringUtil.BoolToStr( AV79pct50));
-         AssignAttri("", false, "AV79pct50", AV79pct50);
-         chkavPct60.Name = "vPCT60";
-         chkavPct60.WebTags = "";
-         chkavPct60.Caption = "+60%";
-         AssignProp("", false, chkavPct60_Internalname, "TitleCaption", chkavPct60.Caption, true);
-         chkavPct60.CheckedValue = "false";
-         AV80pct60 = StringUtil.StrToBool( StringUtil.BoolToStr( AV80pct60));
-         AssignAttri("", false, "AV80pct60", AV80pct60);
-         chkavPct70.Name = "vPCT70";
-         chkavPct70.WebTags = "";
-         chkavPct70.Caption = "+70%";
-         AssignProp("", false, chkavPct70_Internalname, "TitleCaption", chkavPct70.Caption, true);
-         chkavPct70.CheckedValue = "false";
-         AV81pct70 = StringUtil.StrToBool( StringUtil.BoolToStr( AV81pct70));
-         AssignAttri("", false, "AV81pct70", AV81pct70);
-         chkavPct80.Name = "vPCT80";
-         chkavPct80.WebTags = "";
-         chkavPct80.Caption = "+80%";
-         AssignProp("", false, chkavPct80_Internalname, "TitleCaption", chkavPct80.Caption, true);
-         chkavPct80.CheckedValue = "false";
-         AV82pct80 = StringUtil.StrToBool( StringUtil.BoolToStr( AV82pct80));
-         AssignAttri("", false, "AV82pct80", AV82pct80);
-         chkavPct90.Name = "vPCT90";
-         chkavPct90.WebTags = "";
-         chkavPct90.Caption = "+90%";
-         AssignProp("", false, chkavPct90_Internalname, "TitleCaption", chkavPct90.Caption, true);
-         chkavPct90.CheckedValue = "false";
-         AV83pct90 = StringUtil.StrToBool( StringUtil.BoolToStr( AV83pct90));
-         AssignAttri("", false, "AV83pct90", AV83pct90);
-         chkavPct100.Name = "vPCT100";
-         chkavPct100.WebTags = "";
-         chkavPct100.Caption = "+100%";
-         AssignProp("", false, chkavPct100_Internalname, "TitleCaption", chkavPct100.Caption, true);
-         chkavPct100.CheckedValue = "false";
-         AV75pct100 = StringUtil.StrToBool( StringUtil.BoolToStr( AV75pct100));
-         AssignAttri("", false, "AV75pct100", AV75pct100);
+         cmbavExtrapercent.Name = "vEXTRAPERCENT";
+         cmbavExtrapercent.WebTags = "";
+         if ( cmbavExtrapercent.ItemCount > 0 )
+         {
+            AV95extraPercent = (short)(Math.Round(NumberUtil.Val( cmbavExtrapercent.getValidValue(StringUtil.Trim( StringUtil.Str( (decimal)(AV95extraPercent), 3, 0))), "."), 18, MidpointRounding.ToEven));
+            AssignAttri("", false, "AV95extraPercent", StringUtil.LTrimStr( (decimal)(AV95extraPercent), 3, 0));
+         }
          cmbavFinalpercent.Name = "vFINALPERCENT";
          cmbavFinalpercent.WebTags = "";
          if ( cmbavFinalpercent.ItemCount > 0 )
@@ -1975,16 +1711,8 @@ namespace GeneXus.Programs.wallet.registered {
          edtavManaulfee_Internalname = "vMANAULFEE";
          divTable1_Internalname = "TABLE1";
          lblTbextrafees_Internalname = "TBEXTRAFEES";
-         chkavPct10_Internalname = "vPCT10";
-         chkavPct20_Internalname = "vPCT20";
-         chkavPct30_Internalname = "vPCT30";
-         chkavPct40_Internalname = "vPCT40";
-         chkavPct50_Internalname = "vPCT50";
-         chkavPct60_Internalname = "vPCT60";
-         chkavPct70_Internalname = "vPCT70";
-         chkavPct80_Internalname = "vPCT80";
-         chkavPct90_Internalname = "vPCT90";
-         chkavPct100_Internalname = "vPCT100";
+         cmbavExtrapercent_Internalname = "vEXTRAPERCENT";
+         lblTbextrafeeamount_Internalname = "TBEXTRAFEEAMOUNT";
          divFeeoptionstable_Internalname = "FEEOPTIONSTABLE";
          lblTbfeeoptions_Internalname = "TBFEEOPTIONS";
          cmbavFinalpercent_Internalname = "vFINALPERCENT";
@@ -2003,16 +1731,6 @@ namespace GeneXus.Programs.wallet.registered {
             disableJsOutput();
          }
          init_default_properties( ) ;
-         chkavPct100.Caption = "+100%";
-         chkavPct90.Caption = "+90%";
-         chkavPct80.Caption = "+80%";
-         chkavPct70.Caption = "+70%";
-         chkavPct60.Caption = "+60%";
-         chkavPct50.Caption = "+50%";
-         chkavPct40.Caption = "+40%";
-         chkavPct30.Caption = "+30%";
-         chkavPct20.Caption = "+20%";
-         chkavPct10.Caption = "+10%";
          chkavActivatemanaulfee.Caption = "Manually select Fee";
          chkavSendallcoins.Caption = "Send total balance";
          bttSendcoins_Caption = "Send Coins";
@@ -2023,16 +1741,9 @@ namespace GeneXus.Programs.wallet.registered {
          cmbavFinalpercent.Visible = 1;
          lblTbfeeoptions_Caption = "Fee options";
          lblTbfeeoptions_Visible = 1;
-         chkavPct100.Enabled = 1;
-         chkavPct90.Enabled = 1;
-         chkavPct80.Enabled = 1;
-         chkavPct70.Enabled = 1;
-         chkavPct60.Enabled = 1;
-         chkavPct50.Enabled = 1;
-         chkavPct40.Enabled = 1;
-         chkavPct30.Enabled = 1;
-         chkavPct20.Enabled = 1;
-         chkavPct10.Enabled = 1;
+         lblTbextrafeeamount_Caption = "";
+         cmbavExtrapercent_Jsonclick = "";
+         cmbavExtrapercent.Enabled = 1;
          divFeeoptionstable_Visible = 1;
          edtavManaulfee_Jsonclick = "";
          edtavManaulfee_Enabled = 1;
@@ -2073,11 +1784,11 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override void InitializeDynEvents( )
       {
-         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV6activateManaulFee","fld":"vACTIVATEMANAULFEE","type":"boolean"},{"av":"AV74pct10","fld":"vPCT10","type":"boolean"},{"av":"AV76pct20","fld":"vPCT20","type":"boolean"},{"av":"AV77pct30","fld":"vPCT30","type":"boolean"},{"av":"AV78pct40","fld":"vPCT40","type":"boolean"},{"av":"AV79pct50","fld":"vPCT50","type":"boolean"},{"av":"AV80pct60","fld":"vPCT60","type":"boolean"},{"av":"AV81pct70","fld":"vPCT70","type":"boolean"},{"av":"AV82pct80","fld":"vPCT80","type":"boolean"},{"av":"AV83pct90","fld":"vPCT90","type":"boolean"},{"av":"AV75pct100","fld":"vPCT100","type":"boolean"},{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV62networkType","fld":"vNETWORKTYPE","hsh":true,"type":"char"},{"av":"AV45minSig","fld":"vMINSIG","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV66numMembers","fld":"vNUMMEMBERS","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"}]}""");
-         setEventMetadata("'NEXT'","""{"handler":"E133C2","iparms":[{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV29sendCoins","fld":"vSENDCOINS","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV33totalBalance","fld":"vTOTALBALANCE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV12error","fld":"vERROR","type":"char"},{"av":"AV30sendTo","fld":"vSENDTO","type":"char"},{"av":"AV62networkType","fld":"vNETWORKTYPE","hsh":true,"type":"char"},{"av":"AV11description","fld":"vDESCRIPTION","type":"svchar"},{"av":"AV45minSig","fld":"vMINSIG","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV66numMembers","fld":"vNUMMEMBERS","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"cmbavUserfee"},{"av":"AV37userFee","fld":"vUSERFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"}]""");
-         setEventMetadata("'NEXT'",""","oparms":[{"av":"chkavSendallcoins.Enabled","ctrl":"vSENDALLCOINS","prop":"Enabled"},{"av":"edtavManaulfee_Enabled","ctrl":"vMANAULFEE","prop":"Enabled"},{"av":"AV12error","fld":"vERROR","type":"char"},{"ctrl":"CHOOSECOINS","prop":"Visible"},{"av":"edtavSendcoins_Enabled","ctrl":"vSENDCOINS","prop":"Enabled"},{"av":"edtavSendto_Enabled","ctrl":"vSENDTO","prop":"Enabled"},{"av":"edtavDescription_Enabled","ctrl":"vDESCRIPTION","prop":"Enabled"},{"ctrl":"NEXT","prop":"Visible"},{"ctrl":"SENDCOINS","prop":"Visible"},{"av":"edtavManaulfee_Visible","ctrl":"vMANAULFEE","prop":"Visible"},{"av":"cmbavUserfee"},{"av":"AV37userFee","fld":"vUSERFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"chkavActivatemanaulfee.Visible","ctrl":"vACTIVATEMANAULFEE","prop":"Visible"},{"av":"divFeeoptionstable_Visible","ctrl":"FEEOPTIONSTABLE","prop":"Visible"}]}""");
-         setEventMetadata("'SEND COINS'","""{"handler":"E143C2","iparms":[{"av":"AV21manaulFee","fld":"vMANAULFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV12error","fld":"vERROR","type":"char"},{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"},{"av":"AV74pct10","fld":"vPCT10","type":"boolean"},{"av":"AV76pct20","fld":"vPCT20","type":"boolean"},{"av":"AV77pct30","fld":"vPCT30","type":"boolean"},{"av":"AV78pct40","fld":"vPCT40","type":"boolean"},{"av":"AV79pct50","fld":"vPCT50","type":"boolean"},{"av":"AV80pct60","fld":"vPCT60","type":"boolean"},{"av":"AV81pct70","fld":"vPCT70","type":"boolean"},{"av":"AV82pct80","fld":"vPCT80","type":"boolean"},{"av":"AV83pct90","fld":"vPCT90","type":"boolean"},{"av":"AV75pct100","fld":"vPCT100","type":"boolean"},{"av":"AV29sendCoins","fld":"vSENDCOINS","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV89selectedCount","fld":"vSELECTEDCOUNT","pic":"ZZZZZZZZZ9","type":"int"},{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV33totalBalance","fld":"vTOTALBALANCE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavFinalpercent"},{"av":"AV65finalPercent","fld":"vFINALPERCENT","pic":"ZZZ9","type":"int"},{"av":"AV30sendTo","fld":"vSENDTO","type":"char"},{"av":"AV11description","fld":"vDESCRIPTION","type":"svchar"}]""");
-         setEventMetadata("'SEND COINS'",""","oparms":[{"av":"AV84percentages","fld":"vPERCENTAGES","type":"svchar"},{"av":"AV68percentToSend","fld":"vPERCENTTOSEND","pic":"ZZZ9","type":"int"},{"av":"AV12error","fld":"vERROR","type":"char"}]}""");
+         setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV6activateManaulFee","fld":"vACTIVATEMANAULFEE","type":"boolean"},{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV62networkType","fld":"vNETWORKTYPE","hsh":true,"type":"char"},{"av":"AV45minSig","fld":"vMINSIG","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV66numMembers","fld":"vNUMMEMBERS","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"}]}""");
+         setEventMetadata("'NEXT'","""{"handler":"E133C2","iparms":[{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV29sendCoins","fld":"vSENDCOINS","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV33totalBalance","fld":"vTOTALBALANCE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV12error","fld":"vERROR","type":"char"},{"av":"AV30sendTo","fld":"vSENDTO","type":"char"},{"av":"AV62networkType","fld":"vNETWORKTYPE","hsh":true,"type":"char"},{"av":"AV11description","fld":"vDESCRIPTION","type":"svchar"},{"av":"AV45minSig","fld":"vMINSIG","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"AV66numMembers","fld":"vNUMMEMBERS","pic":"ZZZ9","hsh":true,"type":"int"},{"av":"cmbavUserfee"},{"av":"AV37userFee","fld":"vUSERFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"},{"av":"cmbavExtrapercent"},{"av":"AV95extraPercent","fld":"vEXTRAPERCENT","pic":"ZZ9","type":"int"},{"av":"AV21manaulFee","fld":"vMANAULFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV55virtualSize","fld":"vVIRTUALSIZE","pic":"ZZZZZZZZZ9","type":"int"}]""");
+         setEventMetadata("'NEXT'",""","oparms":[{"av":"chkavSendallcoins.Enabled","ctrl":"vSENDALLCOINS","prop":"Enabled"},{"av":"edtavManaulfee_Enabled","ctrl":"vMANAULFEE","prop":"Enabled"},{"av":"AV12error","fld":"vERROR","type":"char"},{"ctrl":"CHOOSECOINS","prop":"Visible"},{"av":"edtavSendcoins_Enabled","ctrl":"vSENDCOINS","prop":"Enabled"},{"av":"edtavSendto_Enabled","ctrl":"vSENDTO","prop":"Enabled"},{"av":"edtavDescription_Enabled","ctrl":"vDESCRIPTION","prop":"Enabled"},{"ctrl":"NEXT","prop":"Visible"},{"ctrl":"SENDCOINS","prop":"Visible"},{"av":"edtavManaulfee_Visible","ctrl":"vMANAULFEE","prop":"Visible"},{"av":"AV55virtualSize","fld":"vVIRTUALSIZE","pic":"ZZZZZZZZZ9","type":"int"},{"av":"cmbavUserfee"},{"av":"AV37userFee","fld":"vUSERFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"chkavActivatemanaulfee.Visible","ctrl":"vACTIVATEMANAULFEE","prop":"Visible"},{"av":"cmbavExtrapercent"},{"av":"AV95extraPercent","fld":"vEXTRAPERCENT","pic":"ZZ9","type":"int"},{"av":"divFeeoptionstable_Visible","ctrl":"FEEOPTIONSTABLE","prop":"Visible"},{"av":"AV94extraFee","fld":"vEXTRAFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"lblTbextrafeeamount_Caption","ctrl":"TBEXTRAFEEAMOUNT","prop":"Caption"}]}""");
+         setEventMetadata("'SEND COINS'","""{"handler":"E143C2","iparms":[{"av":"AV21manaulFee","fld":"vMANAULFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV12error","fld":"vERROR","type":"char"},{"av":"AV63pendingSpendId","fld":"vPENDINGSPENDID","hsh":true,"type":"guid"},{"av":"AV69amIgroupOwner","fld":"vAMIGROUPOWNER","hsh":true,"type":"boolean"},{"av":"AV71isLastSigner","fld":"vISLASTSIGNER","hsh":true,"type":"boolean"},{"av":"cmbavExtrapercent"},{"av":"AV95extraPercent","fld":"vEXTRAPERCENT","pic":"ZZ9","type":"int"},{"av":"AV29sendCoins","fld":"vSENDCOINS","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV94extraFee","fld":"vEXTRAFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV89selectedCount","fld":"vSELECTEDCOUNT","pic":"ZZZZZZZZZ9","type":"int"},{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV33totalBalance","fld":"vTOTALBALANCE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"cmbavFinalpercent"},{"av":"AV65finalPercent","fld":"vFINALPERCENT","pic":"ZZZ9","type":"int"},{"av":"AV30sendTo","fld":"vSENDTO","type":"char"},{"av":"AV11description","fld":"vDESCRIPTION","type":"svchar"},{"av":"AV55virtualSize","fld":"vVIRTUALSIZE","pic":"ZZZZZZZZZ9","type":"int"}]""");
+         setEventMetadata("'SEND COINS'",""","oparms":[{"av":"AV84percentages","fld":"vPERCENTAGES","type":"svchar"},{"av":"AV68percentToSend","fld":"vPERCENTTOSEND","pic":"ZZZ9","type":"int"},{"av":"AV12error","fld":"vERROR","type":"char"},{"av":"AV94extraFee","fld":"vEXTRAFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"lblTbextrafeeamount_Caption","ctrl":"TBEXTRAFEEAMOUNT","prop":"Caption"}]}""");
          setEventMetadata("'CHOOSE COINS'","""{"handler":"E113C1","iparms":[]}""");
          setEventMetadata("'CANCEL'","""{"handler":"E153C2","iparms":[]}""");
          setEventMetadata("GX.EXTENSIONS.WEB.POPUP.ONPOPUPCLOSED","""{"handler":"E163C2","iparms":[{"av":"AV25PopupName","fld":"vPOPUPNAME","type":"char"},{"av":"AV28sendAllCoins","fld":"vSENDALLCOINS","type":"boolean"},{"av":"AV29sendCoins","fld":"vSENDCOINS","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV30sendTo","fld":"vSENDTO","type":"char"},{"av":"AV11description","fld":"vDESCRIPTION","type":"svchar"},{"av":"AV21manaulFee","fld":"vMANAULFEE","pic":"ZZZZZZ9.99999999","type":"decimal"},{"av":"AV84percentages","fld":"vPERCENTAGES","type":"svchar"},{"av":"AV68percentToSend","fld":"vPERCENTTOSEND","pic":"ZZZ9","type":"int"}]""");
@@ -2118,6 +1829,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV30sendTo = "";
          AV11description = "";
          lblTbextrafees_Jsonclick = "";
+         lblTbextrafeeamount_Jsonclick = "";
          lblTbfeeoptions_Jsonclick = "";
          bttNext_Jsonclick = "";
          bttSendcoins_Jsonclick = "";
@@ -2131,6 +1843,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV70feeOptionsText = "";
          AV73oneLevel = new GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo_levelsItem(context);
          AV72levelCaption = "";
+         AV97textCaption = "";
          GXt_SdtWalletInfo2 = new GeneXus.Programs.wallet.SdtWalletInfo(context);
          AV91deviceName = "";
          AV60errorTitle = "";
@@ -2154,15 +1867,17 @@ namespace GeneXus.Programs.wallet.registered {
       private short AV68percentToSend ;
       private short wbEnd ;
       private short wbStart ;
+      private short AV95extraPercent ;
       private short AV65finalPercent ;
       private short nDonePA ;
       private short gxcookieaux ;
-      private short AV67percentCount ;
+      private short AV92levelCount ;
       private short AV87maxPercent ;
       private short AV5strFound ;
       private short AV46numInputs ;
       private short AV48numOutputs ;
       private short GXt_int6 ;
+      private short AV93onePercent ;
       private short nGXWrapped ;
       private int edtavTotalbalance_Visible ;
       private int edtavTotalbalance_Enabled ;
@@ -2177,13 +1892,15 @@ namespace GeneXus.Programs.wallet.registered {
       private int lblTbfeeoptions_Visible ;
       private int bttNext_Visible ;
       private int bttSendcoins_Visible ;
-      private int AV92GXV1 ;
+      private int AV98GXV1 ;
       private int idxLst ;
-      private long AV89selectedCount ;
       private long AV55virtualSize ;
+      private long AV89selectedCount ;
       private long AV40economicalBlocks ;
       private long AV52standarBlocks ;
       private long AV43fastestBlocks ;
+      private decimal AV94extraFee ;
+      private decimal AV96floorFee ;
       private decimal AV33totalBalance ;
       private decimal AV29sendCoins ;
       private decimal AV37userFee ;
@@ -2232,16 +1949,11 @@ namespace GeneXus.Programs.wallet.registered {
       private string divFeeoptionstable_Internalname ;
       private string lblTbextrafees_Internalname ;
       private string lblTbextrafees_Jsonclick ;
-      private string chkavPct10_Internalname ;
-      private string chkavPct20_Internalname ;
-      private string chkavPct30_Internalname ;
-      private string chkavPct40_Internalname ;
-      private string chkavPct50_Internalname ;
-      private string chkavPct60_Internalname ;
-      private string chkavPct70_Internalname ;
-      private string chkavPct80_Internalname ;
-      private string chkavPct90_Internalname ;
-      private string chkavPct100_Internalname ;
+      private string cmbavExtrapercent_Internalname ;
+      private string cmbavExtrapercent_Jsonclick ;
+      private string lblTbextrafeeamount_Internalname ;
+      private string lblTbextrafeeamount_Caption ;
+      private string lblTbextrafeeamount_Jsonclick ;
       private string lblTbfeeoptions_Internalname ;
       private string lblTbfeeoptions_Caption ;
       private string lblTbfeeoptions_Jsonclick ;
@@ -2269,16 +1981,6 @@ namespace GeneXus.Programs.wallet.registered {
       private bool wbLoad ;
       private bool AV28sendAllCoins ;
       private bool AV6activateManaulFee ;
-      private bool AV74pct10 ;
-      private bool AV76pct20 ;
-      private bool AV77pct30 ;
-      private bool AV78pct40 ;
-      private bool AV79pct50 ;
-      private bool AV80pct60 ;
-      private bool AV81pct70 ;
-      private bool AV82pct80 ;
-      private bool AV83pct90 ;
-      private bool AV75pct100 ;
       private bool Rfr0gs ;
       private bool wbErr ;
       private bool gxdyncontrolsrefreshing ;
@@ -2290,6 +1992,7 @@ namespace GeneXus.Programs.wallet.registered {
       private string AV11description ;
       private string AV70feeOptionsText ;
       private string AV72levelCaption ;
+      private string AV97textCaption ;
       private string AV91deviceName ;
       private Guid AV63pendingSpendId ;
       private IGxSession AV39websession ;
@@ -2298,16 +2001,7 @@ namespace GeneXus.Programs.wallet.registered {
       private GXCheckbox chkavSendallcoins ;
       private GXCombobox cmbavUserfee ;
       private GXCheckbox chkavActivatemanaulfee ;
-      private GXCheckbox chkavPct10 ;
-      private GXCheckbox chkavPct20 ;
-      private GXCheckbox chkavPct30 ;
-      private GXCheckbox chkavPct40 ;
-      private GXCheckbox chkavPct50 ;
-      private GXCheckbox chkavPct60 ;
-      private GXCheckbox chkavPct70 ;
-      private GXCheckbox chkavPct80 ;
-      private GXCheckbox chkavPct90 ;
-      private GXCheckbox chkavPct100 ;
+      private GXCombobox cmbavExtrapercent ;
       private GXCombobox cmbavFinalpercent ;
       private GeneXus.Programs.wallet.SdtWalletInfo AV90walletInfo ;
       private GeneXus.Programs.wallet.registered.SdtDelegatedSpendInfo AV85spendInfo ;

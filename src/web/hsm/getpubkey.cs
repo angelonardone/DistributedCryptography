@@ -39,34 +39,41 @@ namespace GeneXus.Programs.hsm {
 
       public void execute( short aP0_index ,
                            out string aP1_pubKey ,
-                           out string aP2_error )
+                           out int aP2_generation ,
+                           out string aP3_error )
       {
          this.AV8index = aP0_index;
          this.AV9pubKey = "" ;
+         this.AV13generation = 0 ;
          this.AV11error = "" ;
          initialize();
          ExecuteImpl();
          aP1_pubKey=this.AV9pubKey;
-         aP2_error=this.AV11error;
+         aP2_generation=this.AV13generation;
+         aP3_error=this.AV11error;
       }
 
       public string executeUdp( short aP0_index ,
-                                out string aP1_pubKey )
+                                out string aP1_pubKey ,
+                                out int aP2_generation )
       {
-         execute(aP0_index, out aP1_pubKey, out aP2_error);
+         execute(aP0_index, out aP1_pubKey, out aP2_generation, out aP3_error);
          return AV11error ;
       }
 
       public void executeSubmit( short aP0_index ,
                                  out string aP1_pubKey ,
-                                 out string aP2_error )
+                                 out int aP2_generation ,
+                                 out string aP3_error )
       {
          this.AV8index = aP0_index;
          this.AV9pubKey = "" ;
+         this.AV13generation = 0 ;
          this.AV11error = "" ;
          SubmitImpl();
          aP1_pubKey=this.AV9pubKey;
-         aP2_error=this.AV11error;
+         aP2_generation=this.AV13generation;
+         aP3_error=this.AV11error;
       }
 
       protected override void ExecutePrivate( )
@@ -77,6 +84,7 @@ namespace GeneXus.Programs.hsm {
          new GeneXus.Programs.hsm.getcredentials(context ).execute( out  GXt_char1) ;
          AV12credentials = GXt_char1;
          AV9pubKey = AV10HsmManager.getpublickey(AV12credentials, AV8index);
+         AV13generation = AV10HsmManager.getlastgeneration();
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV9pubKey)) )
          {
             AV11error = AV10HsmManager.getlasterror();
@@ -105,13 +113,15 @@ namespace GeneXus.Programs.hsm {
       }
 
       private short AV8index ;
+      private int AV13generation ;
       private string AV9pubKey ;
       private string AV11error ;
       private string AV12credentials ;
       private string GXt_char1 ;
       private GeneXus.Programs.hsm.SdtHsmManager AV10HsmManager ;
       private string aP1_pubKey ;
-      private string aP2_error ;
+      private int aP2_generation ;
+      private string aP3_error ;
    }
 
 }

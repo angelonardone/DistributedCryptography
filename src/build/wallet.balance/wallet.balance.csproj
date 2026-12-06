@@ -46,11 +46,12 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccdecrypt.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setmasterfingerprint.cs" />
 		<Compile Include = "$(WebDirectory)\receivefromnoster.cs" />
-		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluser.cs" />
+		<Compile Include = "$(WebDirectory)\hsm\starthsm.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcrypto\argon2encryption.cs" />
-		<Compile Include = "$(WebDirectory)\nostr\settnostrconnectionid.cs" />
+		<Compile Include = "$(WebDirectory)\distcrypt\getexternaluser.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setextkey.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\rubykeyinfofromextkey.cs" />
+		<Compile Include = "$(WebDirectory)\nostr\settnostrconnectionid.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\readwallet.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\loginkeytaproot.cs" />
 		<Compile Include = "$(WebDirectory)\nbitcoin\eccenctrypt.cs" />

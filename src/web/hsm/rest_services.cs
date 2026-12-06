@@ -31,6 +31,7 @@ namespace GeneXus.Programs.hsm {
       [Route("getPubKey")]
       public async Task<ActionResult> gxep_getpubkey( [FromQuery(Name="Indexkey")]short AV5indexKey )
       {
+         string AV12generation = "";
          string AV7error = "";
          string AV6publicKey = "";
          try
@@ -46,10 +47,14 @@ namespace GeneXus.Programs.hsm {
             }
             rest worker = new rest(context);
             worker.IsMain = RunAsMain ;
-            worker.gxep_getpubkey(AV5indexKey,out AV6publicKey,out AV7error );
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_getpubkey(AV5indexKey,out AV6publicKey,out gxrAV12generation,out AV7error );
             worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
             rest_getpubkey_ResponseData data = new rest_getpubkey_ResponseData();
             data.publicKey = AV6publicKey;
+            data.generation = AV12generation;
             data.error = AV7error;
             return GetResponse(data) ;
          }
@@ -72,6 +77,59 @@ namespace GeneXus.Programs.hsm {
          return EmptyResult();
       }
 
+      [HttpGet]
+      [Route("getPubKeyOfGeneration")]
+      public async Task<ActionResult> gxep_getpubkeyofgeneration( [FromQuery(Name="Indexkey")]short AV5indexKey ,
+                                                                  [FromQuery(Name="Keygeneration")]string AV13keyGeneration )
+      {
+         string AV12generation = "";
+         string AV7error = "";
+         string AV6publicKey = "";
+         try
+         {
+            permissionPrefix = "";
+            if ( ! IsAuthenticated() )
+            {
+               return Unauthenticated(NoContent()) ;
+            }
+            if ( ! ProcessHeaders("hsm.rest") )
+            {
+               return GetNotModified() ;
+            }
+            rest worker = new rest(context);
+            worker.IsMain = RunAsMain ;
+            int gxrAV13keyGeneration = 0;
+            gxrAV13keyGeneration = (int)(Math.Round(NumberUtil.Val( (string)(AV13keyGeneration), "."), 18, MidpointRounding.ToEven));
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_getpubkeyofgeneration(AV5indexKey,gxrAV13keyGeneration,out AV6publicKey,out gxrAV12generation,out AV7error );
+            worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
+            rest_getpubkeyofgeneration_ResponseData data = new rest_getpubkeyofgeneration_ResponseData();
+            data.publicKey = AV6publicKey;
+            data.generation = AV12generation;
+            data.error = AV7error;
+            return GetResponse(data) ;
+         }
+         catch ( Exception e )
+         {
+            return HandleException(e);
+         }
+         finally
+         {
+            Cleanup();
+         }
+         return NoContent() ;
+      }
+
+      [HttpOptions]
+      [Route("getPubKeyOfGeneration")]
+      public async Task<ActionResult> GetOptionsgetPubKeyOfGeneration( )
+      {
+         Response.Headers.Add("Allow","OPTIONS,HEAD,GET");
+         return EmptyResult();
+      }
+
       [HttpPost]
       [Route("encrypt")]
       public async Task<ActionResult> gxep_encrypt( rest_encrypt_RequestData entity )
@@ -79,6 +137,7 @@ namespace GeneXus.Programs.hsm {
          entity ??= new rest_encrypt_RequestData();
          string AV9message = entity.message;
          short AV5indexKey = entity.indexKey;
+         string AV12generation = "";
          string AV7error = "";
          string AV10encryptedMessage = "";
          try
@@ -94,10 +153,14 @@ namespace GeneXus.Programs.hsm {
             }
             rest worker = new rest(context);
             worker.IsMain = RunAsMain ;
-            worker.gxep_encrypt(AV9message,AV5indexKey,out AV10encryptedMessage,out AV7error );
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_encrypt(AV9message,AV5indexKey,out AV10encryptedMessage,out gxrAV12generation,out AV7error );
             worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
             rest_encrypt_ResponseData data = new rest_encrypt_ResponseData();
             data.encryptedMessage = AV10encryptedMessage;
+            data.generation = AV12generation;
             data.error = AV7error;
             return GetResponse(data) ;
          }
@@ -175,6 +238,7 @@ namespace GeneXus.Programs.hsm {
          entity ??= new rest_decrypt_RequestData();
          string AV10encryptedMessage = entity.encryptedMessage;
          short AV5indexKey = entity.indexKey;
+         string AV12generation = "";
          string AV7error = "";
          string AV9message = "";
          try
@@ -190,10 +254,14 @@ namespace GeneXus.Programs.hsm {
             }
             rest worker = new rest(context);
             worker.IsMain = RunAsMain ;
-            worker.gxep_decrypt(AV10encryptedMessage,AV5indexKey,out AV9message,out AV7error );
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_decrypt(AV10encryptedMessage,AV5indexKey,out AV9message,out gxrAV12generation,out AV7error );
             worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
             rest_decrypt_ResponseData data = new rest_decrypt_ResponseData();
             data.message = AV9message;
+            data.generation = AV12generation;
             data.error = AV7error;
             return GetResponse(data) ;
          }
@@ -217,12 +285,66 @@ namespace GeneXus.Programs.hsm {
       }
 
       [HttpPost]
+      [Route("reencrypt")]
+      public async Task<ActionResult> gxep_reencrypt( rest_reencrypt_RequestData entity )
+      {
+         entity ??= new rest_reencrypt_RequestData();
+         string AV10encryptedMessage = entity.encryptedMessage;
+         short AV5indexKey = entity.indexKey;
+         string AV12generation = "";
+         string AV7error = "";
+         string AV14newEncryptedMessage = "";
+         try
+         {
+            permissionPrefix = "";
+            if ( ! IsAuthenticated() )
+            {
+               return Unauthenticated(NoContent()) ;
+            }
+            if ( ! ProcessHeaders("hsm.rest") )
+            {
+               return GetNotModified() ;
+            }
+            rest worker = new rest(context);
+            worker.IsMain = RunAsMain ;
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_reencrypt(AV10encryptedMessage,AV5indexKey,out AV14newEncryptedMessage,out gxrAV12generation,out AV7error );
+            worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
+            rest_reencrypt_ResponseData data = new rest_reencrypt_ResponseData();
+            data.newEncryptedMessage = AV14newEncryptedMessage;
+            data.generation = AV12generation;
+            data.error = AV7error;
+            return GetResponse(data) ;
+         }
+         catch ( Exception e )
+         {
+            return HandleException(e);
+         }
+         finally
+         {
+            Cleanup();
+         }
+         return NoContent() ;
+      }
+
+      [HttpOptions]
+      [Route("reencrypt")]
+      public async Task<ActionResult> GetOptionsreencrypt( )
+      {
+         Response.Headers.Add("Allow","OPTIONS,HEAD,POST");
+         return EmptyResult();
+      }
+
+      [HttpPost]
       [Route("sign")]
       public async Task<ActionResult> gxep_sign( rest_sign_RequestData entity )
       {
          entity ??= new rest_sign_RequestData();
          string AV9message = entity.message;
          short AV5indexKey = entity.indexKey;
+         string AV12generation = "";
          string AV7error = "";
          string AV11signature = "";
          try
@@ -238,10 +360,14 @@ namespace GeneXus.Programs.hsm {
             }
             rest worker = new rest(context);
             worker.IsMain = RunAsMain ;
-            worker.gxep_sign(AV9message,AV5indexKey,out AV11signature,out AV7error );
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_sign(AV9message,AV5indexKey,out AV11signature,out gxrAV12generation,out AV7error );
             worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
             rest_sign_ResponseData data = new rest_sign_ResponseData();
             data.signature = AV11signature;
+            data.generation = AV12generation;
             data.error = AV7error;
             return GetResponse(data) ;
          }
@@ -271,6 +397,7 @@ namespace GeneXus.Programs.hsm {
          entity ??= new rest_signschnorr_RequestData();
          string AV9message = entity.message;
          short AV5indexKey = entity.indexKey;
+         string AV12generation = "";
          string AV7error = "";
          string AV11signature = "";
          try
@@ -286,10 +413,14 @@ namespace GeneXus.Programs.hsm {
             }
             rest worker = new rest(context);
             worker.IsMain = RunAsMain ;
-            worker.gxep_signschnorr(AV9message,AV5indexKey,out AV11signature,out AV7error );
+            int gxrAV12generation = 0;
+            gxrAV12generation = (int)(Math.Round(NumberUtil.Val( (string)(AV12generation), "."), 18, MidpointRounding.ToEven));
+            worker.gxep_signschnorr(AV9message,AV5indexKey,out AV11signature,out gxrAV12generation,out AV7error );
             worker.cleanup( );
+            AV12generation = StringUtil.LTrim( StringUtil.Str( (decimal)(gxrAV12generation), 7, 0)) ;
             rest_signschnorr_ResponseData data = new rest_signschnorr_ResponseData();
             data.signature = AV11signature;
+            data.generation = AV12generation;
             data.error = AV7error;
             return GetResponse(data) ;
          }
@@ -341,6 +472,98 @@ namespace GeneXus.Programs.hsm {
             {
                _AV6publicKey= value;
             }
+         }
+
+      }
+
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
+         }
+
+      }
+
+      string _AV7error;
+      [JsonPropertyName("error")]
+
+      public string error
+      {
+         get {
+            if ( StringUtil.StrCmp(_AV7error, null) == 0 )
+            {
+               return "" ;
+            }
+            else
+            {
+               return _AV7error ;
+            }
+         }
+
+         set {
+            if ( value == null )
+            {
+               _AV7error = "";
+            }
+            else
+            {
+               _AV7error= value;
+            }
+         }
+
+      }
+
+   }
+
+   public class rest_getpubkeyofgeneration_ResponseData
+   {
+      string _AV6publicKey;
+      [JsonPropertyName("publicKey")]
+
+      public string publicKey
+      {
+         get {
+            if ( StringUtil.StrCmp(_AV6publicKey, null) == 0 )
+            {
+               return "" ;
+            }
+            else
+            {
+               return _AV6publicKey ;
+            }
+         }
+
+         set {
+            if ( value == null )
+            {
+               _AV6publicKey = "";
+            }
+            else
+            {
+               _AV6publicKey= value;
+            }
+         }
+
+      }
+
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
          }
 
       }
@@ -451,6 +674,21 @@ namespace GeneXus.Programs.hsm {
             {
                _AV10encryptedMessage= value;
             }
+         }
+
+      }
+
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
          }
 
       }
@@ -689,6 +927,146 @@ namespace GeneXus.Programs.hsm {
 
       }
 
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
+         }
+
+      }
+
+      string _AV7error;
+      [JsonPropertyName("error")]
+
+      public string error
+      {
+         get {
+            if ( StringUtil.StrCmp(_AV7error, null) == 0 )
+            {
+               return "" ;
+            }
+            else
+            {
+               return _AV7error ;
+            }
+         }
+
+         set {
+            if ( value == null )
+            {
+               _AV7error = "";
+            }
+            else
+            {
+               _AV7error= value;
+            }
+         }
+
+      }
+
+   }
+
+   public class rest_reencrypt_RequestData
+   {
+      string _AV10encryptedMessage;
+      [JsonPropertyName("encryptedMessage")]
+
+      public string encryptedMessage
+      {
+         get {
+            if ( StringUtil.StrCmp(_AV10encryptedMessage, null) == 0 )
+            {
+               return "" ;
+            }
+            else
+            {
+               return _AV10encryptedMessage ;
+            }
+         }
+
+         set {
+            if ( value == null )
+            {
+               _AV10encryptedMessage = "";
+            }
+            else
+            {
+               _AV10encryptedMessage= value;
+            }
+         }
+
+      }
+
+      short _AV5indexKey;
+      [JsonPropertyName("indexKey")]
+
+      public short indexKey
+      {
+         get {
+            return _AV5indexKey ;
+         }
+
+         set {
+            _AV5indexKey= value;
+         }
+
+      }
+
+   }
+
+   public class rest_reencrypt_ResponseData
+   {
+      string _AV14newEncryptedMessage;
+      [JsonPropertyName("newEncryptedMessage")]
+
+      public string newEncryptedMessage
+      {
+         get {
+            if ( StringUtil.StrCmp(_AV14newEncryptedMessage, null) == 0 )
+            {
+               return "" ;
+            }
+            else
+            {
+               return _AV14newEncryptedMessage ;
+            }
+         }
+
+         set {
+            if ( value == null )
+            {
+               _AV14newEncryptedMessage = "";
+            }
+            else
+            {
+               _AV14newEncryptedMessage= value;
+            }
+         }
+
+      }
+
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
+         }
+
+      }
+
       string _AV7error;
       [JsonPropertyName("error")]
 
@@ -799,6 +1177,21 @@ namespace GeneXus.Programs.hsm {
 
       }
 
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
+         }
+
+      }
+
       string _AV7error;
       [JsonPropertyName("error")]
 
@@ -905,6 +1298,21 @@ namespace GeneXus.Programs.hsm {
             {
                _AV11signature= value;
             }
+         }
+
+      }
+
+      string _AV12generation;
+      [JsonPropertyName("generation")]
+
+      public string generation
+      {
+         get {
+            return _AV12generation ;
+         }
+
+         set {
+            _AV12generation= value;
          }
 
       }

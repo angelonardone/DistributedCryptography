@@ -44,14 +44,16 @@ namespace GeneXus.Programs.hsm {
          return returnnewapikey ;
       }
 
-      public bool initialize( string gxTp_extPrivKey ,
+      public bool initialize( string gxTp_hsmRootExtPrivKey ,
                               string gxTp_networkType ,
+                              int gxTp_currentGeneration ,
+                              string gxTp_decryptOnlyGenerations ,
                               string gxTp_apiKey ,
                               bool gxTp_requireHmac )
       {
          bool returninitialize;
          returninitialize = false;
-         returninitialize = (bool)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.Initialize(gxTp_extPrivKey, gxTp_networkType, gxTp_apiKey, gxTp_requireHmac));
+         returninitialize = (bool)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.Initialize(gxTp_hsmRootExtPrivKey, gxTp_networkType, gxTp_currentGeneration, gxTp_decryptOnlyGenerations, gxTp_apiKey, gxTp_requireHmac));
          return returninitialize ;
       }
 
@@ -70,6 +72,22 @@ namespace GeneXus.Programs.hsm {
          returnisactive = false;
          returnisactive = (bool)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.IsActive());
          return returnisactive ;
+      }
+
+      public bool isonruby( )
+      {
+         bool returnisonruby;
+         returnisonruby = false;
+         returnisonruby = (bool)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.IsOnRuby());
+         return returnisonruby ;
+      }
+
+      public string getrubydevice( )
+      {
+         string returngetrubydevice;
+         returngetrubydevice = "";
+         returngetrubydevice = (string)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.GetRubyDevice());
+         return returngetrubydevice ;
       }
 
       public bool isrunningwithapikey( string gxTp_apiKey )
@@ -137,6 +155,70 @@ namespace GeneXus.Programs.hsm {
          returndecrypt = "";
          returndecrypt = (string)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.Decrypt(gxTp_credentials, gxTp_cipher, gxTp_index));
          return returndecrypt ;
+      }
+
+      public int getcurrentgeneration( )
+      {
+         int returngetcurrentgeneration;
+         returngetcurrentgeneration = 0;
+         returngetcurrentgeneration = (int)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.GetCurrentGeneration());
+         return returngetcurrentgeneration ;
+      }
+
+      public string getloadedgenerations( )
+      {
+         string returngetloadedgenerations;
+         returngetloadedgenerations = "";
+         returngetloadedgenerations = (string)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.GetLoadedGenerations());
+         return returngetloadedgenerations ;
+      }
+
+      public bool finishgeneration( int gxTp_generation )
+      {
+         bool returnfinishgeneration;
+         returnfinishgeneration = false;
+         returnfinishgeneration = (bool)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.FinishGeneration(gxTp_generation));
+         return returnfinishgeneration ;
+      }
+
+      public int findgeneration( string gxTp_hsmRootExtPrivKey ,
+                                 string gxTp_networkType ,
+                                 int gxTp_index ,
+                                 string gxTp_pubKey ,
+                                 int gxTp_maxGeneration )
+      {
+         int returnfindgeneration;
+         returnfindgeneration = 0;
+         returnfindgeneration = (int)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.FindGeneration(gxTp_hsmRootExtPrivKey, gxTp_networkType, gxTp_index, gxTp_pubKey, gxTp_maxGeneration));
+         return returnfindgeneration ;
+      }
+
+      public int getlastgeneration( )
+      {
+         int returngetlastgeneration;
+         returngetlastgeneration = 0;
+         returngetlastgeneration = (int)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.GetLastGeneration());
+         return returngetlastgeneration ;
+      }
+
+      public string getpublickeyofgeneration( string gxTp_credentials ,
+                                              int gxTp_index ,
+                                              int gxTp_generation )
+      {
+         string returngetpublickeyofgeneration;
+         returngetpublickeyofgeneration = "";
+         returngetpublickeyofgeneration = (string)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.GetPublicKeyOfGeneration(gxTp_credentials, gxTp_index, gxTp_generation));
+         return returngetpublickeyofgeneration ;
+      }
+
+      public string reencrypt( string gxTp_credentials ,
+                               string gxTp_cipher ,
+                               int gxTp_index )
+      {
+         string returnreencrypt;
+         returnreencrypt = "";
+         returnreencrypt = (string)(DistricutedCryptographyLib.DistricutedCryptographyLib.HsmManager.Reencrypt(gxTp_credentials, gxTp_cipher, gxTp_index));
+         return returnreencrypt ;
       }
 
       public void clear( )

@@ -402,6 +402,26 @@ namespace GeneXus.Programs.wallet {
             GxWebStd.gx_button_ctrl( context, bttEnter_Internalname, "", "Confirm", bttEnter_Jsonclick, 5, "Confirm", "", StyleString, ClassString, 1, 1, "standard", "'"+""+"'"+",false,"+"'"+"EENTER."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/EnterPassword.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 22,'',false,'',0)\"";
+            ClassString = "Button";
+            StyleString = "";
+            GxWebStd.gx_button_ctrl( context, bttStartrubyhsm_Internalname, "", "Start the HSM on Ruby", bttStartrubyhsm_Jsonclick, 5, "Start the HSM on Ruby", "", StyleString, ClassString, bttStartrubyhsm_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"E\\'START THE HSM ON RUBY\\'."+"'", TempTags, "", context.GetButtonType( ), "HLP_Wallet/EnterPassword.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "row", "start", "top", "", "", "div");
+            /* Div Control */
+            GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
+            TempTags = "  onfocus=\"gx.evt.onfocus(this, 25,'',false,'',0)\"";
+            ClassString = "Button";
+            StyleString = "";
+            GxWebStd.gx_button_ctrl( context, bttReplaceruby_Internalname, "", "Replace Ruby (lost or broken Ruby)", bttReplaceruby_Jsonclick, 7, "Replace Ruby (lost or broken Ruby)", "", StyleString, ClassString, bttReplaceruby_Visible, 1, "standard", "'"+""+"'"+",false,"+"'"+"e110j1_client"+"'", TempTags, "", 2, "HLP_Wallet/EnterPassword.htm");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
+            GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
          }
@@ -469,7 +489,14 @@ namespace GeneXus.Programs.wallet {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: Start */
-                              E110J2 ();
+                              E120J2 ();
+                           }
+                           else if ( StringUtil.StrCmp(sEvt, "'START THE HSM ON RUBY'") == 0 )
+                           {
+                              context.wbHandled = 1;
+                              dynload_actions( ) ;
+                              /* Execute user event: 'Start the HSM on Ruby' */
+                              E130J2 ();
                            }
                            else if ( StringUtil.StrCmp(sEvt, "ENTER") == 0 )
                            {
@@ -480,7 +507,7 @@ namespace GeneXus.Programs.wallet {
                                  if ( ! Rfr0gs )
                                  {
                                     /* Execute user event: Enter */
-                                    E120J2 ();
+                                    E140J2 ();
                                  }
                                  dynload_actions( ) ;
                               }
@@ -490,7 +517,7 @@ namespace GeneXus.Programs.wallet {
                               context.wbHandled = 1;
                               dynload_actions( ) ;
                               /* Execute user event: Load */
-                              E130J2 ();
+                              E150J2 ();
                               /* No code required for Cancel button. It is implemented as the Reset button. */
                            }
                            else if ( StringUtil.StrCmp(sEvt, "LSCR") == 0 )
@@ -605,7 +632,7 @@ namespace GeneXus.Programs.wallet {
          if ( ! context.WillRedirect( ) && ( context.nUserReturn != 1 ) )
          {
             /* Execute user event: Load */
-            E130J2 ();
+            E150J2 ();
             WB0J0( ) ;
          }
       }
@@ -626,13 +653,14 @@ namespace GeneXus.Programs.wallet {
          /* Execute Start event if defined. */
          context.wbGlbDoneStart = 0;
          /* Execute user event: Start */
-         E110J2 ();
+         E120J2 ();
          context.wbGlbDoneStart = 1;
          /* After Start, stand alone formulas. */
          if ( StringUtil.StrCmp(context.GetRequestMethod( ), "POST") == 0 )
          {
             /* Read saved SDTs. */
             /* Read saved values. */
+            AV6walletName = cgiGet( "vWALLETNAME");
             /* Read variables values. */
             AV5password = cgiGet( edtavPassword_Internalname);
             AssignAttri("", false, "AV5password", AV5password);
@@ -651,11 +679,11 @@ namespace GeneXus.Programs.wallet {
       protected void GXStart( )
       {
          /* Execute user event: Start */
-         E110J2 ();
+         E120J2 ();
          if (returnInSub) return;
       }
 
-      protected void E110J2( )
+      protected void E120J2( )
       {
          /* Start Routine */
          returnInSub = false;
@@ -667,10 +695,22 @@ namespace GeneXus.Programs.wallet {
          AssignProp("", false, edtavCode_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(edtavCode_Visible), 5, 0), true);
          lblRubyhint_Visible = 0;
          AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
+         bttReplaceruby_Visible = 0;
+         AssignProp("", false, bttReplaceruby_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttReplaceruby_Visible), 5, 0), true);
+         bttStartrubyhsm_Visible = 0;
+         AssignProp("", false, bttStartrubyhsm_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttStartrubyhsm_Visible), 5, 0), true);
          if ( StringUtil.StrCmp(AV10walletInfo.gxTpr_Keystorage, "Ruby") == 0 )
          {
             lblRubyhint_Visible = 1;
             AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
+            GXt_boolean2 = false;
+            new GeneXus.Programs.wallet.islocalrequest(context ).execute( out  GXt_boolean2) ;
+            bttReplaceruby_Visible = (GXt_boolean2 ? 1 : 0);
+            AssignProp("", false, bttReplaceruby_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttReplaceruby_Visible), 5, 0), true);
+            GXt_boolean2 = false;
+            new GeneXus.Programs.wallet.islocalrequest(context ).execute( out  GXt_boolean2) ;
+            bttStartrubyhsm_Visible = (GXt_boolean2 ? 1 : 0);
+            AssignProp("", false, bttStartrubyhsm_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttStartrubyhsm_Visible), 5, 0), true);
          }
          if ( StringUtil.StrCmp(AV10walletInfo.gxTpr_Keystorage, "Jade") == 0 )
          {
@@ -688,14 +728,43 @@ namespace GeneXus.Programs.wallet {
          }
       }
 
+      protected void E130J2( )
+      {
+         /* 'Start the HSM on Ruby' Routine */
+         returnInSub = false;
+         AV11error = "";
+         AV12message = "";
+         new GeneXus.Programs.wallet.startrubyhsm(context ).execute(  AV6walletName,  AV5password,  AV9code, out  AV11error, out  AV12message) ;
+         AV5password = "";
+         AssignAttri("", false, "AV5password", AV5password);
+         AV9code = "";
+         AssignAttri("", false, "AV9code", AV9code);
+         AV7webSession.Destroy();
+         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11error)) )
+         {
+            lblRubyhint_Caption = AV12message;
+            AssignProp("", false, lblRubyhint_Internalname, "Caption", lblRubyhint_Caption, true);
+            this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"success",(string)"HSM on Ruby",(string)AV12message}, true);
+         }
+         else
+         {
+            lblRubyhint_Caption = AV11error;
+            AssignProp("", false, lblRubyhint_Internalname, "Caption", lblRubyhint_Caption, true);
+            this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"error",(string)"The HSM did not start",(string)AV11error}, true);
+         }
+         lblRubyhint_Visible = 1;
+         AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
+         /*  Sending Event outputs  */
+      }
+
       public void GXEnter( )
       {
          /* Execute user event: Enter */
-         E120J2 ();
+         E140J2 ();
          if (returnInSub) return;
       }
 
-      protected void E120J2( )
+      protected void E140J2( )
       {
          /* Enter Routine */
          returnInSub = false;
@@ -713,7 +782,7 @@ namespace GeneXus.Programs.wallet {
       {
       }
 
-      protected void E130J2( )
+      protected void E150J2( )
       {
          /* Load Routine */
          returnInSub = false;
@@ -761,7 +830,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202611309203649", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261269251493", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -777,7 +846,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/enterpassword.js", "?202611309203649", false, true, false);
+         context.AddJavascriptSource("wallet/enterpassword.js", "?20261269251493", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -792,6 +861,8 @@ namespace GeneXus.Programs.wallet {
          edtavCode_Internalname = "vCODE";
          lblRubyhint_Internalname = "RUBYHINT";
          bttEnter_Internalname = "ENTER";
+         bttStartrubyhsm_Internalname = "STARTRUBYHSM";
+         bttReplaceruby_Internalname = "REPLACERUBY";
          divMaintable_Internalname = "MAINTABLE";
          Form.Internalname = "FORM";
       }
@@ -804,6 +875,8 @@ namespace GeneXus.Programs.wallet {
             disableJsOutput();
          }
          init_default_properties( ) ;
+         bttReplaceruby_Visible = 1;
+         bttStartrubyhsm_Visible = 1;
          lblRubyhint_Caption = "This wallet uses Ruby: after Enter, type the PIN on Ruby (connected by USB) and wait until the wallet opens.";
          lblRubyhint_Visible = 1;
          edtavCode_Jsonclick = "";
@@ -830,7 +903,10 @@ namespace GeneXus.Programs.wallet {
       public override void InitializeDynEvents( )
       {
          setEventMetadata("REFRESH","""{"handler":"Refresh","iparms":[{"av":"AV6walletName","fld":"vWALLETNAME","hsh":true,"type":"char"}]}""");
-         setEventMetadata("ENTER","""{"handler":"E120J2","iparms":[{"av":"AV5password","fld":"vPASSWORD","type":"char"},{"av":"AV9code","fld":"vCODE","type":"char"},{"av":"AV6walletName","fld":"vWALLETNAME","hsh":true,"type":"char"}]}""");
+         setEventMetadata("'START THE HSM ON RUBY'","""{"handler":"E130J2","iparms":[{"av":"AV6walletName","fld":"vWALLETNAME","hsh":true,"type":"char"},{"av":"AV5password","fld":"vPASSWORD","type":"char"},{"av":"AV9code","fld":"vCODE","type":"char"}]""");
+         setEventMetadata("'START THE HSM ON RUBY'",""","oparms":[{"av":"AV5password","fld":"vPASSWORD","type":"char"},{"av":"AV9code","fld":"vCODE","type":"char"},{"av":"lblRubyhint_Caption","ctrl":"RUBYHINT","prop":"Caption"},{"av":"lblRubyhint_Visible","ctrl":"RUBYHINT","prop":"Visible"}]}""");
+         setEventMetadata("'REPLACE RUBY'","""{"handler":"E110J1","iparms":[{"av":"AV6walletName","fld":"vWALLETNAME","hsh":true,"type":"char"}]}""");
+         setEventMetadata("ENTER","""{"handler":"E140J2","iparms":[{"av":"AV5password","fld":"vPASSWORD","type":"char"},{"av":"AV9code","fld":"vCODE","type":"char"},{"av":"AV6walletName","fld":"vWALLETNAME","hsh":true,"type":"char"}]}""");
          return  ;
       }
 
@@ -862,12 +938,16 @@ namespace GeneXus.Programs.wallet {
          ClassString = "";
          StyleString = "";
          bttEnter_Jsonclick = "";
+         bttStartrubyhsm_Jsonclick = "";
+         bttReplaceruby_Jsonclick = "";
          sEvt = "";
          EvtGridId = "";
          EvtRowId = "";
          sEvtType = "";
          AV7webSession = context.GetSession();
          AV10walletInfo = new GeneXus.Programs.wallet.SdtWalletInfo(context);
+         AV11error = "";
+         AV12message = "";
          GXt_SdtWalletInfo1 = new GeneXus.Programs.wallet.SdtWalletInfo(context);
          BackMsgLst = new msglist();
          LclMsgLst = new msglist();
@@ -886,6 +966,8 @@ namespace GeneXus.Programs.wallet {
       private int edtavCode_Visible ;
       private int edtavCode_Enabled ;
       private int lblRubyhint_Visible ;
+      private int bttStartrubyhsm_Visible ;
+      private int bttReplaceruby_Visible ;
       private int idxLst ;
       private string AV6walletName ;
       private string wcpOAV6walletName ;
@@ -912,6 +994,10 @@ namespace GeneXus.Programs.wallet {
       private string StyleString ;
       private string bttEnter_Internalname ;
       private string bttEnter_Jsonclick ;
+      private string bttStartrubyhsm_Internalname ;
+      private string bttStartrubyhsm_Jsonclick ;
+      private string bttReplaceruby_Internalname ;
+      private string bttReplaceruby_Jsonclick ;
       private string sEvt ;
       private string EvtGridId ;
       private string EvtRowId ;
@@ -923,6 +1009,9 @@ namespace GeneXus.Programs.wallet {
       private bool wbErr ;
       private bool gxdyncontrolsrefreshing ;
       private bool returnInSub ;
+      private bool GXt_boolean2 ;
+      private string AV11error ;
+      private string AV12message ;
       private IGxSession AV7webSession ;
       private GXWebForm Form ;
       private IGxDataStore dsDefault ;

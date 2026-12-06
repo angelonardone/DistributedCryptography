@@ -40,38 +40,45 @@ namespace GeneXus.Programs.hsm {
       public void execute( string aP0_message ,
                            short aP1_index ,
                            out string aP2_signature ,
-                           out string aP3_error )
+                           out int aP3_generation ,
+                           out string aP4_error )
       {
          this.AV12message = aP0_message;
          this.AV10index = aP1_index;
          this.AV14signature = "" ;
+         this.AV16generation = 0 ;
          this.AV8error = "" ;
          initialize();
          ExecuteImpl();
          aP2_signature=this.AV14signature;
-         aP3_error=this.AV8error;
+         aP3_generation=this.AV16generation;
+         aP4_error=this.AV8error;
       }
 
       public string executeUdp( string aP0_message ,
                                 short aP1_index ,
-                                out string aP2_signature )
+                                out string aP2_signature ,
+                                out int aP3_generation )
       {
-         execute(aP0_message, aP1_index, out aP2_signature, out aP3_error);
+         execute(aP0_message, aP1_index, out aP2_signature, out aP3_generation, out aP4_error);
          return AV8error ;
       }
 
       public void executeSubmit( string aP0_message ,
                                  short aP1_index ,
                                  out string aP2_signature ,
-                                 out string aP3_error )
+                                 out int aP3_generation ,
+                                 out string aP4_error )
       {
          this.AV12message = aP0_message;
          this.AV10index = aP1_index;
          this.AV14signature = "" ;
+         this.AV16generation = 0 ;
          this.AV8error = "" ;
          SubmitImpl();
          aP2_signature=this.AV14signature;
-         aP3_error=this.AV8error;
+         aP3_generation=this.AV16generation;
+         aP4_error=this.AV8error;
       }
 
       protected override void ExecutePrivate( )
@@ -82,6 +89,7 @@ namespace GeneXus.Programs.hsm {
          new GeneXus.Programs.hsm.getcredentials(context ).execute( out  GXt_char1) ;
          AV15credentials = GXt_char1;
          AV14signature = AV9HsmManager.sign(AV15credentials, AV12message, AV10index);
+         AV16generation = AV9HsmManager.getlastgeneration();
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV14signature)) )
          {
             AV8error = AV9HsmManager.getlasterror();
@@ -110,6 +118,7 @@ namespace GeneXus.Programs.hsm {
       }
 
       private short AV10index ;
+      private int AV16generation ;
       private string AV14signature ;
       private string AV8error ;
       private string AV15credentials ;
@@ -117,7 +126,8 @@ namespace GeneXus.Programs.hsm {
       private string AV12message ;
       private GeneXus.Programs.hsm.SdtHsmManager AV9HsmManager ;
       private string aP2_signature ;
-      private string aP3_error ;
+      private int aP3_generation ;
+      private string aP4_error ;
    }
 
 }

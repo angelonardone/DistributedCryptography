@@ -40,38 +40,45 @@ namespace GeneXus.Programs.hsm {
       public void execute( string aP0_message ,
                            short aP1_index ,
                            out string aP2_encryptedMessage ,
-                           out string aP3_error )
+                           out int aP3_generation ,
+                           out string aP4_error )
       {
          this.AV12message = aP0_message;
          this.AV8index = aP1_index;
          this.AV13encryptedMessage = "" ;
+         this.AV15generation = 0 ;
          this.AV11error = "" ;
          initialize();
          ExecuteImpl();
          aP2_encryptedMessage=this.AV13encryptedMessage;
-         aP3_error=this.AV11error;
+         aP3_generation=this.AV15generation;
+         aP4_error=this.AV11error;
       }
 
       public string executeUdp( string aP0_message ,
                                 short aP1_index ,
-                                out string aP2_encryptedMessage )
+                                out string aP2_encryptedMessage ,
+                                out int aP3_generation )
       {
-         execute(aP0_message, aP1_index, out aP2_encryptedMessage, out aP3_error);
+         execute(aP0_message, aP1_index, out aP2_encryptedMessage, out aP3_generation, out aP4_error);
          return AV11error ;
       }
 
       public void executeSubmit( string aP0_message ,
                                  short aP1_index ,
                                  out string aP2_encryptedMessage ,
-                                 out string aP3_error )
+                                 out int aP3_generation ,
+                                 out string aP4_error )
       {
          this.AV12message = aP0_message;
          this.AV8index = aP1_index;
          this.AV13encryptedMessage = "" ;
+         this.AV15generation = 0 ;
          this.AV11error = "" ;
          SubmitImpl();
          aP2_encryptedMessage=this.AV13encryptedMessage;
-         aP3_error=this.AV11error;
+         aP3_generation=this.AV15generation;
+         aP4_error=this.AV11error;
       }
 
       protected override void ExecutePrivate( )
@@ -82,6 +89,7 @@ namespace GeneXus.Programs.hsm {
          new GeneXus.Programs.hsm.getcredentials(context ).execute( out  GXt_char1) ;
          AV14credentials = GXt_char1;
          AV13encryptedMessage = AV10HsmManager.encrypt(AV14credentials, AV12message, AV8index);
+         AV15generation = AV10HsmManager.getlastgeneration();
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV13encryptedMessage)) )
          {
             AV11error = AV10HsmManager.getlasterror();
@@ -110,6 +118,7 @@ namespace GeneXus.Programs.hsm {
       }
 
       private short AV8index ;
+      private int AV15generation ;
       private string AV11error ;
       private string AV14credentials ;
       private string GXt_char1 ;
@@ -117,7 +126,8 @@ namespace GeneXus.Programs.hsm {
       private string AV13encryptedMessage ;
       private GeneXus.Programs.hsm.SdtHsmManager AV10HsmManager ;
       private string aP2_encryptedMessage ;
-      private string aP3_error ;
+      private int aP3_generation ;
+      private string aP4_error ;
    }
 
 }

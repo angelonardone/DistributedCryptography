@@ -18,20 +18,29 @@ info:
 
         ```
         DC-HSM-HMAC-SHA256
-        <operation>            getPubKey | encrypt | encryptToPubKey | decrypt | sign | SignSchnorr
+        <operation>            getPubKey | getPubKeyOfGeneration | encrypt | encryptToPubKey | decrypt | reencrypt | sign | SignSchnorr
         <X-HSM-Timestamp>
         <X-HSM-Nonce>
         hex(SHA-256(UTF-8 of the 1st parameter))
         hex(SHA-256(UTF-8 of the 2nd parameter))
         ```
 
-        Parameters, in this order: getPubKey `indexKey`; encrypt `message, indexKey`; encryptToPubKey
-        `message, publicKey`; decrypt `encryptedMessage, indexKey`; sign and SignSchnorr `message, indexKey`.
-        `indexKey` is written in decimal (`0`, `7`); always send it. Hex is lowercase.
+        Parameters, in this order: getPubKey `indexKey`; getPubKeyOfGeneration `indexKey, keyGeneration`;
+        encrypt `message, indexKey`; encryptToPubKey `message, publicKey`; decrypt and reencrypt
+        `encryptedMessage, indexKey`; sign and SignSchnorr `message, indexKey`.
+        `indexKey` and `keyGeneration` are written in decimal (`0`, `7`); always send them. Hex is lowercase.
 
     A request without a valid API key answers HTTP 200 with `"error": "Unauthorized"` and no result.
     `"error": "HSM not active"` means the HSM is not running: open the wallet once after turning it on.
-  version: "2"
+
+    **Key generations.** The HSM key of `indexKey` is `.../6000'/<generation>'/<indexKey>'`. When the wallet owner
+    rotates the HSM keys (only on the HSM page of the wallet, never by this API), a new generation becomes the current
+    one: `getPubKey`, `encrypt`, `sign` and `SignSchnorr` use it. The old generations only decrypt (`decrypt`,
+    `reencrypt`) until the owner finishes their rotation; after that, nothing encrypted to them can be decrypted.
+    Every answer says the `generation` it used (0 when no HSM key was used). After a rotation, fetch the public keys
+    again, move your stored data to the new generation with `reencrypt`, and keep with every signature the public key
+    that made it: after Finish, the HSM no longer gives the public keys of that generation.
+  version: "3"
 servers:
   - url: http://localhost:5000/HSM/rest
 security:
@@ -60,6 +69,36 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/getPubKeyOutput"
+        404:
+          description: "Not found"
+
+  /getPubKeyOfGeneration:
+    get:
+      tags:
+        - hsm-rest
+      operationId: "HSM.rest.getPubKeyOfGeneration"
+      summary: "Public key of the HSM key indexKey in a given generation (0 = the current one), to verify old signatures"
+      parameters:
+        - name: "indexKey"
+          in: query
+          required: false
+          schema:
+            type: "integer"
+            format: "int32"
+        - name: "keyGeneration"
+          in: query
+          required: false
+          description: "A generation the HSM still has (current, or rotated and not finished); 0 = the current one"
+          schema:
+            type: "integer"
+            format: "int32"
+      responses:
+        200:
+          description: "The public key (compressed, hex), or an error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/getPubKeyOfGenerationOutput"
         404:
           description: "Not found"
 
@@ -126,6 +165,28 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/decryptOutput"
+        404:
+          description: "Not found"
+
+  /reencrypt:
+    post:
+      tags:
+        - hsm-rest
+      operationId: "HSM.rest.reencrypt"
+      summary: "Decrypt with whichever generation opens the message and encrypt it again to the current generation"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/reencryptInput"
+      responses:
+        200:
+          description: "The message encrypted to the current generation, or an error"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/reencryptOutput"
         404:
           description: "Not found"
 
@@ -199,6 +260,10 @@ components:
       properties:
         publicKey:
           type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
         error:
           type: "string"
           description: "Empty when it worked; Unauthorized; HSM not active"
@@ -213,6 +278,10 @@ components:
       properties:
         encryptedMessage:
           type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
         error:
           type: "string"
     encryptToPubKeyInput:
@@ -238,6 +307,37 @@ components:
       properties:
         message:
           type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
+    reencryptInput:
+      properties:
+        encryptedMessage:
+          type: "string"
+        indexKey:
+          type: "integer"
+          format: "int32"
+    reencryptOutput:
+      properties:
+        newEncryptedMessage:
+          type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
+        error:
+          type: "string"
+    getPubKeyOfGenerationOutput:
+      properties:
+        publicKey:
+          type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
+        error:
+          type: "string"
         error:
           type: "string"
     signInput:
@@ -251,6 +351,10 @@ components:
       properties:
         signature:
           type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
         error:
           type: "string"
     SignSchnorrInput:
@@ -264,5 +368,9 @@ components:
       properties:
         signature:
           type: "string"
+        generation:
+          type: "integer"
+          format: "int32"
+          description: "The key generation used (0 when no HSM key was used, or after an error)"
         error:
           type: "string"
