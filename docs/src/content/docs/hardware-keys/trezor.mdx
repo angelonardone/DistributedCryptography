@@ -30,6 +30,18 @@ Trezor wallets are in the application since version 1.010. They were tested with
   can use it at the same time.
 - A USB cable between the Trezor and the computer.
 
+:::note[Trezor Suite runs the Bridge: uninstall the old Trezor Bridge]
+Since the next release the application finds the Trezor through the Bridge that **Trezor Suite** runs while it is
+open. Up to version 1.020 it found the Trezor only through the separate program **Trezor Bridge**, which Trezor has
+deprecated: with only a current Trezor Suite installed, version 1.020 does not find the Trezor.
+
+If the old Trezor Bridge is still installed, Trezor Suite says it is deprecated, and both programs compete for the
+Trezor. Uninstall it, as [Trezor explains](https://trezor.io/guides/trezor-suite/deprecation-and-removal-of-standalone-trezor-bridge):
+
+- **Windows:** Settings → Apps → *Trezor Bridge* → Uninstall.
+- **macOS:** Finder → Applications → Utilities → *TREZOR Bridge*, run the uninstaller.
+:::
+
 | Model | |
 |---|---|
 | Model T, Safe 3, Safe 5 | supported |
