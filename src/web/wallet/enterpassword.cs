@@ -721,7 +721,7 @@ namespace GeneXus.Programs.wallet {
          }
          if ( StringUtil.StrCmp(AV10walletInfo.gxTpr_Keystorage, "Trezor") == 0 )
          {
-            lblRubyhint_Caption = "Connect your Trezor (and keep Trezor Suite or the Trezor Bridge running). After Enter, if the Trezor is locked, enter its PIN on the Trezor and wait until the wallet opens.";
+            lblRubyhint_Caption = "Connect your Trezor and keep Trezor Suite open (it runs the Trezor Bridge). After Enter, if the Trezor is locked, enter its PIN on the Trezor and wait until the wallet opens.";
             AssignProp("", false, lblRubyhint_Internalname, "Caption", lblRubyhint_Caption, true);
             lblRubyhint_Visible = 1;
             AssignProp("", false, lblRubyhint_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(lblRubyhint_Visible), 5, 0), true);
@@ -830,7 +830,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261269251493", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281384836", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -846,7 +846,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/enterpassword.js", "?20261269251493", false, true, false);
+         context.AddJavascriptSource("wallet/enterpassword.js", "?20261281384836", false, true, false);
          /* End function include_jscripts */
       }
 

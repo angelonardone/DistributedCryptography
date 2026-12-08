@@ -680,7 +680,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261269254616", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026128139164", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -698,7 +698,7 @@ namespace GeneXus.Programs.wallet.registered {
          if ( nGXWrapped != 1 )
          {
             context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-            context.AddJavascriptSource("wallet/registered/gotonotification.js", "?20261269254616", false, true, false);
+            context.AddJavascriptSource("wallet/registered/gotonotification.js", "?2026128139164", false, true, false);
          }
          /* End function include_jscripts */
       }

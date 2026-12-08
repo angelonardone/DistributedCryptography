@@ -530,7 +530,7 @@ namespace GeneXus.Programs.wallet {
             /* Div Control */
             GxWebStd.gx_div_start( context, "", 1, 0, "px", 0, "px", "col-xs-12", "start", "top", "", "", "div");
             /* Text block */
-            GxWebStd.gx_label_ctrl( context, lblTrezorhelp_Internalname, "Set up the Trezor first in Trezor Suite (its words and its PIN), connect it and keep Trezor Suite (or the Trezor Bridge) running. When you press Create Wallet this wallet reads the account of the chosen type from the Trezor: if it is locked, enter its PIN on the Trezor. Every payment is confirmed on the Trezor. The words alone restore this wallet (no passphrase). The password protects this wallet file.", "", "", lblTrezorhelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblTrezorhelp_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
+            GxWebStd.gx_label_ctrl( context, lblTrezorhelp_Internalname, "Set up the Trezor first in Trezor Suite (its words and its PIN), connect it and keep Trezor Suite open (it runs the Trezor Bridge; the old stand-alone Trezor Bridge is deprecated by Trezor: uninstall it). When you press Create Wallet this wallet reads the account of the chosen type from the Trezor: if it is locked, enter its PIN on the Trezor. Every payment is confirmed on the Trezor. The words alone restore this wallet (no passphrase). The password protects this wallet file.", "", "", lblTrezorhelp_Jsonclick, "'"+""+"'"+",false,"+"'"+""+"'", "", "TextBlock", 0, "", lblTrezorhelp_Visible, 1, 0, 0, "HLP_Wallet/CreateWallet.htm");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             GxWebStd.gx_div_end( context, "start", "top", "div");
             /* Div Control */
@@ -1752,7 +1752,7 @@ namespace GeneXus.Programs.wallet {
             AssignAttri("", false, "AV40trezorDevice", AV40trezorDevice);
             if ( String.IsNullOrEmpty(StringUtil.RTrim( AV45trezorError)) )
             {
-               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Trezor found",(string)"Connect the Trezor, open Trezor Suite (or the Trezor Bridge) and press Find Trezor"}, true);
+               this.executeExternalObjectMethod("", false, "GlobalEvents", "ShowMsg", new Object[] {(string)"warning",(string)"No Trezor found",(string)"Connect the Trezor, open Trezor Suite (keep it open: it runs the Trezor Bridge) and press Find Trezor"}, true);
             }
             else
             {
@@ -2156,7 +2156,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261269252624", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281385895", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -2172,7 +2172,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/createwallet.js", "?20261269252624", false, true, false);
+         context.AddJavascriptSource("wallet/createwallet.js", "?20261281385896", false, true, false);
          /* End function include_jscripts */
       }
 
