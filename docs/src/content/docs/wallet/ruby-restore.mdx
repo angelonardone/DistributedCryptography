@@ -47,7 +47,20 @@ On Ruby: **Continue** (B), **Begin Setup** (B), then:
 | | |
 |---|---|
 | ![Restore Wallet](../../../assets/screens/ruby/restore-04-ruby-setup-method-restore.png) | Go to **Restore Wallet** (C) and select it (B). |
-| ![12 or 24 words](../../../assets/screens/ruby/restore-05-ruby-12-or-24.png) | **12 Words** (or 24, as on your paper). |
+| ![12 Words, 24 Words, Other Lengths](../../../assets/screens/ruby/restore-05-ruby-12-or-24.png) | **12 Words** or **24 Words**, as on your paper. For 15, 18 or 21 words, **Other Lengths** (below). |
+
+### 15, 18 or 21 words
+
+Ruby makes wallets of 12 or 24 words, but since ruby-1.0.3 (with the next release of the application) it
+**restores every length** of standard (BIP39) words: other wallets and hardware keys also use 15, 18 or 21 words
+(see [Moving from another wallet](#moving-from-another-wallet-or-hardware-key)).
+
+| | |
+|---|---|
+| ![Other Lengths](../../../assets/screens/ruby/restore-05b-ruby-other-lengths.png) | Go down to **Other Lengths** (C, C) and select it (B). |
+| ![15, 18 or 21 Words](../../../assets/screens/ruby/restore-05c-ruby-15-18-21.png) | **15 Words**, **18 Words** or **21 Words**. The arrow at the top left goes back. |
+
+From there it is the same as with 12 words: one word after the other, then the PIN.
 
 ### Type each word
 
@@ -109,3 +122,49 @@ Do not restore a Ruby wallet with *Restore Wallet* in the application: that type
 where spyware can steal them. Only as a last resort (no Ruby at hand), and then move the funds to a new wallet: see
 [Your backup is the words](/wallet/ruby/#your-backup-is-the-words).
 :::
+
+## Advanced Setup: word numbers and your own last word
+
+Choose **Advanced Setup** instead of *Begin Setup* (then **Continue** and **Restore Wallet**, and the number of
+words) for two more options:
+
+| Entry Method | A word by its number |
+|---|---|
+| ![Entry Method: Word, Index Number](../../../assets/screens/ruby/advanced-13-ruby-entry-method.png) | ![Word 1/12: the number on wheels](../../../assets/screens/ruby/advanced-14-ruby-word-number.png) |
+
+- **Word** types each word as above.
+- **Index Number** types each word's **number** in the standard English list instead, from 1 (*abandon*) to 2048
+  (*zoo*): for a backup written as numbers. The number is typed on wheels, like the PIN; Ruby then shows the word of
+  that number, to confirm with **B**.
+
+**The last word.** Before the last word, Ruby asks whether to type it (**Existing**) or to **Calculate** it. The
+last word holds a checksum of the others, so only some words fit there: with *Calculate*, Ruby offers only those
+(128 for 12 words, 64 for 15, 32 for 18, 16 for 21, 8 for 24), and any of them gives a valid wallet.
+
+| | | |
+|---|---|---|
+| ![Final Word: Existing or Calculate](../../../assets/screens/ruby/advanced-15-ruby-final-word.png) | ![Only the letters of valid last words](../../../assets/screens/ruby/advanced-16-ruby-final-word-keys.png) | ![Select word 12](../../../assets/screens/ruby/advanced-17-ruby-final-word-list.png) |
+| **Calculate** | Only the letters that start a valid last word are enabled. | Choose one of the valid words. |
+
+This is how to make a Ruby wallet from **words you choose yourself**, for example with dice: choose all the words but
+the last one, and let Ruby calculate it. Write down the last word Ruby gives you, with the others.
+
+:::caution[Only truly random words]
+Words that a person picks are easy to guess. If you make your own words, they must come from dice or coins, never
+from your head, a book or a song. When in doubt, let Ruby make them ([Create a wallet with Ruby](/wallet/ruby-create/)).
+:::
+
+## Moving from another wallet or hardware key
+
+The same steps bring to Ruby the words of a wallet that was **not** made on a Ruby (for example an 18-word Trezor).
+Check four things first: they decide whether the coins of the old wallet show up.
+
+| | |
+|---|---|
+| **Standard English words (BIP39).** | Ruby knows the English BIP39 list only. Other formats are refused (*Invalid recovery phrase*): a Trezor *Shamir* backup (20 or 33 words per share) or Electrum's own words. |
+| **No passphrase.** | If the old wallet used a passphrase (a "hidden wallet", a "25th word"), the words alone are another, empty wallet: Ruby has [no passphrase](/wallet/ruby/#no-bip39-passphrase). |
+| **Only the Taproot account.** | A Ruby wallet shows the addresses of the Taproot account `m/86'/0'/0'` (`bc1p…`) only. Coins on other accounts, such as Native SegWit `m/84'` (`bc1q…`, Trezor Suite's default), `m/49'`, `m/44'` or a second account, are **not shown**: they are still safe under the same words, but must be **sent** from the old wallet to an address of the Ruby wallet. |
+| **Words that were on a computer or a phone are no longer secret.** | Moving words from one hardware key to another keeps them off the computer. If they were ever in a software wallet, make a **new** wallet on Ruby and send the coins to it instead. |
+
+The safe way to move is therefore: keep the old device, set up the Ruby wallet, check its first receiving address,
+send a small amount first, then the rest.

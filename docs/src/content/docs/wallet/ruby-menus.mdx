@@ -1,0 +1,281 @@
+---
+title: Ruby's menus
+description: Every menu of Ruby on the M5Stack Basic and FIRE, what it does and how it works with the application; what was removed from Ruby and what the boards do not have.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+
+:::note
+This page describes the Ruby firmware **ruby-1.0.4**, which comes with the next release of the application. What
+Ruby is: [Ruby hardware key](/wallet/ruby/).
+:::
+
+You do not need any of these menus to use a Ruby wallet: the application asks Ruby for everything it needs, and
+Ruby shows only what you must check. The menus are there to adjust Ruby, to look at what it holds, and for a few
+extra features.
+
+Ruby's buttons: **A** (left) = previous, **B** (middle) = select, **C** (right) = next. The arrow at the top left
+of a menu goes back.
+
+## The map
+
+Which items Ruby shows depends on its state, written at the bottom left of its home screen:
+
+| Ruby is… | Home screen | **Options** has |
+|---|---|---|
+| **Uninitialized** (no wallet) | Set Up Ruby, Options | Settings |
+| **Initialized** (a wallet, locked) | Ready, Options | Device |
+| **Active** (unlocked with the PIN) | Session, Options | Wallet, Device, Authentication |
+
+```
+Options
+├─ Wallet .......... Registered Wallets, BIP85     (unlocked)
+├─ Device
+│  ├─ Settings ..... Display, Idle Timeout,
+│  │                 Bluetooth (Change PIN if locked)
+│  ├─ Factory Reset
+│  └─ Info ......... firmware version, Device Info
+└─ Authentication .. Duress PIN, OTP               (unlocked)
+
+Session ............ Log Out, Sleep                (unlocked)
+Boot menu .......... Factory Reset, Blind Oracle
+                     (press B while the logo shows)
+```
+
+| Blank Ruby | Locked Ruby | Unlocked Ruby |
+|---|---|---|
+| ![Options of a blank Ruby: Settings](../../../assets/screens/ruby/menu-02-options-uninitialized.png) | ![Options of a locked Ruby: Device](../../../assets/screens/ruby/menu-03-options-locked.png) | ![Options of an unlocked Ruby: Wallet, Device, Authentication](../../../assets/screens/ruby/menu-04-options-unlocked.png) |
+
+## Session
+
+On the home screen of an unlocked Ruby, **Session**:
+
+![Session: Log Out, Sleep](../../../assets/screens/ruby/menu-05-session.png)
+
+- **Log Out:** Ruby forgets the keys and is locked again. The next time the application needs it, Ruby asks the PIN.
+- **Sleep:** Ruby turns itself off, as far as the board lets it (see [Turning Ruby off](/wallet/ruby/#turning-ruby-off)).
+  When it starts again it is locked.
+
+## Settings
+
+*Options › Device › Settings* (on a blank Ruby, *Options › Settings*).
+
+| Settings | Display | Theme | Idle Timeout |
+|---|---|---|---|
+| ![Settings: Display, Idle Timeout, Bluetooth](../../../assets/screens/ruby/menu-06-settings.png) | ![Display: Flip Orientation, Theme](../../../assets/screens/ruby/menu-08-display.png) | ![Theme: Emerald Green](../../../assets/screens/ruby/menu-09-theme.png) | ![Idle Timeout: 10 minutes](../../../assets/screens/ruby/menu-10-idle-timeout.png) |
+
+- **Settings** has **Display**, **Idle Timeout** and **Bluetooth**. On a **locked** Ruby the last item is
+  [Change PIN](#change-pin).
+- **Display › Flip Orientation** turns the picture upside down. **Display › Theme** changes the colours: *Emerald
+  Green* (the one in every picture on this site), *Bitcoin Orange*, *Liquid Blue*, *Cypherpunk Black*, *Open-Source
+  Opal*. **C** and **A** change it, **B** keeps it.
+- **Idle Timeout** is how long Ruby waits without use before it locks itself: 1, 2, 3, 5, 10 (at first), 15, 20, 30
+  or 60 minutes, or *Disabled*. Before that Ruby shows *Ruby preparing to sleep*, and any button keeps it awake. Then
+  it forgets the keys and turns off; on USB power it restarts instead. Either way, the next use asks the PIN. (The
+  screen dims after 90 seconds whatever this value is.)
+
+### Bluetooth
+
+Ruby works over USB only: this item shows *BLE disabled in this firmware*.
+
+![BLE disabled in this firmware](../../../assets/screens/ruby/menu-11-bluetooth.png)
+
+### Change PIN
+
+The PIN is changed **at the next unlock**, because the new PIN must be stored with the wallet's
+[PIN oracle](/wallet/ruby/#the-pin-oracle), which is in the wallet file.
+
+<Steps>
+
+1. On a **locked** Ruby: *Options › Device › Settings › Change PIN*. Ruby asks *Change your PIN after unlocking
+   Ruby?*: **Yes**. Nothing else happens yet.
+
+   | | |
+   |---|---|
+   | ![Settings of a locked Ruby, Change PIN selected](../../../assets/screens/ruby/menu-07-settings-locked.png) | ![Change your PIN after unlocking Ruby?](../../../assets/screens/ruby/menu-12-change-pin.png) |
+
+2. Open the wallet in the application as always. Ruby asks the PIN: type the **old** one.
+
+3. Ruby asks *Do you want to change your PIN?*: **Yes**, then the **new** PIN twice, and *PIN changed*. The wallet
+   opens; the application shows nothing special.
+
+   | | | |
+   |---|---|---|
+   | ![Do you want to change your PIN?](../../../assets/screens/ruby/pin-02-do-you-want-to-change.png) | ![Enter New PIN](../../../assets/screens/ruby/pin-03-enter-new-pin.png) | ![PIN changed](../../../assets/screens/ruby/pin-04-pin-changed.png) |
+
+</Steps>
+
+From then on the old PIN is wrong: Ruby says *Incorrect PIN!* and the application *Wrong PIN on Ruby (bad_pin 1/3)*.
+Three wrong PINs erase Ruby's wallet, as always.
+
+![The application after the old PIN: Wrong PIN on Ruby (bad_pin 1/3)](../../../assets/screens/ruby/pin-06-app-wrong-pin.png)
+
+The PIN belongs to this Ruby and this wallet file, not to the words: a [restored](/wallet/ruby-restore/) or
+[replaced](/wallet/ruby-replace/) Ruby gets a new PIN anyway.
+
+## Device
+
+| Device | Info | Device Info | Storage |
+|---|---|---|---|
+| ![Device: Settings, Factory Reset, Info](../../../assets/screens/ruby/menu-13-device.png) | ![Info: Firmware ruby-1.0.4, Device Info](../../../assets/screens/ruby/menu-14-info.png) | ![Device Info: MAC Address, Battery Volts, Storage](../../../assets/screens/ruby/menu-15-device-info.png) | ![Storage: 35 % used, 136 of 378 entries](../../../assets/screens/ruby/menu-16-storage.png) |
+
+- *Options › Device* has [Settings](#settings), [Factory Reset](#factory-reset) and **Info**.
+- **Info** shows the firmware version (also at the bottom right of the home screen of a blank or locked Ruby), and
+  **Device Info**: the board's **MAC Address**, the **Battery Volts**, and **Storage**.
+- **Storage** tells how full Ruby's memory for settings is. Each [registered group](#registered-wallets) takes room:
+  this Ruby holds four groups (136 entries); with only its wallet it used 15.
+
+### Factory Reset
+
+Erases the wallet and the PIN from Ruby. Ruby asks first, and then asks you to type a 6-digit number it shows, so it
+can not be done by mistake. The steps are in [Replace a lost or broken Ruby](/wallet/ruby-replace/#1-a-blank-ruby).
+Your words bring the wallet back: [replace the Ruby](/wallet/ruby-replace/) in the same wallet, or
+[restore](/wallet/ruby-restore/) it.
+
+![Reset Ruby and erase all PIN and wallet data?](../../../assets/screens/ruby/menu-17-factory-reset.png)
+
+### The boot menu
+
+Press **B** while the logo shows at power on: **Factory Reset** (for a Ruby whose PIN you no longer know) and
+**Blind Oracle**.
+
+| | |
+|---|---|
+| ![Boot Menu: Factory Reset, Blind Oracle](../../../assets/screens/ruby/menu-18-boot-menu.png) | ![Blind Oracle: Show Oracle, Use Wallet Oracle, Use Remote Oracle](../../../assets/screens/ruby/menu-31-blind-oracle.png) |
+
+**Blind Oracle** must stay on **Use Wallet Oracle**: see [The PIN oracle](/wallet/ruby/#the-pin-oracle).
+
+## Wallet
+
+*Options › Wallet*, on an unlocked Ruby: **Registered Wallets** and **BIP85**.
+
+![Wallet: Registered Wallets, BIP85](../../../assets/screens/ruby/menu-19-wallet.png)
+
+### Registered Wallets
+
+The [Smart Groups](/wallet/ruby/#smart-groups-with-ruby) this Ruby has registered (the application asks Ruby to
+register a group the first time Ruby pays with it).
+
+| View Group | Registered Group | Group Address 1 | Delete Group |
+|---|---|---|---|
+| ![View Group: RubyDeleg-12042237](../../../assets/screens/ruby/menu-20-registered.png) | ![Registered Group: name, Delegated 2 of 2, You are the owner](../../../assets/screens/ruby/menu-21-registered-details.png) | ![Group Address 1](../../../assets/screens/ruby/menu-21a-registered-address.png) | ![Delete this group from Ruby?](../../../assets/screens/ruby/menu-21b-registered-delete.png) |
+
+1. **View Group** lists the groups by name (**C** and **A**), then *Other wallets* (only if Ruby holds registrations
+   made by other programs) and *Cancel*. **B** opens a group.
+2. **Registered Group**: its name, type and minimum, and your role. **Continue**.
+3. **Group Address 1**: the group's first receiving address, calculated by Ruby. It must be the same as the group's
+   first address in the application.
+4. **Delete Group**: **No** is selected first. **Yes** removes the group from Ruby.
+
+Deleting a group loses nothing: at the group's next payment Ruby asks to register it again (*Register Group*), and
+the payment goes on.
+
+### BIP85
+
+Shows on Ruby's screen the words of a **BIP85 child wallet**: **12 Words** or **24 Words**, and an **Index**.
+
+| | | |
+|---|---|---|
+| ![BIP85: 12 Words, 24 Words](../../../assets/screens/ruby/menu-22-bip85-words.png) | ![BIP85 Index](../../../assets/screens/ruby/menu-23-bip85-index.png) | ![The child words](../../../assets/screens/ruby/menu-24-bip85-result.png) |
+
+With **12 Words**, the index is the number of a [hot wallet](/wallet/ruby-hot-wallets/): index 0 shows the words of
+hot wallet 0, index 1 those of hot wallet 1, and so on. That is the way to see a hot wallet's words without typing the
+Ruby words anywhere: for example, to restore that hot wallet in another program. Those words are a hot wallet's, not
+your Ruby wallet's, and they can spend only the hot wallet's funds.
+
+:::caution[Demo words]
+The words, PINs and codes in the pictures on this page belong to test wallets and are public. Never use them for
+real funds.
+:::
+
+## Authentication
+
+*Options › Authentication*, on an unlocked Ruby: **Duress PIN** and **OTP**.
+
+![Authentication: Duress PIN, OTP](../../../assets/screens/ruby/menu-25-authentication.png)
+
+### Duress PIN
+
+A **second PIN that erases the wallet** from Ruby: for when somebody forces you to unlock it.
+
+| | |
+|---|---|
+| ![A duress PIN will delete the wallet stored on Ruby if entered](../../../assets/screens/ruby/menu-26-duress-info.png) | ![Wallet-erase PIN set](../../../assets/screens/ruby/duress-04-set.png) |
+
+**Continue**, then the duress PIN twice (it must be different from the PIN). Done: **Change** and **Disable** change
+or remove it later.
+
+When the duress PIN is typed to unlock Ruby, **the wallet is erased** and nothing says why, on purpose: Ruby shows
+*Internal Error!*, the application *Ruby: Internal Error*, and after **Continue** Ruby restarts blank (*Set Up Ruby*,
+*Uninitialized*).
+
+| | |
+|---|---|
+| ![Internal Error!](../../../assets/screens/ruby/duress-05-internal-error.png) | ![Ruby blank after the duress PIN](../../../assets/screens/ruby/duress-07-ruby-blank-after.png) |
+
+![The application: Ruby: Internal Error](../../../assets/screens/ruby/duress-06-app-internal-error.png)
+
+- The funds are safe: they belong to the words. To get the wallet back, [replace the Ruby](/wallet/ruby-replace/)
+  (the same Ruby, already blank, works) with the words and a new PIN.
+- Whoever has the unlocked Ruby can read the duress PIN under *Options › Authentication › Duress PIN*.
+- If you type it by mistake, you see the same "internal error" and an empty Ruby: replace the Ruby as above.
+
+### OTP
+
+Ruby can keep **one-time password** records (TOTP and HOTP, the 6-digit codes of two-factor login) and show the
+codes on its screen.
+
+| OTP | Enter URI | Name | Confirm OTP |
+|---|---|---|---|
+| ![OTP: View OTP, New OTP Record](../../../assets/screens/ruby/menu-28-otp.png) | ![Enter URI](../../../assets/screens/ruby/menu-29-otp-uri.png) | ![OTP Name keyboard](../../../assets/screens/ruby/menu-29b-otp-name-keyboard.png) | ![Confirm OTP: name, label, issuer, TOTP / SHA1](../../../assets/screens/ruby/menu-30a-otp-confirm.png) |
+
+**New OTP Record › Enter URI**: type the `otpauth://…` text the website gives under its QR code (the M5Stack boards
+have no camera), then a name, and confirm. **View OTP** lists the records and shows the current code, with Ruby's
+time (UTC):
+
+![A TOTP code with Ruby's UTC time](../../../assets/screens/ruby/menu-30b-otp-code-after-app-unlock.png)
+
+- **Time-based codes need the time, and Ruby has no clock:** it gets the time from the application each time the
+  application unlocks it. Before the first unlock since Ruby was turned on, *View OTP* has no time. The code shown is
+  the same as an authenticator app's (tested).
+- **The OTP records are not in the words.** A [Factory Reset](#factory-reset) erases them, and another Ruby restored
+  from the words does not have them. Keep the website's recovery codes elsewhere.
+
+## Removed from Ruby (ruby-1.0.4)
+
+Three menus that Ruby had from Jade are gone since **ruby-1.0.4**, because they clash with how the application uses
+Ruby:
+
+- **Export Xpub.** It showed the wallet's public key as a QR code, for a watch-only wallet in another program. The
+  application never needs it: it gets the public keys of the wallet's accounts over USB.
+- **BIP39 Passphrase.** A Ruby wallet is its words **alone**: the [hot wallets](/wallet/ruby-hot-wallets/), the
+  [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) and the restore all rely on that. See
+  [No BIP39 passphrase](/wallet/ruby/#no-bip39-passphrase).
+- **Temporary Signer.** A wallet kept only until Ruby restarts, without PIN. The application does not use it.
+
+Also since ruby-1.0.4, **the master public key of the wallet never leaves Ruby**: Ruby gives a program only the
+public key of an *account* (for example `m/86'/0'/0'`) and the 4-byte fingerprint of the wallet. Programs written for
+Jade that ask for the master public key (HWI, Sparrow and others) do not work with Ruby 1.0.4. That is deliberate:
+the master public key is the one that would expose the whole wallet if the elliptic-curve cryptography of Bitcoin is
+ever broken.
+
+:::caution[Update the application before Ruby]
+Ruby 1.0.4 needs the application of the next release. An older application can not open a wallet on a Ruby
+1.0.4 (it says *Ruby gives the xpub of an account only*): update the application first, then write the new firmware
+to Ruby. The wallet stays on Ruby when the firmware is updated.
+:::
+
+## Not on the M5Stack Basic and FIRE
+
+Jade's firmware has features that need hardware these boards do not have, so Ruby does not include them. Some of
+Ruby's help links (the QR code behind **?**) still lead here:
+
+- **Camera:** QR mode, unlocking the PIN with QR codes, SeedQR, restoring or exporting words by QR, scanning an
+  address or a wallet, payments (PSBT) by QR, *Change PIN (QR)*, OTP records by QR.
+- **USB Storage** (firmware updates and signing from a USB stick): only on boards with an ESP32-S3 and a battery.
+- **Display Brightness:** only on Blockstream's own Jade.
+- **The genuine check:** it proves that a Jade was made by Blockstream; Ruby runs on generic boards.
+- **Bluetooth:** off; Ruby works over USB ([above](#bluetooth)).
+- **Liquid** and swaps: Ruby is Bitcoin only.
+- **Firmware updates from Ruby itself:** today the firmware is written with `esptool` (see
+  [What you need](/wallet/ruby/#what-you-need)).

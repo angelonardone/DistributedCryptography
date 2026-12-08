@@ -81,6 +81,7 @@ export default defineConfig({
 						{ label: 'Restore a Ruby wallet', slug: 'wallet/ruby-restore' },
 						{ label: 'Replace a lost or broken Ruby', slug: 'wallet/ruby-replace' },
 						{ label: 'Hot wallets from Ruby', slug: 'wallet/ruby-hot-wallets' },
+						{ label: "Ruby's menus", slug: 'wallet/ruby-menus' },
 						{ label: 'Trezor', slug: 'hardware-keys/trezor' },
 						{ label: 'Jade', slug: 'hardware-keys/jade' },
 					],

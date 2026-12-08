@@ -42,13 +42,17 @@ and to test, on TestNet or with small amounts.
   (PSRAM)** (about USD 50, the red one; firmware ruby-1.0.2 or later). These are the boards we test. Other ESP32 boards supported by Jade
   can run Ruby too, but we do not test each one.
 - The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
-  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.2`;
+  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`;
   `Dockerfile.m5basic` for the M5Stack Basic, `Dockerfile.m5fire` for the FIRE), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
   by the [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) of a Ruby wallet); **ruby-1.0.1** also
   signs the bounty of a [Time-Encrypted Vault](/groups/time-encrypted-vault/#with-a-ruby-wallet); **ruby-1.0.2** runs on the
   M5Stack FIRE too, keeps [the HSM on Ruby](/offline/hsm-ruby/), and refuses a payment it can not sign before showing it.
+  With the next release of the application: **ruby-1.0.3** [restores](/wallet/ruby-restore/) words of 15, 18 and
+  21 words too, and **ruby-1.0.4** removes three menus and never gives out the wallet's master public key
+  ([Removed from Ruby](/wallet/ruby-menus/#removed-from-ruby-ruby-104)). **Update the application before you write
+  ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4.
 - A **USB cable** between the board and the computer that runs Distributed Cryptography.
 
 ### Two boards: M5Stack Basic and M5Stack FIRE
@@ -76,7 +80,7 @@ reach 17 KB, but a larger group does quickly.
 | The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
 | A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
-| Ruby firmware | ruby-1.0.2 (`Dockerfile.m5basic`) | ruby-1.0.2 (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
+| Ruby firmware | ruby-1.0.2 or later (`Dockerfile.m5basic`) | ruby-1.0.2 or later (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
 | Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
 
 The numbers for every group, with and without a higher fee, are in
@@ -106,7 +110,8 @@ power button wakes it. The wallet stays on Ruby when it is off.
 | **B** | middle | select / confirm |
 | **C** | right | next |
 
-After 90 seconds without use the screen dims; the first press only lights it again.
+After 90 seconds without use the screen dims; the first press only lights it again. Every menu of Ruby is in
+[Ruby's menus](/wallet/ruby-menus/).
 
 ### Your computer
 
@@ -128,6 +133,7 @@ The application looks for Ruby by itself; **Find Ruby** searches again if you pl
 - [Restore a Ruby wallet](/wallet/ruby-restore/) from its words, typed on a Ruby.
 - [Make hot wallets](/wallet/ruby-hot-wallets/): everyday software wallets made by Ruby from its words (BIP85),
   for small amounts.
+- [Ruby's menus](/wallet/ruby-menus/): settings, Change PIN, Duress PIN, OTP, registered groups, BIP85 and the rest.
 - [Use Ruby in a Smart Group](#smart-groups-with-ruby): Legacy, Delegated, Multi Signature, the two Advanced
   (MuSig2) wallets and Group Chat.
 
@@ -154,7 +160,7 @@ says *The payment was declined on Ruby*: nothing is sent, and the Send page stay
 
 ## Smart Groups with Ruby
 
-Ruby wallets in Smart Groups need the current Ruby firmware (ruby-1.0.2).
+Ruby wallets in Smart Groups need the Ruby firmware ruby-1.0.2 or later.
 
 A Ruby wallet takes part in a group like any other wallet: it is invited, accepts and is activated in the same way,
 and nothing is asked on Ruby for that (the group needs only public keys, which Ruby gave the wallet when it was
@@ -193,7 +199,8 @@ If you answer **No**, nothing is lost: the payment goes on, and Ruby shows the c
 it is an address of the group). Ruby asks again the next time.
 
 Registered groups are on Ruby under **Options > Wallet > Registered Wallets**: **View Group** shows each one with
-its first address, and **Delete Group** removes it (the next payment registers it again). A group whose members
+its first address, and **Delete Group** removes it (the next payment registers it again): see
+[Registered Wallets](/wallet/ruby-menus/#registered-wallets). A group whose members
 change is registered again under a new name.
 
 ### Approve a group payment
@@ -236,6 +243,18 @@ What happens if something is lost:
 | the computer (the wallet file) | Ruby stays locked: its oracle was in that file | reset Ruby, [restore the words](/wallet/ruby-restore/) on it |
 | three wrong PINs | Ruby erases its key | [restore the words](/wallet/ruby-restore/) |
 
+### No BIP39 passphrase
+
+Some hardware keys can add a **passphrase** (a "25th word") to the words, which makes another, hidden wallet. Ruby
+has no such option since ruby-1.0.4: a Ruby wallet is always its words with no passphrase, and the hot wallets, the
+Consensus Backup and the restore rely on that.
+
+- A Ruby with older firmware had the *BIP39 Passphrase* menu. If you ever turned it on, Ruby 1.0.4 opens the wallet
+  of the words **without** the passphrase: another wallet, with another fingerprint, which the application refuses
+  as "another wallet". Wallets of the application never used it.
+- Words from another wallet that used a passphrase give, on Ruby, a different and empty wallet: send the coins from
+  the old wallet instead (see [Moving from another wallet](/wallet/ruby-restore/#moving-from-another-wallet-or-hardware-key)).
+
 The same words also bring back every [hot wallet](/wallet/ruby-hot-wallets/#a-lost-hot-wallet) made from this
 Ruby wallet, by its number.
 
@@ -261,13 +280,8 @@ a wallet with another one, reset it first.
 
 ## Other Ruby menus
 
-Ruby keeps menus that come from Jade and that Distributed Cryptography wallets do not use: QR mode and the PIN
-server over QR, SeedQR, the BIP85 menu (the application asks Ruby for BIP85 words by itself, for
-[hot wallets](/wallet/ruby-hot-wallets/)), one-time passwords (OTP), USB storage, temporary and duress wallets, the genuine
-check and firmware upgrades, address and wallet scanning, and Bluetooth. They are not documented here yet and are
-not tested with the application. On the M5Stack Basic and FIRE the QR menus do not work at all (they have no camera), and
-Bluetooth is off for now. Blockstream's [Jade documentation](https://help.blockstream.com/blockstream-jade)
-describes what they do on a Jade.
+Every menu of Ruby (settings, Change PIN, Duress PIN, OTP, registered groups, BIP85), what was removed from Ruby and
+what the M5Stack boards do not have are in [Ruby's menus](/wallet/ruby-menus/).
 
 ## Not yet with Ruby
 

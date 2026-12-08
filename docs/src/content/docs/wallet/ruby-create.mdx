@@ -47,7 +47,7 @@ Ruby pairs with the new wallet by itself: its PIN oracle lives in this wallet, s
 | | |
 |---|---|
 | ![Ruby: Continue](../../../assets/screens/ruby/create-04-ruby-setup-start.png) | **Continue** (B). |
-| ![Ruby: Begin Setup](../../../assets/screens/ruby/create-05-ruby-setup-type.png) | **Begin Setup** (B). |
+| ![Ruby: Begin Setup](../../../assets/screens/ruby/create-05-ruby-setup-type.png) | **Begin Setup** (B): 12 words. For **24 words**, see [Advanced Setup](#24-words-advanced-setup). |
 | ![Ruby: Create New Wallet](../../../assets/screens/ruby/create-06-ruby-setup-method.png) | **Create New Wallet** (B) for new words. (*Restore Wallet* is for words you already have: see [Restore a Ruby wallet](/wallet/ruby-restore/).) |
 | ![Ruby is about to show the words](../../../assets/screens/ruby/create-07-ruby-words-intro.png) | Ruby is about to show the words: **Continue** (B). |
 
@@ -116,3 +116,37 @@ The receiving address, the **Addresses** tab, payment requests and **Get Wallet 
 gets from Ruby: the private keys never leave it.
 
 To pay, see [Send a payment](/wallet/ruby/#send-a-payment).
+
+## 24 words: Advanced Setup
+
+*Begin Setup* makes 12 words. **Advanced Setup** makes 24, if you prefer them. Everything else is the same: the
+application, the PIN, the [hot wallets](/wallet/ruby-hot-wallets/) and the
+[Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) work the same with a 24-word Ruby wallet.
+
+Start the wallet in the application as in [step 1](#1-start-the-wallet-in-the-application). Then, on Ruby:
+
+| | |
+|---|---|
+| ![Setup Type: Advanced Setup](../../../assets/screens/ruby/advanced-01-ruby-setup-type.png) | On *Setup Type* go to **Advanced Setup** (C) and select it (B). |
+| ![Technical features will be presented](../../../assets/screens/ruby/advanced-02-ruby-warning.png) | *Technical features will be presented. Proceed with caution.*: **Continue**. |
+| ![Advanced Setup: Create New Wallet](../../../assets/screens/ruby/advanced-03-ruby-method.png) | **Create New Wallet**. (*Restore Wallet* here: see [below](#your-own-words).) |
+| ![Recovery Phrase: 24 Words](../../../assets/screens/ruby/advanced-04-ruby-24-words.png) | **24 Words** (C, then B). |
+
+Ruby shows the words in **six pages of four**. Write them down in order:
+
+| | | |
+|---|---|---|
+| ![Words 1 to 4](../../../assets/screens/ruby/advanced-05-ruby-words-1-4.png) | ![Words 5 to 8](../../../assets/screens/ruby/advanced-06-ruby-words-5-8.png) | ![Words 9 to 12](../../../assets/screens/ruby/advanced-07-ruby-words-9-12.png) |
+| ![Words 13 to 16](../../../assets/screens/ruby/advanced-08-ruby-words-13-16.png) | ![Words 17 to 20](../../../assets/screens/ruby/advanced-09-ruby-words-17-20.png) | ![Words 21 to 24](../../../assets/screens/ruby/advanced-10-ruby-words-21-24.png) |
+
+Then Ruby asks you to confirm **eight** of them, at random, in the same way as the four of a 12-word wallet: the
+green band is your choice, the rows above and below are the neighbouring words.
+
+![Confirm word 2](../../../assets/screens/ruby/advanced-11-ruby-confirm-word.png)
+
+Then the PIN, as in [Choose the PIN](#choose-the-pin), and the application finishes by itself.
+
+### Your own words
+
+To make a Ruby wallet from words you choose with dice, use *Advanced Setup › Restore Wallet* and let Ruby calculate
+the last word: see [Restore a Ruby wallet](/wallet/ruby-restore/#advanced-setup-word-numbers-and-your-own-last-word).
