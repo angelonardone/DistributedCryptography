@@ -1,9 +1,16 @@
 ---
-title: Advanced Multi Signature Wallet
+title: Advanced Multi Signature Wallet (Taproot, deprecated)
 description: A Taproot bitcoin wallet where everybody, the creator included, is an equal signer and K of the N sign each payment online at the same time with MuSig2 - every payment carries one single signature.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Deprecated]
+From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
+[Multi Signature Wallet](/groups/multisig/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
+:::
 
 An **Advanced Multi Signature Wallet** works like the [Multi Signature Wallet](/groups/multi-signature/): a group of
 people shares one bitcoin wallet, **nobody can pay alone** - not even the creator, who is one more signer - and

@@ -1,0 +1,323 @@
+---
+title: Delegated Multi Signature Wallet
+description: A native SegWit (P2WSH) bitcoin wallet that you can always spend from alone, and that K of the N people you choose can also spend from - step by step, with a higher fee signed in advance.
+---
+
+import { Steps } from '@astrojs/starlight/components';
+import YouTube from '../../../components/YouTube.astro';
+
+:::note[Next release]
+From the next release the Delegated Multi Signature Wallet is a **native SegWit** (P2WSH) script, with addresses
+that start with `bc1q`. The [Taproot one](/groups/delegated-multisignature/) is deprecated: existing groups keep
+working, new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). For now it works with **software
+wallets only**: Ruby, Trezor and Jade can not sign it yet.
+:::
+
+With a Delegated Multi Signature Wallet you **delegate** the spending of a wallet to a group of people you trust, without
+giving up your own control:
+
+- **You, the owner, can always pay alone**, with one signature.
+- **The members can pay without you** when the minimum number of them sign: K of the N members.
+
+It fits money that must stay available if you are not: a family reserve, the funds of a company whose partners
+can act when the director is away, an inheritance that some of your heirs can reach together.
+
+If nobody should be able to pay alone, the owner included, use the
+[Multi Signature Wallet](/groups/multisig/): there every member is an equal signer.
+
+| | |
+|---|---|
+| Addresses | Native SegWit P2WSH (they start with `bc1q`; with `tb1q` or `bcrt1q` on the test networks) |
+| Who can pay | The owner alone, or K of the N members together |
+| Members | Up to **16** besides the owner. K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
+| Keys | From each person's own wallet; no private key ever leaves it |
+| Script | One script per address: *the owner's signature, or K signatures of the members*. In the [miniscript](https://bitcoin.sipa.be/miniscript/) language: `or_d(pk(owner),multi(K,members))` |
+| Standards | [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) P2WSH, [BIP379](https://github.com/bitcoin/bips/blob/master/bip-0379.md) miniscript, [BIP380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki) descriptors, [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
+
+In this guide **Alice** owns the wallet *Family savings*. **Bob**, **Carol** and **Dave** are the members, and
+any **two of the three** can pay without Alice.
+
+<YouTube id="PH5F8hM6cwM" title="Delegated Multisignature 3 of 5" />
+
+*The video shows an earlier, Taproot version of the screens.*
+
+## What the blockchain sees
+
+Until the group pays, an address of the group is only a hash: nobody can tell that it belongs to a group, and no
+key of the group is on the blockchain.
+
+When the group pays, the payment shows the **whole script** of the address: the owner's key and the keys of all
+the members, and so the size of the group and its minimum.
+
+- **When the owner pays**, the payment carries the owner's signature and the script. It is larger than a
+  payment of a personal wallet, and it grows with the number of members.
+- **When the members pay**, it carries the K signatures and the script.
+
+The measured sizes are in [How large can a group be?](/groups/group-sizes/#the-segwit-groups).
+
+## Before you start
+
+- You are [logged in](/online/).
+- Every person you want in the group is an **accepted** [contact](/online/contacts/).
+
+## 1. Create the group and invite the members (owner)
+
+<Steps>
+
+1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Delegated Multi Signature
+   Wallet** (not the one marked *Taproot, deprecated*), type a name and click **Create**.
+
+   ![The group type Delegated Multi Signature Wallet and the name of the group](../../../assets/screens/delegated/01-create-group.png)
+
+2. Open the group. Click **Add a contact** for each member. Set the
+   **minimum amount of users to approve a spend**: this is the K of "K of N". You are **not** one of the N: you
+   pay alone.
+
+   The minimum can be anything from 1 (any single member can pay) to all the members. The group can have up to
+   16 members.
+
+   Then click **Send invitation to group members**.
+
+   ![The members, the minimum number of signers and the button Send invitation to group members](../../../assets/screens/delegated/02-members-and-minimum.png)
+
+</Steps>
+
+## 2. Accept the invitation (each member)
+
+Open **Online → Smart Groups** in your own wallet and click **Accept Invitation** on the group's row.
+
+![The invitation to the group in a member's list](../../../assets/screens/delegated/03-accept-invitation.png)
+
+On accepting, your wallet sends the owner the public keys the group needs. No private key ever leaves a member's
+wallet.
+
+## 3. Activate the group (owner)
+
+When every member has accepted, open the group and click **Activate Group**.
+
+![All members accepted, and the button Activate Group](../../../assets/screens/delegated/04-activate.png)
+
+The group now has two more tabs: **Wallet Balance** and **Signatures**.
+
+## 4. Receive
+
+Open the group's **Wallet Balance** tab. It shows the **receiving address** of the group, as text and as a QR
+code. Give it to whoever pays the group.
+
+![The Wallet Balance tab of the group with its receiving address](../../../assets/screens/delegated/05-wallet-balance.png)
+
+After a payment, click **Rescan Balance**. The page shows the balance and one line per payment, and the group
+moves to a new receiving address.
+
+![The balance of the group after receiving, and the Send button](../../../assets/screens/delegated/06-funded.png)
+
+The owner and every member see the same wallet in their own *Wallet Balance* tab.
+
+## 5. A member starts a payment (the first signer)
+
+Any member can start a payment.
+
+:::note
+Since version 1.020 the first signer offers at most **one** higher fee (before: up to three options), and the
+higher fee the last signer does not choose stays ready for any member to send.
+:::
+
+<Steps>
+
+1. In the **Wallet Balance** tab click **Send**.
+
+2. Type the **amount**, the **address** to pay and a **description**. The description is what the other members
+   will see, so say what the payment is for. Click **Next**.
+
+   ![The payment: amount, address and description](../../../assets/screens/delegated/07-send-form.png)
+
+3. Choose the **fee**: one of the estimated levels in *Select Fee*, or tick *Manually select Fee* and type your
+   own. This is the **calculated fee**.
+
+4. Optional: in **Higher fee** choose a percentage **above** the calculated fee: *+10 %*, *+20 %* and so on up to
+   *+100 %* (or *No higher fee*). The window shows the higher fee in BTC. It is never less than what the network
+   needs to accept it as a replacement of the payment, so a small percentage may be raised a little.
+
+   The members may sign hours or days apart, and by the time the last one signs the network may ask for a
+   higher fee. With the higher fee the last signer can pay more without starting again; and if he keeps the normal
+   fee, the higher one stays signed and ready, so that any member can send it if the payment gets stuck
+   ([below](#if-the-payment-gets-stuck-increase-fee)). You and every following signer sign both fees; only one is
+   ever paid.
+
+   Click **Send Coins**.
+
+   ![The fee, the higher fee +50 % and the Send Coins button](../../../assets/screens/delegated/09-fee-options.png)
+
+5. Type your **wallet password** and click **Confirm**. Your signature is made now.
+
+   ![The window that asks for the password](../../../assets/screens/delegated/08-password.png)
+
+6. The app shows **Signature added: your signature was added and forwarded to the other signers**. Nothing has
+   been sent to the bitcoin network yet: the payment waits for the other signatures.
+
+</Steps>
+
+:::tip[The password comes last]
+You choose everything first (amount, address, fee) and type your password at the very end. The wallet unlocks the
+key that signs only for that moment: it signs, sends and locks it again. If you close the password window, nothing
+is signed.
+:::
+
+The payment is now in the **Signatures** tab:
+
+![The Signatures tab with the payment waiting for more signatures](../../../assets/screens/delegated/11-signatures-waiting.png)
+
+If the minimum of the group is **1**, there is nothing to wait for: you see no higher fee, and your own
+signature sends the payment.
+
+## 6. Sign the payment (the following signers)
+
+<Steps>
+
+1. Open your wallet, open the group and go to the **Signatures** tab. The payment is there with its description,
+   who signed it, the amount and the address. Click **Sign transaction**.
+
+   ![The payment waiting in the Signatures tab of another member, with the link Sign transaction](../../../assets/screens/delegated/12-sign-transaction.png)
+
+2. **Check the payment**: amount, address, description and fee. They cannot be changed, and they are read from
+   the transaction itself, not from the message that brought it. If it is what you agreed to, click **Next**.
+
+   ![The payment to check before signing](../../../assets/screens/delegated/13-check-payment.png)
+
+3. What happens next depends on how many signatures are still missing:
+
+   - **More signatures are needed after yours.** The window shows the two fees the first signer set. You
+     choose nothing: click **Send Coins**. You sign both.
+   - **Yours is the last signature.** Choose the **Fee to pay**:
+     - **Normal fee**: the payment is sent with the calculated fee, and you sign the higher fee too. It stays
+       ready: if the payment gets stuck, any member can send it with one click.
+     - **Higher fee now**: the payment is sent with the higher fee. You sign only that one.
+
+     Click **Send Coins**. When the first signer offered no higher fee there is nothing to choose.
+
+   ![The last signer chooses the fee to pay: the normal fee or the higher fee now](../../../assets/screens/delegated/14-choose-fee.png)
+
+4. Type your **wallet password** and click **Confirm**. Your signature is made now: the payment goes on to the
+   next signer, or, if yours was the last one, it is sent to the bitcoin network.
+
+</Steps>
+
+When the last signature is added, the app shows **Transaction broadcast**: the payment has been sent to the
+bitcoin network with the fee the last signer chose.
+
+![The message Transaction broadcast](../../../assets/screens/delegated/15-broadcast.png)
+
+The *Signatures* tab shows the payment as *Fully signed*:
+
+![The payment fully signed in the Signatures tab](../../../assets/screens/delegated/16-signatures-finished.png)
+
+### If the payment gets stuck: Increase fee
+
+When the last signer chose the **normal fee**, the higher fee is already signed by everybody who signed the
+payment. If the payment waits too long for a block, **any member** of the group can send it, with no password
+and no new signatures:
+
+<Steps>
+
+1. Open the group, go to the **Transactions** tab and click the payment (it is *Sent*, not in a block yet).
+
+2. The window says **The group signed a higher fee for this payment** and how much it is. Click **Increase fee**.
+
+   ![The payment of the group with the higher fee signed and the button Increase fee](../../../assets/screens/delegated/22-increase-fee.png)
+
+</Steps>
+
+The app shows **Payment sent with the higher fee**: the new transaction replaces the payment. It pays the same
+address the same amount with the same coins; only the change is smaller, by the difference of the fees. Only one of
+the two is ever paid. The other members see the new transaction the next time they open the group.
+
+![Payment sent with the higher fee](../../../assets/screens/delegated/23-increase-fee-sent.png)
+
+If the higher fee is not enough either, or the last signer chose it already, the group starts a new payment.
+
+## 7. The owner pays alone
+
+The owner uses the same **Send** button of the *Wallet Balance* tab: amount, address, description and fee, then
+**Send Coins** and the password. There is no higher fee and nobody else signs: the payment is sent at once.
+
+![The owner chooses the fee and sends](../../../assets/screens/delegated/17-owner-fee.png)
+
+![The message Transaction broadcast for the owner](../../../assets/screens/delegated/18-owner-broadcast.png)
+
+The owner does not sign the payments the members start: in the owner's *Signatures* tab they are listed, without
+the link *Sign transaction*.
+
+The balance follows the payment by itself: the payment shows up at once as *Sent* with its fee,
+the change is already in the balance, and every member sees it the next time they open the group, with its
+confirmations going up. Opening a group with a payment on its way takes a few seconds more, because the app reads
+its balance first.
+
+Everybody's *Wallet Balance* tab shows the new balance:
+
+![The balance of the group after the two payments](../../../assets/screens/delegated/19-balance-after.png)
+
+## 8. See the group in another wallet (descriptors)
+
+A **descriptor** is a standard text that describes all the addresses of a wallet. With the two descriptors of the
+group, any wallet that understands descriptors (Bitcoin Core, for example) shows the same addresses and the same
+coins, **without our software**. It is your proof that the money does not depend on us.
+
+<Steps>
+
+1. In the **Wallet Balance** tab click **Descriptors**.
+
+   ![The Descriptors button of the Wallet Balance tab](../../../assets/screens/delegated/20-descriptors-button.png)
+
+2. Copy the two texts: one for the **receiving addresses**, one for the **change addresses**.
+
+   ![The two descriptors of the group](../../../assets/screens/delegated/21-descriptors.png)
+
+3. Import them in the other wallet. In Bitcoin Core, in a wallet created without private keys:
+
+   ```
+   importdescriptors '[{"desc":"<receiving descriptor>","timestamp":"now","range":[0,100],"active":true,"internal":false},{"desc":"<change descriptor>","timestamp":"now","range":[0,100],"active":true,"internal":true}]'
+   ```
+
+</Steps>
+
+The descriptors hold only **public keys**: whoever has them can watch the group, never spend from it. They do
+show every address of the group, so share them only with people who may see its balance. For a group with many
+members the texts are long.
+
+Each descriptor has the form `wsh(or_d(pk(<owner>/*),multi(K,<member 1>/*,<member 2>/*,…)))`. Unlike the
+Multi Signature Wallet, the members' keys are not sorted at each address: they are always in the same order, the one
+written in the descriptor. Import the descriptors exactly as the app shows them.
+
+## Hardware keys
+
+In the next release the native Delegated Multi Signature Wallet works with **software wallets only**. A wallet on
+[Ruby](/wallet/ruby/), [Trezor](/hardware-keys/trezor/) or [Jade](/hardware-keys/jade/) can not be the owner or a
+member that signs: the app says that the group *can not be signed on* the device *yet: use a software wallet*.
+Support for Ruby comes in a later update. The [Taproot Delegated](/groups/delegated-multisignature/#with-a-ruby-wallet)
+groups that already exist keep signing on Ruby.
+
+## Good to know
+
+- **Signers do not have to be connected at the same time.** A payment to sign arrives when the member opens
+  their wallet. If it is not in the *Signatures* tab yet, go back to the wallets page and open the wallet again
+  a little later.
+- **Check before you sign.** Sign only what you agreed to. The window shows the payment as it is in the
+  transaction you are about to sign.
+- **The owner is the strongest key.** Whoever has the owner's wallet can spend everything alone. Protect it like
+  any wallet that holds the money, and consider a [Consensus Backup](/groups/consensus-backup/) for it.
+- **The members are the way in if the owner is gone.** Choose N and K so that enough of them can still sign:
+  2 of 3 survives the loss of one member, 3 of 5 the loss of two.
+- **Backups.** Each person's keys for the group come from their own wallet. Someone who restores their wallet
+  from their words can sign again.
+- **One group per set of members.** The app refuses a second group with the same members and the same minimum and the same owner:
+  it would have the same addresses, that is, it would be the same wallet. The message names the older
+  group: delete it in Smart Groups, or choose other members or another minimum.
+- **The BLAKE2b fork (BTCB2).** Its BIP-110 rules limit Taproot trees; this group is not Taproot, so they do not
+  affect it. See [BIP-110 and multisignature groups](/reference/bip110-multisignature/).
+
+## Related
+
+- [Multi Signature Wallet](/groups/multisig/): the classic kind, where every member is an equal signer and nobody
+  pays alone.
+- [Delegated Multi Signature Wallet (Taproot, deprecated)](/groups/delegated-multisignature/): the earlier version.
+- [How every group works](/groups/#how-every-group-works): create, invite, accept, activate.

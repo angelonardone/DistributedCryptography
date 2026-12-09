@@ -1,10 +1,17 @@
 ---
-title: Time-Encrypted Vault
+title: Time-Encrypted Vault (Taproot, deprecated)
 description: A backup of your wallet that a group you trust can open only after a date you keep renewing. Step by step, from the setup to the recovered wallet.
 ---
 
 import YouTube from '../../../components/YouTube.astro';
 import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Deprecated]
+From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
+[Time-Encrypted Vault](/groups/vault/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
+:::
 
 :::note[Patent pending]
 The Time-Encrypted Vault is patent pending. See [License and patents](/reference/license/#patent-pending).

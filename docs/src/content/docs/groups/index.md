@@ -9,14 +9,16 @@ can do alone. The jobs are:
 | Type of group | What it is for |
 |---|---|
 | [Consensus Backup](/groups/consensus-backup/) (in the app: *Wallet Backup*) | A backup of your wallet that a minimum number of members must agree to restore (patent pending) |
-| [Time-Encrypted Vault](/groups/time-encrypted-vault/) | A backup that can only be opened after a date you keep renewing: inheritance and business continuity (patent pending) |
-| [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | A bitcoin wallet you can always spend from alone, and that K of the N people you choose can also spend from, built on Taproot |
-| [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/) | The same, but the K members sign online at the same time (MuSig2): every payment carries one single signature |
-| [Multi Signature Wallet](/groups/multi-signature/) | A Taproot bitcoin wallet where everybody, the creator included, is an equal signer and K of the N must sign each payment |
-| [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/) | The same, but the K signers sign online at the same time (MuSig2): every payment carries one single signature |
-| [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) | A classic multisignature wallet where K of N equal members must approve each payment, compatible with other software |
+| [Time-Encrypted Vault](/groups/vault/) | A backup that can only be opened after a date you keep renewing: inheritance and business continuity (patent pending) |
+| [Multi Signature Wallet](/groups/multisig/) | The classic multisignature bitcoin wallet: K of N equal members must approve each payment, the creator included |
+| [Delegated Multi Signature Wallet](/groups/delegated/) | A bitcoin wallet you can always spend from alone, and that K of the N people you choose can also spend from |
 | [Shared passwords](/groups/shared-passwords/) (in the app: *Encrypted Passwords*) | A password vault where you decide which member sees which password |
 | [Group Chat](/groups/group-chat/) | A chat of several people, everyone with everyone, encrypted and signed |
+
+The bitcoin groups (Multi Signature, Delegated and the vault's bounty) are **native SegWit** (P2WSH) from the next
+release. The Taproot types are **deprecated**: they can no longer be created, and the groups that exist keep working
+so their funds can be moved. See [Why SegWit, and why Taproot is deprecated](/groups/why-segwit/) and the pages under
+*Deprecated (Taproot)*.
 
 ## How every group works
 
@@ -29,8 +31,7 @@ All the types follow the same four steps.
    **Decline Invitation**. Until a member accepts, the group does not open in their wallet. When a member
    declines, the owner gets a notification and sees that member as *(declined)*.
 4. **Activate.** When everybody has accepted, the owner activates the group. This is the moment the secret is
-   split, or the shared wallet becomes ready. Password groups and Legacy Multi Signature Wallet groups need no
-   activation.
+   split, or the shared wallet becomes ready. Password groups need no activation.
 
 :::note[Give it a minute]
 Invitations and answers are encrypted messages. A member receives them when their wallet is open and logged in,
@@ -65,18 +66,22 @@ chose, not even in a group you created.
 
 ## Choosing a multisignature wallet
 
-Two questions decide it: **can the owner pay alone?** and **can the signers be online at the same time?**
+One question decides it: **can the owner pay alone?**
 
-| | The signers sign one after the other, whenever each one can | The signers sign online at the same time (MuSig2) |
-|---|---|---|
-| **The owner can always pay alone** | [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/) |
-| **Nobody pays alone** (the creator is one more signer) | [Multi Signature Wallet](/groups/multi-signature/), or the [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) | [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/) |
+| | |
+|---|---|
+| **The owner can always pay alone**, and K of the members can pay without the owner | [Delegated Multi Signature Wallet](/groups/delegated/) |
+| **Nobody pays alone** (the creator is one more signer) | [Multi Signature Wallet](/groups/multisig/) |
 
-- The **Advanced** wallets are the cheapest and the most private: a payment shows one key and one signature,
-  whatever the number of signers. The price is that the K signers must be online during the same few minutes,
-  each from their own wallet, wherever they are.
-- The **Legacy Multi Signature Wallet** is the classic kind that other wallets and tools understand. It is not
-  Taproot, it costs more in fees and it is limited to 16 members.
+Both are native SegWit (P2WSH): until the group pays, its addresses show only a hash; the payment shows the script
+with the keys of the group. Both have up to 16 members, and the members sign one after the other, whenever each one
+can.
 
-All of them can show their **descriptors**, so another wallet can watch the group without our software. The guide
-[Bitcoin multisignature: a practical guide](/guides/multisig/) compares the costs with real numbers.
+Both can show their **descriptors**, so another wallet can watch the group without our software. The guide
+[Bitcoin multisignature: a practical guide](/guides/multisig/) compares the costs with real numbers, and
+[How large can a group be?](/groups/group-sizes/#the-segwit-groups) gives the sizes of the payments.
+
+**Deprecated (Taproot):** [Delegated](/groups/delegated-multisignature/),
+[Advanced Delegated](/groups/advanced-delegated-multisignature/), [Multi Signature](/groups/multi-signature/),
+[Advanced Multi Signature](/groups/advanced-multi-signature/) and the
+[Taproot Time-Encrypted Vault](/groups/time-encrypted-vault/).

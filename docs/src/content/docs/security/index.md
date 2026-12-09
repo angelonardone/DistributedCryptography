@@ -36,7 +36,8 @@ the number, and from nothing else:
 - The phrase goes through **Argon2id** with 640 MiB of memory, 10 iterations and 8 degrees of parallelism. The
   date and the number are the salt of that calculation.
 - The result, together with the date and the number, is hashed with SHA-512 into a 512-bit seed. That seed makes
-  a standard BIP 32 master key, and the wallet is a normal BIP 86 (Taproot) wallet.
+  a standard BIP 32 master key, and the wallet is a normal BIP 84 (native SegWit) wallet (BIP 86, Taproot, for a
+  wallet created before the next release).
 
 Nothing random takes part: the same three things always give the same wallet. That is what lets you build it
 again from memory, and it is also why the wallet is exactly as strong as what you chose.

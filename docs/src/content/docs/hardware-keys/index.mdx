@@ -88,7 +88,7 @@ A [Trezor wallet](/hardware-keys/trezor/) uses a Trezor as it comes from the fac
 - **Utility keys:** the Trezor computes a secret from its words for Distributed Cryptography, without showing
   anything. The utility keys come from that secret, every time the wallet is opened.
 - **Smart Groups:** the official firmware signs Taproot payments only the simple way (one key). So a Trezor can be a
-  member of a **Legacy Multi Signature Wallet**, but cannot sign for the Taproot group wallets. It never gives its
+  member of a **Multi Signature Wallet**, but cannot sign for the Taproot group wallets. It never gives its
   seed, so it cannot be backed up in a group: its backup is its words.
 
 ### Jade
@@ -106,7 +106,7 @@ additions we made to Ruby.
 - **Utility keys:** when the wallet is created, the Jade exports a set of 24 words made from its own words (BIP85),
   for this purpose only. It asks you to confirm that **once**. The application keeps them in the wallet file,
   encrypted with the wallet password.
-- **Smart Groups:** the same as Trezor. It can be a member of a **Legacy Multi Signature Wallet** (it registers the
+- **Smart Groups:** the same as Trezor. It can be a member of a **Multi Signature Wallet** (it registers the
   group the first time), but cannot sign for the Taproot group wallets, and it cannot be backed up in a group.
 
 ## Comparison
@@ -129,15 +129,16 @@ additions we made to Ruby.
 
 | Wallet type | Ruby | Trezor | Jade |
 |---|---|---|---|
-| BIP86 (Taproot, addresses `bc1p…`) | yes | yes (the default) | yes (the default) |
-| BIP84 (native SegWit, `bc1q…`) | — | yes | yes |
+| BIP86 (Taproot, addresses `bc1p…`) | yes | yes (the default; deprecated from the next release) | yes (the default; deprecated from the next release) |
+| BIP84 (native SegWit, `bc1q…`) | — | yes (the default from the next release) | yes (the default from the next release) |
 | BIP49 (SegWit in P2SH, `3…`) | — | yes | yes |
 | BIP44 (Legacy, `1…`) | — | yes | yes |
 
 The same Trezor or Jade can have several wallets side by side, one per type: they share the words, not the
 addresses.
 
-The online features, the Smart Groups and the off-line tools need a BIP86 wallet, except for Trezor and Jade: a
+The online features, the Smart Groups and the off-line tools need a BIP86 wallet (from the next release, a BIP84
+or a BIP86 wallet), except for Trezor and Jade: a
 Trezor or Jade wallet of **any** type can log in, have contacts, chat, be in a group and use the off-line tools. A
 software wallet of another type only receives and pays.
 
@@ -162,7 +163,7 @@ software wallet of another type only receives and pays.
 | [Time-Encrypted Vault](/groups/time-encrypted-vault/): the owner | yes | — | — |
 | [Time-Encrypted Vault](/groups/time-encrypted-vault/): a member of the restore group | yes | yes | yes |
 | [Time-Encrypted Vault](/groups/time-encrypted-vault/): a member of the bounty group | yes | — | — |
-| [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) | yes | yes, any wallet type (one wallet per Trezor in a group) | yes, any wallet type (one wallet per Jade in a group) |
+| [Multi Signature Wallet](/groups/multisig/) | yes | yes, any wallet type (one wallet per Trezor in a group) | yes, any wallet type (one wallet per Jade in a group) |
 | [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | yes | — | — |
 | [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/) | yes | — | — |
 | [Multi Signature Wallet](/groups/multi-signature/) | yes | — | — |
@@ -180,7 +181,7 @@ once and says why. Nothing is half done.
 
 ### Which one to choose
 
-- **You already have a Trezor or a Jade:** use it. Your payments and your Legacy Multi Signature Wallets are signed on
+- **You already have a Trezor or a Jade:** use it. Your payments and your Multi Signature Wallets are signed on
   it, and everything else in the application works.
 - **You want every Smart Group on a hardware key** (the Taproot group wallets, a backup of the hardware key wallet
   itself, the bounty of a Time-Encrypted Vault): only Ruby does that today.

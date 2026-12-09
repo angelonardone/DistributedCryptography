@@ -12,11 +12,11 @@ your backups and your group wallets can be opened by other wallets that follow t
 |---|---|---|
 | [BIP 32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) | Hierarchical deterministic wallets | Every key of a wallet comes from one seed. The wallet file keeps only that seed, encrypted |
 | [BIP 39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) | The list of words (mnemonic) that creates the keys | Create and restore a wallet, in English or Spanish; the optional password is the BIP39 passphrase |
-| [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki) | Taproot single-key accounts | **Our default** wallet type |
-| [BIP 84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki) | Native SegWit (P2WPKH) accounts | Wallet type |
+| [BIP 84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki) | Native SegWit (P2WPKH) accounts | **Our default** wallet type, from the next release ([why](/groups/why-segwit/)) |
+| [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki) | Taproot single-key accounts | The default until the next release; deprecated (restore only) |
 | [BIP 49](https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki) | SegWit nested in P2SH accounts | Wallet type |
 | [BIP 44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) | The legacy format of deterministic wallets | Wallet type |
-| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) |
+| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Multi Signature Wallet](/groups/multisig/) (script type 2, native SegWit) |
 | [BIP 85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) | Child seeds made from a master seed | [Hot wallets](/wallet/ruby-hot-wallets/) made by Ruby from its words; the utility keys of a [Jade wallet](/hardware-keys/jade/) |
 | [SLIP-132](https://github.com/satoshilabs/slips/blob/master/slip-0132.md) | `ypub` / `zpub` key formats | The extended keys of BIP49 and BIP84 wallets |
 | [SLIP-11](https://github.com/satoshilabs/slips/blob/master/slip-0011.md) | Symmetric encryption of values on a hardware wallet | The utility keys of a [Trezor wallet](/hardware-keys/trezor/), computed by the Trezor when the wallet is opened |
@@ -27,7 +27,7 @@ your backups and your group wallets can be opened by other wallets that follow t
 
 | Standard | What it is | Where the wallet uses it |
 |---|---|---|
-| [BIP 93 (codex32)](https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki) | Splitting a seed into shares, each with a strong checksum | [Consensus Backup](/groups/consensus-backup/) and [Time-Encrypted Vault](/groups/time-encrypted-vault/) split the wallet seed; a [Ruby](/wallet/ruby/) splits its own seed |
+| [BIP 93 (codex32)](https://github.com/bitcoin/bips/blob/master/bip-0093.mediawiki) | Splitting a seed into shares, each with a strong checksum | [Consensus Backup](/groups/consensus-backup/) and [Time-Encrypted Vault](/groups/vault/) split the wallet seed; a [Ruby](/wallet/ruby/) splits its own seed |
 | COLDCARD backup files | Encrypted backups of a COLDCARD | Restore a wallet from a COLDCARD backup |
 
 ## Transactions and addresses
@@ -37,8 +37,8 @@ your backups and your group wallets can be opened by other wallets that follow t
 | [BIP 141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki), [BIP 143](https://github.com/bitcoin/bips/blob/master/bip-0143.mediawiki), [BIP 144](https://github.com/bitcoin/bips/blob/master/bip-0144.mediawiki) | Segregated Witness |
 | [BIP 173](https://github.com/bitcoin/bips/blob/master/bip-0173.mediawiki), [BIP 350](https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki) | Bech32 and bech32m addresses, with error detection |
 | [BIP 340](https://github.com/bitcoin/bips/blob/master/bip-0340.mediawiki) | Schnorr signatures |
-| [BIP 341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki), [BIP 342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) | Taproot: spends by the key or by one script of a tree, and the validation of Taproot scripts |
-| [BIP 65](https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki) | Time locks (`OP_CHECKLOCKTIMEVERIFY`): the bounty of a [Time-Encrypted Vault](/groups/time-encrypted-vault/) cannot be collected before its date |
+| [BIP 341](https://github.com/bitcoin/bips/blob/master/bip-0341.mediawiki), [BIP 342](https://github.com/bitcoin/bips/blob/master/bip-0342.mediawiki) | Taproot: spends by the key or by one script of a tree, and the validation of Taproot scripts (the deprecated Taproot wallets and groups) |
+| [BIP 65](https://github.com/bitcoin/bips/blob/master/bip-0065.mediawiki) | Time locks (`OP_CHECKLOCKTIMEVERIFY`): the bounty of a [Time-Encrypted Vault](/groups/vault/) cannot be collected before its date |
 | [BIP 125](https://github.com/bitcoin/bips/blob/master/bip-0125.mediawiki) | Replace-by-fee: every payment of the personal wallet may be replaced, so its fee can be [increased or the payment cancelled](/wallet/fees/) while it is not in a block; in group payments a higher fee level, signed in advance, can replace a lower one |
 | [BIP 21](https://github.com/bitcoin/bips/blob/master/bip-0021.mediawiki) | `bitcoin:` payment links and QR codes, with amount and label |
 
@@ -54,16 +54,24 @@ your backups and your group wallets can be opened by other wallets that follow t
 
 How each group wallet uses them:
 
-- **[Delegated Multi Signature Wallet](/groups/delegated-multisignature/)**: the owner's key is the Taproot key
+- **[Multi Signature Wallet](/groups/multisig/)**: classic native SegWit multisignature (P2WSH), one
+  `sortedmulti` script with BIP 48 keys sorted as in BIP 67, signed with PSBT.
+- **[Delegated Multi Signature Wallet](/groups/delegated/)**: one P2WSH script per address, the
+  [miniscript](https://github.com/bitcoin/bips/blob/master/bip-0379.md) `or_d(pk(owner),multi(K,members))`: the
+  owner's signature, or K signatures of the members. Signed with PSBT.
+- **[Time-Encrypted Vault](/groups/vault/)**: the bounty is a P2WSH script, the miniscript
+  `or_d(pk(owner),and_v(v:after(date),and_v(v:hash256(H),multi(1,members))))`.
+
+The Taproot groups (deprecated from the next release):
+
+- **[Delegated Multi Signature Wallet (Taproot)](/groups/delegated-multisignature/)**: the owner's key is the Taproot key
   path, so the owner pays alone; each combination of K members is one script of the tree, a `sortedmulti_a`.
-- **[Multi Signature Wallet](/groups/multi-signature/)**: nobody pays alone. The key path is the MuSig2
+- **[Multi Signature Wallet (Taproot)](/groups/multi-signature/)**: nobody pays alone. The key path is the MuSig2
   aggregate of all the signers, and each combination of K signers is one `sortedmulti_a` script.
 - **[Advanced Delegated](/groups/advanced-delegated-multisignature/)** and
   **[Advanced Multi Signature](/groups/advanced-multi-signature/) Wallets**: like the two above, but each
   combination of K signers is a single MuSig2 key, so a payment carries one signature, as cheap and private as a
   single-key payment.
-- **[Legacy Multi Signature Wallet](/groups/legacy-multisignature/)**: classic SegWit multisignature (P2SH-P2WSH)
-  with BIP 48 keys sorted as in BIP 67, signed with PSBT.
 
 ## Descriptors
 
@@ -73,8 +81,9 @@ import it and see the same addresses.
 | Standard | What it is | Used for |
 |---|---|---|
 | [BIP 380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki) | Descriptors: key expressions and checksum | Every descriptor the wallet exports |
-| [BIP 381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP 382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP 383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki) | `sh()`, `wsh()`, `sortedmulti()` | Legacy Multi Signature: `sh(wsh(sortedmulti(...)))` |
-| [BIP 386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki) | `tr()`: Taproot with a script tree | Delegated, Multi Signature and the two Advanced wallets |
+| [BIP 381](https://github.com/bitcoin/bips/blob/master/bip-0381.mediawiki), [BIP 382](https://github.com/bitcoin/bips/blob/master/bip-0382.mediawiki), [BIP 383](https://github.com/bitcoin/bips/blob/master/bip-0383.mediawiki) | `sh()`, `wsh()`, `sortedmulti()` | Multi Signature: `wsh(sortedmulti(...))` |
+| [BIP 379](https://github.com/bitcoin/bips/blob/master/bip-0379.md) | Miniscript: `or_d()`, `pk()`, `multi()`, `after()`, `hash256()` | Delegated: `wsh(or_d(pk(...),multi(...)))`; the bounty of the Time-Encrypted Vault |
+| [BIP 386](https://github.com/bitcoin/bips/blob/master/bip-0386.mediawiki) | `tr()`: Taproot with a script tree | The deprecated Taproot groups: Delegated, Multi Signature and the two Advanced wallets |
 | [BIP 387](https://github.com/bitcoin/bips/blob/master/bip-0387.mediawiki) | `multi_a()` / `sortedmulti_a()`: multisignature scripts for Taproot | The scripts of the Delegated and Multi Signature wallets |
 | [BIP 390](https://github.com/bitcoin/bips/blob/master/bip-0390.mediawiki) | `musig()`: a MuSig2 key inside a descriptor | The key path of the Multi Signature wallets, and the `pk(musig(...))` scripts of the Advanced wallets |
 

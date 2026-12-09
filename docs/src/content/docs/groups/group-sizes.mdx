@@ -1,13 +1,71 @@
 ---
 title: How large can a group be?
-description: What the scripts (the leaves) of a Taproot multisignature group are, how to count them, and which group sizes work with a software wallet, with a Ruby wallet and under the BIP-110 rules of the BLAKE2b fork.
+description: How many members the native SegWit groups take and how large their payments are; for the deprecated Taproot groups, what the scripts (the leaves) are, how to count them, and which sizes work with a software wallet, a Ruby wallet and under BIP-110.
 ---
 
 How many people can be in a multisignature group, and how many of them must sign, depends on the type of group and
-on the wallets of its members. This page explains why, and its [table](#every-group-of-up-to-16-signers) answers it
-for every group of up to 16 signers.
+on the wallets of its members. From the next release the bitcoin groups are [native SegWit](#the-segwit-groups):
+one script with every key, up to 16 signers. The [Taproot groups](#the-taproot-groups-deprecated) are deprecated;
+their limits, and the [table](#every-group-of-up-to-16-signers) of every Taproot group of up to 16 signers, are
+kept below for the groups that exist.
 
-## Scripts, leaves and combinations
+## The SegWit groups
+
+:::note[Next release]
+This section describes the native SegWit (P2WSH) groups of the next release. Why they replace the Taproot ones:
+[Why SegWit](/groups/why-segwit/).
+:::
+
+A native SegWit group has **one script per address with every key of the group**: no tree, no combinations. The
+limits are simple:
+
+| Group | Members | Minimum (K) | Hardware keys |
+|---|---|---|---|
+| [Multi Signature Wallet](/groups/multisig/) | 2 to **16** signers, the owner included | 1 to all of them | Ruby: up to 15 signers. Signing the native version on devices is not confirmed yet |
+| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 1 to **16** members | 1 to all the members | software wallets only for now |
+| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of at most 9 votes); bounty group: up to **16** | any one bounty member collects | software wallets only for now (owner and bounty group) |
+
+The limit of 16 is the application's; Bitcoin itself accepts up to 20 keys in one multisignature script.
+
+### How large the payments are
+
+The script goes in the payment with the signatures, so a payment of a group is larger than one of a personal
+wallet, and it grows with the number of keys of the group. Every coin spent carries its own copy. The fee is the size
+(in virtual bytes, vB) times the fee rate.
+
+**Multi Signature Wallet**, a payment that spends **2 coins** of the group, with change (measured in the app):
+
+| Group | 1 of 3 | 2 of 3 | 3 of 3 | 3 of 4 | 5 of 10 | 7 of 10 |
+|---|---:|---:|---:|---:|---:|---:|
+| Size (vB) | 257 | 293 | 329 | 346 | 521 | 593 |
+
+**Delegated Multi Signature Wallet**, a payment that spends **3 coins**, with change (calculated, and checked on a
+test network):
+
+| Members' payment | 2 of 3 | 3 of 5 | 5 of 10 | 16 of 16 |
+|---|---:|---:|---:|---:|
+| Size (vB) | 426 | 531 | 768 | 1,515 |
+
+The **owner paying alone** needs only one signature, but carries the whole script too: from 371 vB with 3 members to
+704 vB with 16 (3 coins, with change).
+
+**Time-Encrypted Vault**: the owner moving a bounty of 2 coins, 255 vB; a bounty member collecting a bounty of
+1 coin, 157 vB.
+
+### Ruby
+
+How many coins of a SegWit group one payment can have on Ruby (the 17 KB message limit of the M5Stack Basic) has not
+been measured yet. The numbers of the [Taproot groups](#how-many-coins-in-one-payment-on-ruby) do not apply.
+
+## The Taproot groups (deprecated)
+
+:::caution[Deprecated]
+The Taproot groups can no longer be created from the next release. The rest of this page describes them for the
+groups that already exist. The rows **Legacy** describe the earlier P2SH-P2WSH version of the Multi Signature
+Wallet.
+:::
+
+### Scripts, leaves and combinations
 
 A Taproot group ([Delegated](/groups/delegated-multisignature/), [Multi Signature](/groups/multi-signature/) and the
 two Advanced ones) does not put every key of the group in one script. Its address holds **one script for every
@@ -22,7 +80,7 @@ A **2 of 3** group with Ana, Ben and Carla has 3 leaves:
 | 2 | Ana and Carla |
 | 3 | Ben and Carla |
 
-### How many combinations
+#### How many combinations
 
 The number of combinations of K signers out of N is
 
@@ -39,28 +97,28 @@ Spreadsheets have the function: `=COMBIN(N; K)` (`=COMBIN(N, K)` in English vers
 The number grows fast when K is in the middle: 2 of 16 is 120, but 8 of 16 is 12,870. That is why a group of many
 signers works best with a minimum close to 1 or close to all of them.
 
-### Who counts in N
+#### Who counts in N
 
 | Group | N is |
 |---|---|
 | [Delegated Multi Signature](/groups/delegated-multisignature/), [Advanced Delegated](/groups/advanced-delegated-multisignature/) | the members, **without** the owner (the owner pays alone, outside the leaves) |
 | [Multi Signature](/groups/multi-signature/), [Advanced Multi Signature](/groups/advanced-multi-signature/) | everybody, the creator included |
-| [Legacy Multi Signature](/groups/legacy-multisignature/) | everybody, the owner included. It has no leaves: one script with every key |
+| Legacy Multi Signature (the earlier version of the [Multi Signature Wallet](/groups/multisig/)) | everybody, the owner included. It has no leaves: one script with every key |
 
-### The scripts of each signer
+#### The scripts of each signer
 
 Each signer is in **C(N − 1, K − 1)** of the leaves: the leaves where the other K − 1 signers are chosen among the
 other N − 1. In a 3 of 5 group each signer is in C(4, 2) = 6 of the 10 leaves. In a Delegated or Multi Signature
 group a signer signs **all** his leaves at once, so this number matters for Ruby (see below). In the Advanced
 groups the signers sign one leaf together, in a [signing room](/groups/advanced-multi-signature/#5-pay-the-signing-room).
 
-### How deep the tree is
+#### How deep the tree is
 
 The leaves are arranged in a balanced tree. A payment carries the path from its leaf to the top of the tree: 32
 bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts up to 128 levels; the
 [BIP-110 rules](/reference/bip110-multisignature/) of the BLAKE2b fork only 7.
 
-## The limits
+### The limits
 
 | Group | Software wallet | Ruby wallet (and [coins per payment](#how-many-coins-in-one-payment-on-ruby)) | Under BIP-110 (BTCB2) |
 |---|---|---|---|
@@ -70,7 +128,7 @@ bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts 
 | **Advanced Delegated** (MuSig2) | K at least 2; up to **500** combinations | the owner: any group. A member: up to 32 signers in one signature | the owner alone: always. The signing rooms: up to 128 combinations, partly up to 255 |
 | **Advanced Multi Signature** (MuSig2) | K at least 2; up to **500** combinations | up to 32 signers in one signature | everybody together: always. The rooms of K: up to 128 combinations, partly up to 255 |
 
-### Software wallet
+#### Software wallet
 
 - **Legacy:** one script with every key, and Bitcoin's multisignature script takes at most 16 keys.
 - **Delegated and Multi Signature:** up to 2000 combinations. Every signer signs each of his leaves, so a larger
@@ -78,7 +136,7 @@ bytes per level. 128 leaves need 7 levels, 2000 leaves need 11. Bitcoin accepts 
 - **Advanced:** up to 500 combinations. Each leaf is a MuSig2 aggregate of K keys, and the app calculates every
   aggregate for each address. A minimum of 1 is not possible: use the Delegated or Multi Signature group.
 
-### Ruby wallet
+#### Ruby wallet
 
 Ruby is a small device (an [M5Stack Basic or FIRE](/wallet/ruby/#two-boards-m5stack-basic-and-m5stack-fire)), so it
 has its own limits:
@@ -100,7 +158,7 @@ has its own limits:
 - **Time:** to register an Advanced group, Ruby calculates one aggregate per leaf. A few leaves take less than a
   second; about 460 leaves take a few seconds.
 
-#### How many coins in one payment on Ruby
+##### How many coins in one payment on Ruby
 
 The limits above are the checks of Ruby's firmware. Ruby also has a limit on the size of what it receives: each
 payment comes to Ruby in **one message**, of at most **17 KB on the M5Stack Basic** and **401 KB on the M5Stack
@@ -162,7 +220,7 @@ payments before sending them (⁴). Keep the payments of a Ruby on an M5Stack Ba
 table.
 :::
 
-### Under BIP-110 (the BLAKE2b fork)
+#### Under BIP-110 (the BLAKE2b fork)
 
 The [BLAKE2b fork (BTCB2)](/reference/bitcoin-blake2b-fork/) enforces BIP-110, which accepts paths of at most 7
 levels: 128 leaves. On Bitcoin nothing changes. The wallet does not support BTCB2; this column says what would
@@ -176,7 +234,7 @@ work there. See [BIP-110 and multisignature groups](/reference/bip110-multisigna
 - The **owner** of a Delegated group (both types) and **everybody together** in an Advanced Multi Signature group
   pay without the tree, so they always work.
 
-## Every group of up to 16 signers
+### Every group of up to 16 signers
 
 N and K as in [Who counts in N](#who-counts-in-n). **Yes ¹**: Ruby signs, but shows the change (more than 15
 signers, the group can not be registered). **²**: what Ruby's checks allow; how many coins one payment can have
@@ -325,7 +383,7 @@ M5Stack Basic, a member of a group of 5 of 9 or larger can not sign). **—**: t
 
 {/* sizes-table:end */}
 
-## Some larger groups
+### Some larger groups
 
 With a software wallet the Delegated and Multi Signature groups can be much larger than 16, as long as K is close
 to 1 or close to N. None of them can be registered on Ruby (more than 15 signers).
@@ -349,10 +407,10 @@ to 1 or close to N. None of them can be registered on Ruby (more than 15 signers
 
 ## Related
 
-- [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
-- [Multi Signature Wallet](/groups/multi-signature/)
-- [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/)
-- [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/)
-- [Legacy Multi Signature Wallet](/groups/legacy-multisignature/)
+- [Multi Signature Wallet](/groups/multisig/)
+- [Delegated Multi Signature Wallet](/groups/delegated/)
+- [Time-Encrypted Vault](/groups/vault/)
+- Deprecated: [Delegated (Taproot)](/groups/delegated-multisignature/), [Multi Signature (Taproot)](/groups/multi-signature/),
+  [Advanced Delegated](/groups/advanced-delegated-multisignature/), [Advanced Multi Signature](/groups/advanced-multi-signature/)
 - [Ruby hardware key](/wallet/ruby/#smart-groups-with-ruby)
 - [BIP-110 and multisignature groups](/reference/bip110-multisignature/)

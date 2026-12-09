@@ -1,9 +1,16 @@
 ---
-title: Advanced Delegated Multi Signature Wallet
+title: Advanced Delegated Multi Signature Wallet (Taproot, deprecated)
 description: A Taproot bitcoin wallet you can always spend from alone, and that K of the N people you choose can also spend from, signing online at the same time with MuSig2 - every payment carries one single signature.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Deprecated]
+From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
+[Delegated Multi Signature Wallet](/groups/delegated/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
+:::
 
 An **Advanced Delegated Multi Signature Wallet** works like the
 [Delegated Multi Signature Wallet](/groups/delegated-multisignature/): **you, the owner, can always pay alone**, and
@@ -34,7 +41,7 @@ group at that time, and the payment is signed in a couple of minutes.
 
 ## Which one?
 
-| | Signed one after the other ([Delegated](/groups/delegated-multisignature/), [Multi Signature](/groups/multi-signature/), [Legacy](/groups/legacy-multisignature/)) | Signed online at the same time (the **Advanced** wallets) |
+| | Signed one after the other ([Delegated](/groups/delegated-multisignature/), [Multi Signature](/groups/multi-signature/), [Multi Signature (native SegWit)](/groups/multisig/)) | Signed online at the same time (the **Advanced** wallets) |
 |---|---|---|
 | When do the signers sign? | Whenever each one can, hours or days apart | Online at the same time (each from wherever they are), within 3 minutes |
 | Size of a payment of K signers | Grows with K | The same for any K |

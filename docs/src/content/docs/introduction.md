@@ -17,10 +17,12 @@ they live on **Ruby**, our hardware key.
   and does everything a software wallet does.
 - **Backups that need agreement.** Besides the usual list of words, you can split your wallet secret among people
   you trust. Nobody can restore it alone. See [Consensus Backup](/groups/consensus-backup/).
-- **A plan for when you cannot log in.** A [Time-Encrypted Vault](/groups/time-encrypted-vault/) opens for a group
+- **A plan for when you cannot log in.** A [Time-Encrypted Vault](/groups/vault/) opens for a group
   you chose only after a date that you keep moving forward.
-- **Cheaper, more private multisignature.** [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) uses
-  Taproot, so a K-of-N payment costs less in fees and shows only the people who signed.
+- **Multisignature that fits how you work.** With a [Delegated Multi Signature Wallet](/groups/delegated/) you can
+  always pay alone and K of the people you choose can pay without you; in a
+  [Multi Signature Wallet](/groups/multisig/) nobody pays alone. Both are native SegWit: the keys stay off the
+  blockchain until the group pays ([why](/groups/why-segwit/)).
 - **A vault for everything else.** Notes, files, passwords and authenticator backups are encrypted with keys that
   come from the same wallet. See [Offline tools](/offline/).
 - **Anonymous online services.** Chat, contacts and groups work through our servers, but you log in with a key of

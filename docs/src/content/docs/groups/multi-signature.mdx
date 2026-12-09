@@ -1,9 +1,16 @@
 ---
-title: Multi Signature Wallet
+title: Multi Signature Wallet (Taproot, deprecated)
 description: A Taproot bitcoin wallet shared by a group where everybody, you included, is an equal signer and nobody can pay alone - K of the N people must sign every payment.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
+
+:::caution[Deprecated]
+From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
+[Multi Signature Wallet](/groups/multisig/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
+:::
 
 With a Multi Signature Wallet a group of people shares one bitcoin wallet and **every payment needs K of the N signatures**.
 You create the group, but you are **one more signer**: you have no special power, and **nobody can pay alone** -
@@ -22,7 +29,7 @@ savings of a couple or a family, the reserve of a project.
 
 ## Which multisignature wallet?
 
-| | Multi Signature Wallet | [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) |
+| | Multi Signature Wallet | [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | [Multi Signature Wallet (native SegWit)](/groups/multisig/) |
 |---|---|---|---|
 | Can somebody pay alone? | **No**, nobody | Yes, the owner | No, nobody |
 | The creator of the group | One more signer | The owner, who also pays alone | One more signer |
@@ -247,5 +254,5 @@ of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-
 
 - [What is a Smart Group?](/groups/)
 - [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
-- [Legacy Multi Signature Wallet](/groups/legacy-multisignature/)
+- [Multi Signature Wallet (native SegWit)](/groups/multisig/)
 - [Bitcoin multisignature: a practical guide](/guides/multisig/)

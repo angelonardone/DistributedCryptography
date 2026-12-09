@@ -142,6 +142,11 @@ codex32 sets two limits: the **minimum** can be at most **9** votes, and all the
 4. When the **minimum** has been reached, the button **Create recovered wallet** appears. A member clicks it,
    types a name and a new password, and the wallet is restored on that member's computer.
 
+   *Next release:* for a software wallet the member also chooses the **Wallet type**: **BIP84** (the default, every
+   wallet created from the next release on) or **BIP86 (Taproot, deprecated)** for a wallet created before. The
+   backup keeps the seed, not the type: with the wrong type the recovered wallet is valid but empty. See
+   [Why SegWit](/groups/why-segwit/).
+
 </Steps>
 
 <YouTube id="sRo47Et5k1I" title="Restoring a Consensus Backup" />

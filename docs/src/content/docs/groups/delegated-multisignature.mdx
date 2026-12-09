@@ -1,10 +1,17 @@
 ---
-title: Delegated Multi Signature Wallet
+title: Delegated Multi Signature Wallet (Taproot, deprecated)
 description: A Taproot bitcoin wallet that you can always spend from alone, and that K of the N people you choose can also spend from - step by step, with a higher fee signed in advance.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 import YouTube from '../../../components/YouTube.astro';
+
+:::caution[Deprecated]
+From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
+[Delegated Multi Signature Wallet](/groups/delegated/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
+:::
 
 With a Delegated Multi Signature Wallet you **delegate** the spending of a wallet to a group of people you trust, without
 giving up your own control:
@@ -17,7 +24,7 @@ can act when the director is away, an inheritance that some of your heirs can re
 
 If nobody should be able to pay alone, the owner included, use
 [Multi Signature Wallet](/groups/multi-signature/) (Taproot) or
-[Legacy Multi Signature Wallet](/groups/legacy-multisignature/): there every member is an equal signer.
+[Multi Signature Wallet (native SegWit)](/groups/multisig/): there every member is an equal signer.
 
 | | |
 |---|---|
@@ -315,6 +322,6 @@ of Ruby, step by step: [Smart Groups with Ruby](/wallet/ruby/#smart-groups-with-
 
 ## Related
 
-- [Legacy Multi Signature Wallet](/groups/legacy-multisignature/): the classic kind, where every member is an equal
+- [Multi Signature Wallet (native SegWit)](/groups/multisig/): the classic kind, where every member is an equal
   signer and nobody pays alone.
 - [How every group works](/groups/#how-every-group-works): create, invite, accept, activate.

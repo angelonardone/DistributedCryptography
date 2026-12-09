@@ -20,7 +20,8 @@ You need the words **and** the password the wallet had when it was created.
    ![The wallets page with the button Restore Wallet](../../../assets/screens/wallet/20-restore-button.png)
 
 2. Type a **name** for the wallet, choose the **network**, and choose the **wallet type**. A wallet created with
-   this application is **BIP86 (Taproot P2TR)**.
+   this application is **BIP84 (native Segwit)** from the next release, and **BIP86 (Taproot, deprecated)** if it
+   was created before. The same words with the other type give a different, empty wallet.
 
    ![Name, network and wallet type](../../../assets/screens/wallet/21-restore-type.png)
 
@@ -53,7 +54,7 @@ Your backup is still "the words + the **original** password", even if you chose 
 ### After restoring
 
 - Your **bitcoin** is back as soon as the balance is updated.
-- [Log in](/online/): you are the same user as before. Then use **Recover contacts from server** (in *Contacts*)
+- [Log in](/online/): you are the same user as before (if you chose the same wallet type). Then use **Recover contacts from server** (in *Contacts*)
   and **Recover groups from server** (in *Smart Groups*).
 - Your encrypted notes, files and passwords were stored in the wallet folder of the old computer. They come back
   only if you kept a copy of that folder.
@@ -71,8 +72,8 @@ without your words. The minimum number of members you chose has to take part.
 
 | Type | What it is |
 |---|---|
-| **BIP86** | Taproot wallets (addresses that start with `bc1p`). Our default. |
-| **BIP84** | Native SegWit wallets (addresses that start with `bc1q`) |
+| **BIP84** | Native SegWit wallets (addresses that start with `bc1q`). Our default from the next release |
+| **BIP86** | Taproot wallets (addresses that start with `bc1p`). Our default before the next release; deprecated: restore it to move its funds ([why](/groups/why-segwit/)) |
 | **BIP49** | SegWit wallets with addresses that start with `3` |
 | **BIP44** | Legacy wallets (addresses that start with `1`) |
 | **Imported WIF** | One single private key in WIF format |

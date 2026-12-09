@@ -17,8 +17,8 @@ control blocks larger than **257 bytes** invalid. That allows **7 levels**, so a
 
 ## Why it matters for our groups
 
-[Multi Signature Wallet](/groups/multi-signature/) and [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
-put **one script for every combination of K signers** in the tree, and so do the two Advanced (MuSig2) groups. Today
+The Taproot [Multi Signature Wallet](/groups/multi-signature/) and [Delegated Multi Signature Wallet](/groups/delegated-multisignature/)
+(deprecated from the next release) put **one script for every combination of K signers** in the tree, and so do the two Advanced (MuSig2) groups. Today
 a group can have up to 2000 combinations (500 in the Advanced ones), an 11-level tree. Under BIP-110, groups with
 **128 combinations or fewer** could pay with every combination. The tree is balanced: with 129 to 255 combinations
 only the ones at level 7 still work (256 minus the number of combinations), and with 256 or more none does.
@@ -50,8 +50,9 @@ What it means in practice:
 - **Advanced Delegated** and **Advanced Multi Signature** (MuSig2): the owner alone, and everybody together in the
   Advanced Multi Signature, pay without scripts and are not affected. The signing rooms of K signers have the same
   limit.
-- **[Legacy Multi Signature Wallet](/groups/legacy-multisignature/)** (addresses starting with `3`) does not use Taproot
-  trees and is not affected.
+- The native SegWit groups of the next release, [Multi Signature Wallet](/groups/multisig/),
+  [Delegated Multi Signature Wallet](/groups/delegated/) and [Time-Encrypted Vault](/groups/vault/), do not use
+  Taproot trees and are not affected: BIP-110 does not limit the size of a P2WSH script.
 - **Coins received before the split** (8 August 2026) are exempt from all the BIP-110 rules.
 - None of our scripts uses the other things BIP-110 forbids (`OP_IF` in Taproot scripts, outputs longer than 34
   bytes, the Taproot annex).

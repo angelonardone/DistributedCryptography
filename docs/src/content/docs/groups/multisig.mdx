@@ -1,25 +1,36 @@
 ---
-title: Legacy Multi Signature Wallet
-description: A classic K-of-N SegWit multisignature wallet (P2SH-P2WSH, BIP48, PSBT), step by step - create the group, receive, and approve a payment together.
+title: Multi Signature Wallet
+description: The classic K-of-N bitcoin multisignature wallet in native SegWit (P2WSH, BIP48, PSBT), step by step - create the group, receive, and approve a payment together.
 ---
 
 import { Steps } from '@astrojs/starlight/components';
 
-The Legacy Multi Signature Wallet is the **classic bitcoin multisignature wallet**: any K of the N members can sign a
+:::note[Next release]
+From the next release this is **the** Multi Signature Wallet of the application, in **native SegWit** (addresses
+`bc1q…`). It was called *Legacy Multi Signature Wallet* and used P2SH-P2WSH addresses (starting with `3`). The
+Taproot one is [deprecated](/groups/multi-signature/). Why: [Why SegWit](/groups/why-segwit/).
+:::
+
+:::caution[A Legacy group of an earlier version changes its addresses]
+The group keeps its members and its minimum, but in the next release its addresses are the native ones
+(`bc1q…`), calculated from other keys. **Before you update, move the coins of a Legacy Multi Signature group** to
+another wallet; after the update, pay them back to the group's new address.
+:::
+
+The Multi Signature Wallet is the **classic bitcoin multisignature wallet**: any K of the N members can sign a
 payment together. Every member is an equal signer, the owner included. In the app the group type is called
-**Legacy Multi-Signature Wallet**.
+**Multi Signature Wallet**.
 
 Use it when **nobody should be able to pay alone**, or when you need a multisignature wallet that follows the
-long-established standards, for example to work with other software or with existing procedures.
-[Delegated Multi Signature Wallet](/groups/delegated-multisignature/) costs less in fees and shows less on the
-blockchain, but there the owner can always pay alone.
+long-established standards, for example to work with other software or with existing procedures. If the owner must
+be able to pay alone, use the [Delegated Multi Signature Wallet](/groups/delegated/).
 
 | | |
 |---|---|
-| Addresses | SegWit P2SH-P2WSH (they start with `3`; with `2` on the test networks) |
-| Members | Up to 16, the owner included (15 when a member has a Ruby wallet). K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/) |
-| Keys | [BIP48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki), from each member's own wallet, sorted as in [BIP67](https://github.com/bitcoin/bips/blob/master/bip-0067.mediawiki) |
-| Descriptor | `sh(wsh(sortedmulti(K, ...)))`, shown by the app so other wallets can import the group |
+| Addresses | Native SegWit P2WSH (they start with `bc1q`; with `tb1q` or `bcrt1q` on the test networks). The keys stay hidden behind a hash until the group pays |
+| Members | Up to 16, the owner included (15 when a member has a Ruby wallet). K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
+| Keys | [BIP48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) (script type 2, native SegWit), from each member's own wallet, sorted as in [BIP67](https://github.com/bitcoin/bips/blob/master/bip-0067.mediawiki) |
+| Descriptor | `wsh(sortedmulti(K, ...))`, shown by the app so other wallets can import the group |
 | Signing | [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
 
 In this guide **Alice**, **Bob** and **Carol** share the wallet *Company treasury*. Any **two of the three** can
@@ -35,9 +46,9 @@ approve a payment.
 <Steps>
 
 1. Open **Online → Smart Groups** and click **Create Group**. Choose the type
-   **Legacy Multi-Signature Wallet**, type a name and click **Create**.
+   **Multi Signature Wallet**, type a name and click **Create**.
 
-   ![The group type Legacy Multi-Signature Wallet and the name of the group](../../../assets/screens/legacy/01-create-group.png)
+   ![The group type Multi Signature Wallet and the name of the group](../../../assets/screens/legacy/01-create-group.png)
 
 2. Open the group. Click **Add a contact** for each member. Set the
    **minimum amount of users to approve a spend**: this is the K of "K of N". You count as one of the N.
@@ -203,7 +214,7 @@ the two is ever paid. The other members see the new transaction the next time th
 
 If the higher fee is not enough either, or the last signer chose it already, the group starts a new payment.
 The windows are the same as in a
-[Delegated group](/groups/delegated-multisignature/#if-the-payment-gets-stuck-increase-fee).
+[Delegated group](/groups/delegated/#if-the-payment-gets-stuck-increase-fee).
 
 ## 7. See the group in another wallet (descriptors)
 
@@ -233,6 +244,11 @@ The descriptors hold only **public keys**: whoever has them can watch the group,
 show every address of the group, so share them only with people who may see its balance.
 
 ## A member with a Ruby wallet
+
+:::caution[Next release: not confirmed on devices yet]
+The screens below were taken with the P2SH-P2WSH version of this wallet. Signing the native version on Ruby, Trezor
+and Jade has not been confirmed for the next release yet. Until it is, prefer software wallets for the members.
+:::
 
 A [Ruby wallet](/wallet/ruby/) is a member like any other, and **it signs on Ruby**: no password is asked and no
 private key reaches the computer. Ruby shows each transaction and you approve it there.
@@ -289,3 +305,10 @@ declined on Ruby*, and nothing is signed or sent.
   not give two of the K signatures. The app also refuses a second group with the same members and the same
   minimum: it would have the same addresses, that is, it would be the same wallet. In both cases
   the message says which wallets or which group, and what to change.
+
+## Related
+
+- [Delegated Multi Signature Wallet](/groups/delegated/): the owner can always pay alone, and K of the members
+  can pay without the owner.
+- [How large can a group be?](/groups/group-sizes/#the-segwit-groups): the sizes of the payments.
+- [How every group works](/groups/#how-every-group-works): create, invite, accept, activate.

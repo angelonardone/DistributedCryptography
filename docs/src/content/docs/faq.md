@@ -75,8 +75,9 @@ The first two bring back your bitcoin and your identity. The third brings back t
 
 ### Can I restore my wallet in other software?
 
-Yes. It is a standard wallet: BIP 39 words, with your password as the BIP 39 passphrase, and BIP 86 (Taproot)
-addresses. Software that supports those standards can restore it. See [Bitcoin standards](/security/standards/).
+Yes. It is a standard wallet: BIP 39 words, with your password as the BIP 39 passphrase, and BIP 84 (native
+SegWit) addresses; a wallet created before the next release has BIP 86 (Taproot) addresses. Software that supports
+those standards can restore it. See [Bitcoin standards](/security/standards/).
 
 ### My computer broke. What did I lose?
 
@@ -112,24 +113,27 @@ This is a good reason not to set the minimum equal to the number of members.
 
 ## Multisignature
 
-### Which multisignature should I use, Delegated or Legacy?
+### Which multisignature should I use, Delegated or Multi Signature?
 
 It depends on who should be able to pay alone.
 
-Use [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) when the wallet is **yours** and you want
+Use the [Delegated Multi Signature Wallet](/groups/delegated/) when the wallet is **yours** and you want
 people you trust to be able to spend from it without you: you can always pay alone, and K of the N members can
-pay together. It costs less in fees and shows less on the blockchain.
+pay together.
 
-Use [Legacy Multi Signature Wallet](/groups/legacy-multisignature/) when **nobody** should pay alone, you included, or
-when you need the classic format that other wallets and tools understand.
+Use the [Multi Signature Wallet](/groups/multisig/) when **nobody** should pay alone, you included. It is the
+classic format that other wallets and tools understand.
+
+From the next release both are native SegWit (P2WSH); their Taproot versions are deprecated. See
+[Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
 
 ### Can I see my multisignature group in another wallet?
 
 Yes. The **Descriptors** button of the group's *Wallet Balance* tab shows two standard texts that
 describe all the addresses of the group. A wallet that understands descriptors, Bitcoin Core for example, shows
 the same addresses and coins from them. They hold only public keys: they can watch, never spend. See
-[Delegated Multi Signature Wallet](/groups/delegated-multisignature/#8-see-the-group-in-another-wallet-descriptors) and
-[Legacy Multi Signature Wallet](/groups/legacy-multisignature/#7-see-the-group-in-another-wallet-descriptors).
+[Delegated Multi Signature Wallet](/groups/delegated/#8-see-the-group-in-another-wallet-descriptors) and
+[Multi Signature Wallet](/groups/multisig/#7-see-the-group-in-another-wallet-descriptors).
 
 ### Do all the signers have to be connected at the same time?
 
