@@ -50,6 +50,6 @@ docker compose up -d --build
 The [HSM](/offline/hsm/) REST service is published at `http://localhost:5000/HSM/rest/...`, on this computer only.
 
 :::caution
-The HSM service has **no authentication**. Do not publish the port to networks you do not trust: keep the
+Every HSM call needs its API key. Still, do not publish the port to networks you do not trust: keep the
 `127.0.0.1:` of the port line in `docker-compose.yml`.
 :::

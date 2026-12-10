@@ -21,7 +21,8 @@ On the test networks the addresses start with `tb1q` (TestNet) and `bcrt1q` (Reg
 
 **Taproot is deprecated.** That means:
 
-- You can no longer **create** a BIP86 wallet or a Taproot group. *Create Smart Group* offers only the new types.
+- You can no longer **create** a Taproot group, or a BIP86 software or Ruby wallet (for Trezor and Jade, BIP86 is
+  still offered, marked deprecated). *Create Smart Group* offers only the new types.
 - Your existing Taproot wallets and groups keep working: they **open, receive and spend** as before, so you can move
   their funds whenever you want. In the app their names end with *(Taproot, deprecated)*.
 - Nothing is deleted. The Taproot pages are kept under **Deprecated (Taproot)** in this documentation.
@@ -97,5 +98,6 @@ You do not have to hurry: deprecated wallets and groups keep spending. When you 
 
 A new [Ruby](/wallet/ruby/) wallet is BIP84 too (Ruby firmware ruby-1.0.5), and Ruby signs every native SegWit
 group: Multi Signature, Delegated and the Time Encrypted Vault. [Trezor](/hardware-keys/trezor/) and
-[Jade](/hardware-keys/jade/) can create BIP84 wallets and sign the Multi Signature Wallet; the new Delegated group and
+[Jade](/hardware-keys/jade/) can create BIP84 wallets and sign the Multi Signature Wallet (not confirmed yet with the
+native version); the new Delegated group and
 vault work with software wallets and Ruby only, for now.

@@ -88,7 +88,8 @@ A [Trezor wallet](/hardware-keys/trezor/) uses a Trezor as it comes from the fac
 - **Utility keys:** the Trezor computes a secret from its words for Distributed Cryptography, without showing
   anything. The utility keys come from that secret, every time the wallet is opened.
 - **Smart Groups:** the official firmware signs Taproot payments only the simple way (one key). So a Trezor can be a
-  member of a **Multi Signature Wallet**, but cannot sign for the Taproot group wallets. It never gives its
+  member of a **Multi Signature Wallet**, but cannot sign for the Delegated group, the vault or the Taproot group
+  wallets. It never gives its
   seed, so it cannot be backed up in a group: its backup is its words.
 
 ### Jade
@@ -129,8 +130,8 @@ additions we made to Ruby.
 
 | Wallet type | Ruby | Trezor | Jade |
 |---|---|---|---|
-| BIP86 (Taproot, addresses `bc1p…`) | yes | yes (the default; deprecated from the next release) | yes (the default; deprecated from the next release) |
-| BIP84 (native SegWit, `bc1q…`) | — | yes (the default from the next release) | yes (the default from the next release) |
+| BIP86 (Taproot, addresses `bc1p…`) | yes (deprecated from the next release) | yes (the default; deprecated from the next release) | yes (the default; deprecated from the next release) |
+| BIP84 (native SegWit, `bc1q…`) | yes (the only type from the next release, ruby-1.0.5) | yes (the default from the next release) | yes (the default from the next release) |
 | BIP49 (SegWit in P2SH, `3…`) | — | yes | yes |
 | BIP44 (Legacy, `1…`) | — | yes | yes |
 
@@ -160,14 +161,15 @@ software wallet of another type only receives and pays.
 | [Consensus Backup](/groups/consensus-backup/): back up **this** wallet | yes: Ruby splits its own seed | — the Trezor never gives its seed | — the Jade never gives its seed |
 | [Consensus Backup](/groups/consensus-backup/): keep **somebody else's** backup, as a member | yes | yes | yes |
 | [Consensus Backup](/groups/consensus-backup/): restore a backed-up wallet **onto the device** | yes, onto a new Ruby | — | — |
-| [Time-Encrypted Vault](/groups/time-encrypted-vault/): the owner | yes | — | — |
-| [Time-Encrypted Vault](/groups/time-encrypted-vault/): a member of the restore group | yes | yes | yes |
-| [Time-Encrypted Vault](/groups/time-encrypted-vault/): a member of the bounty group | yes | — | — |
+| [Time-Encrypted Vault](/groups/vault/) (both versions): the owner | yes | — | — |
+| [Time-Encrypted Vault](/groups/vault/) (both versions): a member of the restore group | yes | yes | yes |
+| [Time-Encrypted Vault](/groups/vault/) (both versions): a member of the bounty group | yes | — | — |
 | [Multi Signature Wallet](/groups/multisig/) | yes | yes, any wallet type (one wallet per Trezor in a group) | yes, any wallet type (one wallet per Jade in a group) |
-| [Delegated Multi Signature Wallet](/groups/delegated-multisignature/) | yes | — | — |
-| [Advanced Delegated Multi Signature Wallet](/groups/advanced-delegated-multisignature/) | yes | — | — |
-| [Multi Signature Wallet](/groups/multi-signature/) | yes | — | — |
-| [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/) | yes | — | — |
+| [Delegated Multi Signature Wallet](/groups/delegated/) (native SegWit, next release) | yes (ruby-1.0.5) | — | — |
+| [Delegated Multi Signature Wallet (Taproot, deprecated)](/groups/delegated-multisignature/) | yes | — | — |
+| [Advanced Delegated Multi Signature Wallet (Taproot, deprecated)](/groups/advanced-delegated-multisignature/) | yes | — | — |
+| [Multi Signature Wallet (Taproot, deprecated)](/groups/multi-signature/) | yes | — | — |
+| [Advanced Multi Signature Wallet (Taproot, deprecated)](/groups/advanced-multi-signature/) | yes | — | — |
 | [Shared passwords](/groups/shared-passwords/) | yes | yes | yes |
 | [Group Chat](/groups/group-chat/) | yes | yes | yes |
 | A group payment with extra fee levels | one confirmation for all the levels | one confirmation per level | one confirmation per level |
@@ -183,8 +185,8 @@ once and says why. Nothing is half done.
 
 - **You already have a Trezor or a Jade:** use it. Your payments and your Multi Signature Wallets are signed on
   it, and everything else in the application works.
-- **You want every Smart Group on a hardware key** (the Taproot group wallets, a backup of the hardware key wallet
-  itself, the bounty of a Time-Encrypted Vault): only Ruby does that today.
+- **You want every Smart Group on a hardware key** (the Delegated group, a backup of the hardware key wallet
+  itself, the Time-Encrypted Vault): only Ruby does that today.
 - **You want the cheapest device:** Ruby, on a USD 40 board. Until its signed firmware is out, use it for learning and
   small amounts.
 

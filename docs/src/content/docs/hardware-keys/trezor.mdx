@@ -123,7 +123,7 @@ A Trezor wallet of **any** type can log in, have contacts and be in a group. Wha
 | [Multi Signature Wallet](/groups/multisig/) | be a member or the owner, with a wallet of any type. Each member must use a device of their own: two wallets of the same Trezor (for example its BIP84 and its BIP86 wallets) have the same keys for these groups, so they can not both be in one group. Joining asks nothing on the Trezor. Each payment is confirmed on the Trezor, once per fee level |
 | [Group Chat](/groups/group-chat/), [Shared passwords](/groups/shared-passwords/) | yes |
 | [Consensus Backup](/groups/consensus-backup/), [Time-Encrypted Vault](/groups/time-encrypted-vault/) restore group | keep **somebody else's** backup, as a member. Nothing is asked on the Trezor |
-| Delegated, Multi Signature and the two Advanced wallets | no: the Trezor signs Taproot only the simple way |
+| Delegated Multi Signature (native SegWit and Taproot), the Taproot Multi Signature and the two Advanced wallets | no: the Trezor signs only plain multisignature scripts, and Taproot only the simple way |
 | A backup of **this** wallet (Consensus Backup, Time-Encrypted Vault) | no: the Trezor never gives its seed. Its backup is its words |
 | The bounty group of a Time-Encrypted Vault | no |
 

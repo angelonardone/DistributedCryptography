@@ -22,9 +22,8 @@ giving up your own control:
 It fits money that must stay available if you are not: a family reserve, the funds of a company whose partners
 can act when the director is away, an inheritance that some of your heirs can reach together.
 
-If nobody should be able to pay alone, the owner included, use
-[Multi Signature Wallet](/groups/multi-signature/) (Taproot) or
-[Multi Signature Wallet (native SegWit)](/groups/multisig/): there every member is an equal signer.
+If nobody should be able to pay alone, the owner included, use the
+[Multi Signature Wallet](/groups/multisig/): there every member is an equal signer.
 
 | | |
 |---|---|
@@ -64,10 +63,14 @@ For measured sizes of many K-of-N combinations, see
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Delegation MultiSignature**,
+1. :::note
+   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type: the name *Delegated Multi Signature Wallet* now creates the [native SegWit group](/groups/delegated/).
+   :::
+
+   Open **Online → Smart Groups** and click **Create Group**. Choose the type **Delegated Multi Signature Wallet**,
    type a name and click **Create**.
 
-   ![The group type Delegation MultiSignature and the name of the group](../../../assets/screens/delegated/01-create-group.png)
+   ![The group type and the name of the group](../../../assets/screens/delegated/01-create-group.png)
 
 2. Open the group. Click **Add a contact** for each member. Set the
    **minimum amount of users to approve a spend**: this is the K of "K of N". You are **not** one of the N: you
@@ -286,7 +289,7 @@ members the texts are long.
 ## With a Ruby wallet
 
 A [Ruby wallet](/wallet/ruby/) can be the **owner** of the group or one of its **members**. Creating, accepting and
-activating are the same as above (the owner activates with the password of the wallet file; nothing is asked on
+activating are the same as above (no password is asked, and nothing on
 Ruby). In every payment no password is asked: the button says **Send Coins (confirm on Ruby)**, and you check and
 approve the payment on Ruby.
 

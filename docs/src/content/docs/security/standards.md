@@ -16,7 +16,7 @@ your backups and your group wallets can be opened by other wallets that follow t
 | [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki) | Taproot single-key accounts | The default until the next release; deprecated (restore only) |
 | [BIP 49](https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki) | SegWit nested in P2SH accounts | Wallet type |
 | [BIP 44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) | The legacy format of deterministic wallets | Wallet type |
-| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Multi Signature Wallet](/groups/multisig/) (script type 2, native SegWit) |
+| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Multi Signature Wallet](/groups/multisig/) (script type 2, native SegWit, from the next release; script type 1 before) |
 | [BIP 85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) | Child seeds made from a master seed | [Hot wallets](/wallet/ruby-hot-wallets/) made by Ruby from its words; the utility keys of a [Jade wallet](/hardware-keys/jade/) |
 | [SLIP-132](https://github.com/satoshilabs/slips/blob/master/slip-0132.md) | `ypub` / `zpub` key formats | The extended keys of BIP49 and BIP84 wallets |
 | [SLIP-11](https://github.com/satoshilabs/slips/blob/master/slip-0011.md) | Symmetric encryption of values on a hardware wallet | The utility keys of a [Trezor wallet](/hardware-keys/trezor/), computed by the Trezor when the wallet is opened |
@@ -92,8 +92,9 @@ import it and see the same addresses.
 - **Signed messages:** every message between wallets, and the [anonymous login](/online/), are signed with
   [BIP 322](https://github.com/bitcoin/bips/blob/master/bip-0322.mediawiki), the standard for messages signed by a
   bitcoin address.
-- **Messages travel over Nostr** ([NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md)): signed
-  events with BIP 340 Schnorr signatures, encrypted end to end by the wallet before they are sent.
+- **Chat travels over Nostr** ([NIP-01](https://github.com/nostr-protocol/nips/blob/master/01.md)): signed
+  events with BIP 340 Schnorr signatures, encrypted end to end by the wallet before they are sent. The other
+  messages (invitations, signatures of the groups, restores) go through our server's mailbox, encrypted the same way.
 - **Balances and payments** use the
   [Electrum protocol](https://electrumx-spesmilo.readthedocs.io/en/latest/protocol.html) (plain or over TLS), with
   the server [you choose](/wallet/servers/).
@@ -112,6 +113,6 @@ It works on **MainNet** (real bitcoin) and on the test networks.
 | AES-256-GCM | The wallet file, every piece of data, and files (in pieces of 64 KiB) |
 | ECIES (secp256k1, the "BIE1" format of Electrum) | Locks each random AES key with the public key of the person who may open it: messages, chat, backup shares, files |
 | HKDF ([RFC 5869](https://www.rfc-editor.org/rfc/rfc5869)) | The keys of encrypted files |
-| HMAC-SHA256 ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104)) | Shared records of a group (the server sees only opaque tags) and the API key of the HSM |
+| HMAC-SHA256 ([RFC 2104](https://www.rfc-editor.org/rfc/rfc2104)) | Shared records of a group (the server sees only opaque tags) and the optional signed requests of the HSM |
 
 See [Security](/security/) for how these pieces protect your wallet.

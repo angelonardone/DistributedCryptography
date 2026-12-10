@@ -58,7 +58,7 @@ In this guide **Alice** backs up her wallet with **Bob** and **Carol**: one vote
    ![The list of contacts to choose from](../../../assets/screens/backup/05-select-contact.png)
 
 3. Set the **number of votes** of each member, and the **minimum amount of votes to recover the backup**. The
-   minimum must be more than one. A member with more votes has more weight.
+   minimum must be more than one, and every member needs at least one vote. A member with more votes has more weight.
 
    Then click **Send invitation to group members**.
 
@@ -203,7 +203,9 @@ The owner's wallet does not need to be a Ruby wallet for this: any backed-up wal
    ![Enter New PIN on Ruby](../../../assets/screens/ruby/backup-04-ruby-new-pin.png)
 
 4. Ruby is **Active**, with the same fingerprint, and the recovered wallet is in the list of wallets. It is the
-   owner's wallet, now with its keys on Ruby: open it with the password and the PIN.
+   owner's wallet, now with its keys on Ruby: open it with the password and the PIN. Ruby restores it as a BIP84
+   wallet: a wallet made before the next release (BIP86, Taproot) has its coins on other addresses, so restore it
+   to a **Software** wallet with the type **BIP86** instead.
 
    ![Ruby active, with the fingerprint of the recovered wallet](../../../assets/screens/ruby/backup-05-ruby-active.png)
 
@@ -216,7 +218,8 @@ in progress*.
 
 ![The Signatures tab of the owner with no restore in progress](../../../assets/screens/backup/14-signatures-idle.png)
 
-As the owner you get a **warning as soon as any member signs**, the next time you open your wallet. The tab then
+As the owner you get a **warning as soon as any member signs**, the next time you open your wallet. The warning
+reaches you only if that member still has you as a contact; if not, the member is told that you were not notified. The tab then
 shows *Restore IN PROGRESS*, with the member who signed and the time.
 
 **If you did not ask for the restore, click Stop Restore.**
@@ -232,7 +235,8 @@ erased. The status changes to *Restore STOPPED by the owner*.
 
 :::danger[Stop it before the minimum is reached]
 *Stop Restore* works while the restore is still **in progress**. Once the minimum has been reached, the secret
-has already been rebuilt and it cannot be taken back. If that happens and you did not want it, **move your funds
+has already been rebuilt and it cannot be taken back: the tab says *Restore COMPLETED*, and the member whose
+signature reached the minimum sees *The group has been RESTORED*. If that happens and you did not want it, **move your funds
 to a new wallet at once**.
 :::
 
@@ -256,5 +260,6 @@ The videos were recorded with an earlier version. The pages look a little differ
 ## Related
 
 - [Restore a wallet](/wallet/restore/)
-- [Time-Encrypted Vault](/groups/time-encrypted-vault/): the same idea, but the members can only restore after a
+- [Time-Encrypted Vault](/groups/vault/): the same idea, but the members can only restore after a
   date.
+- [Hardware keys](/hardware-keys/): a Trezor or Jade wallet can not be backed up with a Consensus Backup.

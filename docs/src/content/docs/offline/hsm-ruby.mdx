@@ -110,3 +110,12 @@ repeat step 3.
 The HSM on Ruby comes from the words of the wallet: a new Ruby with the same words serves the same keys. After
 [Replace a lost or broken Ruby](/wallet/ruby-replace/) (or a restore of the words), open the HSM page and set the
 generation you wrote down with **Set generation** (Ruby asks): a new Ruby starts at generation 1.
+
+## Good to know
+
+- **Start the HSM on Ruby** works only from a browser on the computer that runs the application.
+- The HSM on Ruby accepts **HMAC-signed requests only**; the option is fixed on its page.
+- **Find my generation** is not offered for the HSM on Ruby: write the generation down, and use **Set generation**.
+- `decrypt` and `reencrypt` take encrypted messages of at most 12,288 characters.
+- Ruby keeps at most 16 rotations that are not finished yet.
+- Ruby's HSM screen shows the fingerprint of the wallet, the type (`BIP84` or `BIP86`) and the generation.

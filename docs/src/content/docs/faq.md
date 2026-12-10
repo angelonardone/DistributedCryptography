@@ -27,7 +27,7 @@ money, and we cannot give your keys to anybody.
 No. A wallet whose keys are in a file on your computer, protected by your password, is enough for most people.
 
 If you want the keys out of the computer, **Ruby** is our own hardware key: a small device with a screen and three
-buttons, built on an M5Stack Basic board that costs about USD 40 (or, with the next Ruby firmware, an M5Stack FIRE,
+buttons, built on an M5Stack Basic board that costs about USD 40 (or an M5Stack FIRE,
 about USD 50, for larger group payments). Ruby creates your words on its own screen,
 keeps the keys, and signs every payment after you check it on the device. A Ruby wallet does everything a
 software wallet does, backups with people you trust and shared wallets included. See [Ruby hardware key](/wallet/ruby/).
@@ -48,7 +48,9 @@ your own use, but not distribute changed versions.
 
 ### I forgot my password. Can you reset it?
 
-No. Nobody can. Your password is not stored anywhere, and it is part of how your keys are made.
+No. Nobody can. Your password is not stored anywhere, and in a software wallet it is part of how your keys are
+made. (In a [Ruby](/wallet/ruby/), Trezor or Jade wallet it is not: the password only protects the wallet file, and
+the words alone restore the wallet.)
 
 What you can do depends on what you prepared:
 
@@ -60,14 +62,16 @@ What you can do depends on what you prepared:
 
 ### I have my words. Why can I not restore my wallet?
 
-Because the wallet is made from **your words and your password together**. In the restore page, the field
-*passphrase* must contain the password the wallet had when it was created. With another password you get a
+Because a software wallet is made from **your words and your password together**. In the restore page, the field
+*passphrase* must contain the password the wallet had when it was created (leave it empty for the words of a
+[Ruby](/wallet/ruby/#no-bip39-passphrase), Trezor or Jade wallet), and the wallet type must be the one it had
+(BIP86 for a wallet created before the next release). With another password you get a
 valid, but different and empty, wallet. See [Restore a wallet](/wallet/restore/).
 
 ### What exactly do I need to keep safe?
 
 1. **Your words.**
-2. **Your password.** Keep it in a different place from the words.
+2. **Your password** (software wallet). Keep it in a different place from the words.
 3. **A copy of your wallet folder**, for your encrypted notes, files and passwords.
 
 The first two bring back your bitcoin and your identity. The third brings back the things you stored. With a
@@ -75,7 +79,8 @@ The first two bring back your bitcoin and your identity. The third brings back t
 
 ### Can I restore my wallet in other software?
 
-Yes. It is a standard wallet: BIP 39 words, with your password as the BIP 39 passphrase, and BIP 84 (native
+Yes. It is a standard wallet: BIP 39 words, with your password as the BIP 39 passphrase (none in a Ruby, Trezor or
+Jade wallet), and BIP 84 (native
 SegWit) addresses; a wallet created before the next release has BIP 86 (Taproot) addresses. Software that supports
 those standards can restore it. See [Bitcoin standards](/security/standards/).
 

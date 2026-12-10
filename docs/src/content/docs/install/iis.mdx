@@ -64,7 +64,7 @@ created on the server itself, or copied from another installation: see [Creating
 ## Creating wallets
 
 Through the public address the page shows the list of wallets and nothing else. The buttons **Create a new
-Wallet**, **Restore Wallet**, **Create/Restore Advance Brain Wallet** and **Configuration** appear only when the
+Wallet**, **Restore Wallet** and **Create/Restore Advance Brain Wallet** appear only when the
 page is opened **on the server itself**, at `http://localhost:5000/wallet.wallets`.
 
 There are two ways to put a wallet on the server:
@@ -109,5 +109,6 @@ application. The rest is the same.
 
 :::danger[Think before exposing a wallet to the internet]
 Anyone who can open the site can see the list of wallets and try passwords. Use HTTPS, restrict who can reach
-the site, and remember that the [HSM](/offline/hsm/) REST service has no authentication.
+the site, and remember that the [HSM](/offline/hsm/) REST service is reached with its API key only: keep that key
+secret, and its port off networks you do not trust.
 :::

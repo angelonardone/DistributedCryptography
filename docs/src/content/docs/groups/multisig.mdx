@@ -74,7 +74,8 @@ When every member has accepted, open the group and click **Activate Group**.
 
 ![All members accepted, and the button Activate Group](../../../assets/screens/legacy/04-activate.png)
 
-The group now has two more tabs: **Wallet Balance** and **Signatures**.
+The group now has more tabs: **Wallet Balance**, **Signatures**, **Transactions**, **Addresses** and
+**Payment Requests**.
 
 ## 4. Receive
 
@@ -104,7 +105,7 @@ higher fee the last signer does not choose stays ready for any member to send.
 1. In the **Wallet Balance** tab click **Send**.
 
 2. Type the **amount**, the **address** to pay and a **description**. The description is what the other members
-   will see, so say what the payment is for. Click **Next**.
+   will see, so say what the payment is for; it is required. Click **Next**.
 
    ![The payment: amount, address and description](../../../assets/screens/legacy/07-send-form.png)
 
@@ -161,8 +162,9 @@ coin with the right key.
 
 3. What happens next depends on how many signatures are still missing:
 
-   - **More signatures are needed after yours.** The window shows the two fees the first signer set. You
-     choose nothing: click **Send Coins**. You sign both.
+   - **More signatures are needed after yours.** The window shows the two fees the first signer set (or only one,
+     *Fee set by the first signer*, if no higher fee was offered). You choose nothing: click **Send Coins**. You
+     sign them all.
    - **Yours is the last signature.** Choose the **Fee to pay**:
      - **Normal fee**: the payment is sent with the calculated fee, and you sign the higher fee too. It stays
        ready: if the payment gets stuck, any member can send it with one click.

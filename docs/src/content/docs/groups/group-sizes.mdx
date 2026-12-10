@@ -27,13 +27,13 @@ limits are simple:
 
 ### Every minimum and maximum
 
-The application checks these numbers when the owner saves the group or sends the invitations, before anybody is
+The application checks these numbers when the owner saves the group, sends the invitations or activates it, before anybody is
 invited, and shows the message of the last column.
 
-| Group | Who | Fewest | Most | Message when there are too many |
+| Group | Who | Fewest | Most | Message |
 |---|---|---:|---:|---|
 | [Multi Signature Wallet](/groups/multisig/) | signers, the owner included | 2 (the owner and 1 member) | **15** (the owner and 14 members) | *A Multi Signature group can have at most 15 signers: you and 14 other users* |
-| | minimum (K) | 1 | all the signers, at most **15** | *The "Minimum amount of users to approve a spend" cannot be more than 15* |
+| | minimum (K) | 1 | all the signers, at most **15** | *The "Minimum amount of users to approve a spend" cannot be more than 15* (or *… cannot be more than the users selected plus you*) |
 | [Delegated Multi Signature Wallet](/groups/delegated/) | members, **without** the owner | 2 | **14** | *A Delegated Multi Signature group can have at most 14 members besides you* |
 | | minimum (K) of the members | 1 | all the members | *… cannot be more than the amount of users selected* |
 | | the owner | pays alone, always | | |
@@ -104,8 +104,9 @@ test network):
 The **owner paying alone** needs only one signature, but carries the whole script too: 371 vB with 3 members, about
 25 vB more for each additional member (3 coins, with change).
 
-**Time-Encrypted Vault**: the owner moving a bounty of 2 coins, 255 vB; a bounty member collecting a bounty of
-1 coin, 157 vB.
+**Time-Encrypted Vault**, with one bounty member: a bounty member collecting a bounty of 1 coin, 140 vB
+(measured); the owner moving a bounty of 2 coins to the new bounty address, about 234 vB. Each additional bounty
+member adds about 8.5 vB per coin.
 
 ### Ruby
 

@@ -53,7 +53,7 @@ in any city or country: the savings of a family, the treasury of a team spread o
 a time to pay. Choose the others when the signers are rarely online at the same time.
 
 When nobody should pay alone, not even the creator, use the
-[Advanced Multi Signature Wallet](/groups/advanced-multi-signature/).
+[Multi Signature Wallet](/groups/multisig/).
 
 ## How it works
 
@@ -81,7 +81,11 @@ time runs out, the app restarts) the session is closed and a new one starts with
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type
+1. :::note
+   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type.
+   :::
+
+   Open **Online → Smart Groups** and click **Create Group**. Choose the type
    **Advanced Delegated Multi Signature Wallet**, type a name and click **Create**.
 
    ![The group type Advanced Delegated Multi Signature Wallet and the name of the group](../../../assets/screens/advdelegated/01-create-group.png)
@@ -101,7 +105,7 @@ Each member opens **Online → Smart Groups** in their own wallet and clicks **A
 
 ## 3. Activate the group (owner)
 
-When every member has accepted, open the group and click **Activate Group**, then type your password. From now on
+When every member has accepted, open the group and click **Activate Group** (no password is asked). From now on
 the members and the minimum do not change.
 
 ![All the invitations accepted and the button Activate Group](../../../assets/screens/advdelegated/04-activate.png)
@@ -217,7 +221,7 @@ these descriptors; our tests check it on every release.
 ## With a Ruby wallet
 
 A [Ruby wallet](/wallet/ruby/) can be the **owner** of the group or one of its **members**. Creating, accepting and
-activating are the same as above (the owner activates with the password of the wallet file; nothing is asked on
+activating are the same as above (no password is asked, and nothing on
 Ruby). No password is asked in any payment: Ruby signs, after you check the payment on its screen.
 
 - **The owner pays alone** ([step 5](#5-the-owner-pays-alone)): the *Pay alone* form has no password box. Click
@@ -236,7 +240,7 @@ same for both Advanced wallets) and [Smart Groups with Ruby](/wallet/ruby/#smart
 - **Online, not in person.** The signers never have to be in the same place: each one signs from their own wallet,
   anywhere in the world. What they share is the time: if a signer is not online during those minutes, the session
   cannot complete - open it again at a time that suits everybody, or use the
-  [Delegated Multi Signature Wallet](/groups/delegated-multisignature/), which is signed one after the other.
+  [Delegated Multi Signature Wallet](/groups/delegated/), which is signed one after the other.
 - **Nothing secret travels.** A session only carries the payment, the public nonces and the partial signatures,
   encrypted for each member.
 - **Back up your own wallet** as usual: your keys of the group come from it.

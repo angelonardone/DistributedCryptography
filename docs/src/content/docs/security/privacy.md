@@ -53,7 +53,8 @@ sell or hand over.
 
 ## If our servers disappeared
 
-- Your **bitcoin** is not affected. Your wallet is standard (BIP 39 and BIP 86) and can be restored with your
-  words and your password, in this application or in other software that supports those standards.
+- Your **bitcoin** is not affected. Your wallet is standard (BIP 39 and BIP 84; BIP 86 for a wallet created before
+  the next release) and can be restored with your words and your password (only the words for a Ruby, Trezor or
+  Jade wallet), in this application or in other software that supports those standards.
 - Your **offline tools** keep working.
 - The online features (contacts, chat, Smart Groups) need the servers.

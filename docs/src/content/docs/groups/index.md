@@ -74,8 +74,9 @@ One question decides it: **can the owner pay alone?**
 | **Nobody pays alone** (the creator is one more signer) | [Multi Signature Wallet](/groups/multisig/) |
 
 Both are native SegWit (P2WSH): until the group pays, its addresses show only a hash; the payment shows the script
-with the keys of the group. Both have up to 16 members, and the members sign one after the other, whenever each one
-can.
+with the keys of the group. A Multi Signature Wallet has up to 15 signers, you included; a Delegated one has you and up to 14 members
+([every minimum and maximum](/groups/group-sizes/#every-minimum-and-maximum)). The members sign one after the
+other, whenever each one can.
 
 Both can show their **descriptors**, so another wallet can watch the group without our software. The guide
 [Bitcoin multisignature: a practical guide](/guides/multisig/) compares the costs with real numbers, and

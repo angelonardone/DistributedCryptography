@@ -44,7 +44,7 @@ and to test, on TestNet or with small amounts.
   (PSRAM)** (about USD 50, the red one; firmware ruby-1.0.2 or later). These are the boards we test. Other ESP32 boards supported by Jade
   can run Ruby too, but we do not test each one.
 - The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
-  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`;
+  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`; tag `ruby-1.0.5` for the next release;
   `Dockerfile.m5basic` for the M5Stack Basic, `Dockerfile.m5fire` for the FIRE), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
@@ -81,13 +81,16 @@ reach 17 KB, but a larger group does quickly.
 | Price (M5Stack's store) | about USD 40 | about USD 50 |
 | Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
 | Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
-| Personal wallet: coins in one payment | up to 89 | up to 256 |
+| Personal wallet: coins in one payment ¹ | up to 89 | up to 256 |
 | A member of a Delegated or Multi Signature group of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
 | The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
 | A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
 | Ruby firmware | ruby-1.0.2 or later (`Dockerfile.m5basic`) | ruby-1.0.2 or later (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
 | Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
+
+¹ Measured with ruby-1.0.4. From the next release (ruby-1.0.5) the application also sends Ruby the transaction that
+created each coin, so fewer coins fit in the 17 KB of the M5Stack Basic; this has not been measured yet.
 
 The numbers for every group, with and without a higher fee, are in
 [How many coins in one payment on Ruby](/groups/group-sizes/#how-many-coins-in-one-payment-on-ruby), with what the
@@ -140,8 +143,8 @@ The application looks for Ruby by itself; **Find Ruby** searches again if you pl
 - [Make hot wallets](/wallet/ruby-hot-wallets/): everyday software wallets made by Ruby from its words (BIP85),
   for small amounts.
 - [Ruby's menus](/wallet/ruby-menus/): settings, Change PIN, Duress PIN, OTP, registered groups, BIP85 and the rest.
-- [Use Ruby in a Smart Group](#smart-groups-with-ruby): Legacy, Delegated, Multi Signature, the two Advanced
-  (MuSig2) wallets and Group Chat.
+- [Use Ruby in a Smart Group](#smart-groups-with-ruby): Multi Signature, Delegated, the Time-Encrypted Vault, the
+  deprecated Taproot groups and Group Chat.
 
 ### Send a payment
 
@@ -205,19 +208,19 @@ limits (the scripts of each member), and every group the size of one payment. Ea
 | [Delegated Multi Signature](/groups/delegated/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | be the **owner** who pays alone, or a member who signs |
 | [Time Encrypted Vault](/groups/vault/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | everything, as in the Taproot vault below: owner, restore member, bounty member |
 | [Delegated Multi Signature (Taproot, deprecated)](/groups/delegated-multisignature/#with-a-ruby-wallet) | be the **owner** who pays alone, or a member who signs |
-| [Multi Signature](/groups/multi-signature/#with-a-ruby-wallet) | create the group or be a signer |
-| [Advanced Delegated Multi Signature](/groups/advanced-delegated-multisignature/#with-a-ruby-wallet) (MuSig2) | be the owner who pays alone, or a member in the signing rooms |
-| [Advanced Multi Signature](/groups/advanced-multi-signature/#with-a-ruby-wallet) (MuSig2) | create the group or be a signer in the signing rooms |
+| [Multi Signature (Taproot, deprecated)](/groups/multi-signature/#with-a-ruby-wallet) | create the group or be a signer |
+| [Advanced Delegated Multi Signature](/groups/advanced-delegated-multisignature/#with-a-ruby-wallet) (MuSig2, deprecated) | be the owner who pays alone, or a member in the signing rooms |
+| [Advanced Multi Signature](/groups/advanced-multi-signature/#with-a-ruby-wallet) (MuSig2, deprecated) | create the group or be a signer in the signing rooms |
 | [Group Chat](/groups/group-chat/) | everything: nothing is asked on Ruby |
-| [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) | back up a Ruby wallet (**Ruby splits its own seed**, firmware ruby-1.0.0), or restore any backed-up wallet onto a new Ruby |
-| [Time-Encrypted Vault](/groups/time-encrypted-vault/) | [everything](/groups/time-encrypted-vault/#with-a-ruby-wallet): be the owner (Ruby splits its seed, and signs when the bounty is moved to a new date or taken back), a member of the restore group (it can recover the wallet onto a new Ruby), or a member of the bounty group who collects the **bounty** on Ruby (firmware ruby-1.0.1) |
+| [Consensus Backup](/groups/consensus-backup/#with-a-ruby-wallet) | back up a Ruby wallet (**Ruby splits its own seed**, firmware ruby-1.0.0), or restore any backed-up wallet onto a new Ruby (the seed is put back together on the computer of the member who restores, and sent encrypted to Ruby) |
+| [Time-Encrypted Vault (Taproot, deprecated)](/groups/time-encrypted-vault/) | [everything](/groups/time-encrypted-vault/#with-a-ruby-wallet): be the owner (Ruby splits its seed, and signs when the bounty is moved to a new date or taken back), a member of the restore group (it can recover the wallet onto a new Ruby), or a member of the bounty group who collects the **bounty** on Ruby (firmware ruby-1.0.1) |
 
 ### The first time: register the group on Ruby
 
 The first time Ruby pays with a Delegated group (native SegWit or Taproot), a Taproot Multi Signature group or one of
 the two Advanced wallets, it asks to **register** the group. It is done once per group and Ruby. Registered, Ruby calculates the group's addresses by
 itself: it recognises the **change** that goes back to the group and does not show it, so you only check the payment
-and the fee. (A Legacy group is registered in the same way, with its own screens: see its
+and the fee. (A Multi Signature Wallet is registered in the same way, with its own screens: see its
 [page](/groups/multisig/#the-first-time-register-the-group-on-ruby).)
 
 | | |
@@ -256,7 +259,7 @@ declined on Ruby*, and nothing is signed or sent.
 
 ## Your backup is the words
 
-A Ruby wallet uses **no passphrase**: the 12 (or 24) words **alone** are the wallet. The wallet password only
+A Ruby wallet uses **no passphrase**: the words (12 or 24, or 15, 18 or 21 for a restored wallet) **alone** are the wallet. The wallet password only
 protects the wallet file on this computer.
 
 :::caution[Different from a software wallet]
@@ -269,7 +272,7 @@ What happens if something is lost:
 | Lost or stolen | What it means | What to do |
 |---|---|---|
 | Ruby alone | the thief cannot use it: it needs your wallet file and its password | [restore the words](/wallet/ruby-restore/) on a new Ruby |
-| the computer, with the password | no words and no spending keys there (your messages and files, yes) | — |
+| the computer, with the password | no words and no spending keys of Ruby there (your messages and files, yes, and the [hot wallets](/wallet/ruby-hot-wallets/), which are software wallets) | move the funds of the hot wallets |
 | the computer and Ruby, with the password | the weak point of an oracle inside the wallet: whoever has all three can try PINs without limit | move the funds at once with your words |
 | the computer (the wallet file) | Ruby stays locked: its oracle was in that file | reset Ruby, [restore the words](/wallet/ruby-restore/) on it |
 | three wrong PINs | Ruby erases its key | [restore the words](/wallet/ruby-restore/) |

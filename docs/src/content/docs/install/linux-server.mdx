@@ -131,7 +131,7 @@ folder. **Include `/var/lib/distcrypt` in your backups.**
 ## Creating wallets
 
 Through the public address the page shows the list of wallets and nothing else. The buttons **Create a new
-Wallet**, **Restore Wallet**, **Create/Restore Advance Brain Wallet** and **Configuration** appear only when the
+Wallet**, **Restore Wallet** and **Create/Restore Advance Brain Wallet** appear only when the
 page is opened **on the server itself**, at `http://localhost:5000/wallet.wallets`.
 
 There are two ways to put a wallet on the server:
@@ -170,8 +170,7 @@ sudo chown -R distcrypt:distcrypt /opt/DistributedCryptography
 sudo systemctl start distcrypt
 ```
 
-The wallets are not in `/opt`, so they are not touched. If step 3 applies to the version you install, repeat its
-second command.
+The wallets are not in `/opt`, so they are not touched.
 
 ## If something does not work
 
@@ -182,5 +181,6 @@ sudo journalctl -u distcrypt -e
 
 :::danger[Think before exposing a wallet to the internet]
 Anyone who can open the site can see the list of wallets and try passwords. Use HTTPS, restrict who can reach
-the site, and remember that the [HSM](/offline/hsm/) REST service has no authentication.
+the site, and remember that the [HSM](/offline/hsm/) REST service is reached with its API key only: keep that key
+secret, and its port off networks you do not trust.
 :::

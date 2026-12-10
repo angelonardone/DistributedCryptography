@@ -39,7 +39,9 @@ notice that you received a chat from that contact.
 ## How it is protected
 
 - Every message is **encrypted on your computer for your contact's chat key**. Only their wallet can read it.
-- Messages travel over [Nostr](https://nostr.com/) relays. A relay only sees encrypted data.
+- Messages travel over [Nostr](https://nostr.com/) relays. A relay cannot read them, but it can see which user
+  names write to each other, and when.
+- Every message is **signed** by its sender. A message that was changed or forged is dropped.
 - The history of each conversation is stored on your computer, in your wallet folder, encrypted with a key of
   your wallet.
 

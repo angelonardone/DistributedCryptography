@@ -70,7 +70,11 @@ used once.
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Advanced Multi Signature Wallet**,
+1. :::note
+   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type.
+   :::
+
+   Open **Online → Smart Groups** and click **Create Group**. Choose the type **Advanced Multi Signature Wallet**,
    type a name and click **Create**.
 
    ![The group type Advanced Multi Signature Wallet and the name of the group](../../../assets/screens/advmulti/01-create-group.png)
@@ -90,7 +94,7 @@ Each signer opens **Online → Smart Groups** in their own wallet and clicks **A
 
 ## 3. Activate the group (creator)
 
-When every signer has accepted, open the group and click **Activate Group**, then type your password.
+When every signer has accepted, open the group and click **Activate Group** (no password is asked).
 
 ![All the invitations accepted and the button Activate Group](../../../assets/screens/advmulti/04-activate.png)
 
@@ -169,7 +173,7 @@ are the scripts of K signers. Bitcoin Core 30 and later derive every address of 
 ## With a Ruby wallet
 
 A [Ruby wallet](/wallet/ruby/) can **create** the group or be one of its **signers**. Creating, accepting and
-activating are the same as above (the creator activates with the password of the wallet file; nothing is asked on
+activating are the same as above (no password is asked, and nothing on
 Ruby). In the signing room no password is asked: Ruby signs, after you check the payment on its screen. Keep Ruby
 **connected and unlocked** during the whole session.
 
@@ -217,7 +221,7 @@ and after 10 minutes. If anything fails, open a new session: it starts with fres
 ## Good to know
 
 - **Online, not in person.** Each signer signs from their own wallet, anywhere in the world; what they share is the
-  time. If the signers are rarely online together, use the [Multi Signature Wallet](/groups/multi-signature/),
+  time. If the signers are rarely online together, use the [Multi Signature Wallet](/groups/multisig/),
   which is signed one after the other.
 - **Nothing secret travels.** A session only carries the payment, the public nonces and the partial signatures,
   encrypted for each member.

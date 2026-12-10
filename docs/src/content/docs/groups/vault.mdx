@@ -81,8 +81,7 @@ each, minimum two) and **Dave** is the bounty group.
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Time Encrypted Vault** (not the
-   one marked *Taproot, deprecated*), type a name and click **Create**.
+1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Time Encrypted Vault**, type a name and click **Create**.
 
    ![The group type Time Encrypted Vault and the name of the group](../../../assets/screens/tev/01-create-group.png)
 
@@ -117,7 +116,7 @@ group restore the backup, and the bounty can be collected from the restore date 
 
 ## 4. The restore date (owner)
 
-Type the date in **Select the date when the backup became available to be restored**, or pick it with the
+Type the date in **The date from which the backup can be restored**, or pick it with the
 calendar, and click **Save**. The date must be tomorrow or later.
 
 ![The restore date, the restore group with its votes and minimum, and the Save button](../../../assets/screens/tev/05-restore-date.png)
@@ -176,8 +175,10 @@ The vault is now ready. **As the owner, you can take the bounty back at any time
 ## Keep it closed: renew the date
 
 Before the restore date arrives, open the vault and click **Change Restore Date**. Type your password and the
-new date. The vault gets a new bounty address for the new date: move the bounty to it from the *Bounty Wallet*
-tab.
+new date, which must be later than the current one. The vault gets a new bounty address for the new date, and the
+seed is split again for the restore group. Then move the bounty: in the *Bounty Wallet* tab copy the new
+**receiving address**, click **Send** and pay the whole bounty to it. Until you do, the tab says *The bounty needs to
+be funded*: only the bounty of the newest date opens the vault.
 
 This is your regular "I am still here". Pick a rhythm you can keep (every few months, for example) and put a
 reminder in your calendar.
@@ -213,7 +214,8 @@ restore group can then recover your wallet. If that happens by mistake, move you
 
 The app shows **Coins submitted successfully**. Once this payment is on the blockchain, the time lock is open.
 
-Before the restore date the bitcoin network rejects this payment, so there is nothing to collect early.
+The **Send** button appears as soon as the bounty is funded, but before the restore date the bitcoin network
+rejects this payment, so there is nothing to collect early.
 
 ### The restore group recovers the wallet
 

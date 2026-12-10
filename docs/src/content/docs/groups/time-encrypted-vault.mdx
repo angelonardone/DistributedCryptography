@@ -65,7 +65,11 @@ each, minimum two) and **Dave** is the bounty group.
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Time Encrypted Vault**, type a
+1. :::note
+   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type: the name *Time Encrypted Vault* now creates the [native SegWit vault](/groups/vault/).
+   :::
+
+   Open **Online → Smart Groups** and click **Create Group**. Choose the type **Time Encrypted Vault**, type a
    name and click **Create**.
 
    ![The group type Time Encrypted Vault and the name of the group](../../../assets/screens/tev/01-create-group.png)
@@ -163,7 +167,7 @@ The vault is now ready. **As the owner, you can take the bounty back at any time
 ## Keep it closed: renew the date
 
 Before the restore date arrives, open the vault and click **Change Restore Date**. Type your password and the
-new date. The vault gets a new bounty address for the new date: move the bounty to it from the *Bounty Wallet*
+new date, which must be later than the current one. The vault gets a new bounty address for the new date: move the bounty to it from the *Bounty Wallet*
 tab.
 
 This is your regular "I am still here". Pick a rhythm you can keep (every few months, for example) and put a
@@ -222,7 +226,9 @@ Before the restore date the bitcoin network rejects this payment, so there is no
 
 4. Type a **name** for the recovered wallet and a **new password**, twice. Click **Restore Wallet**.
    You also choose where the keys live: **Software**, or a new
-   [Ruby](/groups/consensus-backup/#restore-to-a-ruby-members).
+   [Ruby](/groups/consensus-backup/#restore-to-a-ruby-members). For **Software**, choose the **Wallet type**
+   **BIP86 (Taproot, deprecated)**: a Taproot vault protects a wallet made before the next release, and with BIP84
+   the recovered wallet would be empty. A Ruby restores only BIP84.
 
    ![The name and the new password of the recovered wallet](../../../assets/screens/tev/19-recovered-wallet-form.png)
 

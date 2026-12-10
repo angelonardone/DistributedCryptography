@@ -152,17 +152,18 @@ no notary, and no third party holding your keys. [How the Time-Encrypted Vault w
 		**Delegated Multi Signature Wallet.** You keep paying alone, and the people you chose can also pay, as long as
 		enough of them agree. For a business that must keep running, or for the day you are in hospital.
 
-		[How it works](/groups/delegated-multisignature/)
+		[How it works](/groups/delegated/)
 	</Card>
 	<Card title="Require agreement for every payment" icon="approve-check">
 		**Multi Signature Wallet.** Nobody pays alone, not even the person who created it: every payment needs, say,
 		three of the five members. A company treasury, a family fund, a club.
 
-		[How it works](/groups/multi-signature/)
+		[How it works](/groups/multisig/)
 	</Card>
 	<Card title="One signature, whatever the size of the group" icon="rocket">
 		**Advanced wallets.** The signers approve online at the same time, in a few minutes, and the payment looks on
-		the blockchain like the payment of one single person: the cheapest and most private there is.
+		the blockchain like the payment of one single person: the cheapest and most private there is. Taproot:
+		deprecated from the next release, [why](/groups/why-segwit/).
 
 		[How it works](/groups/advanced-multi-signature/)
 	</Card>
@@ -253,14 +254,15 @@ no notary, and no third party holding your keys. [How the Time-Encrypted Vault w
 	<Card title="On Ruby, our hardware key" icon="padlock">
 		**Ruby** is a small device with a screen and three buttons. It creates your secret words and shows them only on
 		its own screen, it keeps the keys inside, and it signs every payment after you check the amount on the device.
-		A computer full of malware still cannot spend your bitcoin: Ruby would ask you first.
+		Malware on the computer cannot sign for you: Ruby asks you first. (Its firmware is still a development build,
+		for testing and small amounts: [see why](/wallet/ruby/).)
 
 		[Ruby hardware key](/wallet/ruby/)
 	</Card>
 </div>
 <figure class="dc-keys-photo">
 	<Image src={rubyPhoto} loading="lazy" alt="Ruby on the two boards: a red M5Stack FIRE and a black M5Stack Basic, small boxes with a colour screen and three buttons" />
-	<figcaption>Ruby runs on the M5Stack Basic (black), a board sold all over the world for about USD 40, and with the next Ruby firmware on the M5Stack FIRE (red, about USD 50) for larger group payments. Its firmware is public, like the rest of our code.</figcaption>
+	<figcaption>Ruby runs on the M5Stack Basic (black), a board sold all over the world for about USD 40, and on the M5Stack FIRE (red, about USD 50) for larger group payments. Its firmware is public, like the rest of our code.</figcaption>
 </figure>
 </div>
 

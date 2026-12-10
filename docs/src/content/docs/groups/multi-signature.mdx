@@ -33,16 +33,13 @@ savings of a couple or a family, the reserve of a project.
 |---|---|---|---|
 | Can somebody pay alone? | **No**, nobody | Yes, the owner | No, nobody |
 | The creator of the group | One more signer | The owner, who also pays alone | One more signer |
-| Addresses | Taproot (`bc1p…`) | Taproot (`bc1p…`) | SegWit P2SH (`3…`) |
+| Addresses | Taproot (`bc1p…`) | Taproot (`bc1p…`) | Native SegWit (`bc1q…`) |
 | What a payment shows | Only the keys of the K who signed | Only the keys of the K who signed (or nothing when the owner pays) | Every key of the group |
 | Size of the payment | Small | Small | Larger: higher fees |
-| Largest group ([sizes](/groups/group-sizes/)) | Up to 2000 combinations of K signers | Up to 2000 combinations of K members | 16 signers |
+| Largest group ([sizes](/groups/group-sizes/)) | Up to 2000 combinations of K signers | Up to 2000 combinations of K members | 15 signers |
 
-The Multi Signature Wallet is the modern version of the Legacy Multi Signature Wallet: the same trust model, with the lower fees and the
-better privacy of Taproot.
-
-When the signers can sign at the same time, [Advanced Multi Signature Wallet](/groups/advanced-multi-signature/) is even cheaper and more private:
-one MuSig2 signature per payment.
+This Taproot version replaced the earlier Legacy Multi Signature Wallet (P2SH-P2WSH) until version 1.025. The next
+release goes back to one script with every key, in native SegWit: [Why SegWit](/groups/why-segwit/).
 
 ## How the address is built
 
@@ -85,7 +82,11 @@ We had three options for that key. This is the one we chose, and why:
 
 <Steps>
 
-1. Open **Online → Smart Groups** and click **Create Group**. Choose the type **Multi Signature Wallet**, type a name and
+1. :::note
+   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type: the name *Multi Signature Wallet* now creates the [native SegWit group](/groups/multisig/).
+   :::
+
+   Open **Online → Smart Groups** and click **Create Group**. Choose the type **Multi Signature Wallet**, type a name and
    click **Create**.
 
    ![The group type Multi Signature Wallet and the name of the group](../../../assets/screens/multisig/01-create-group.png)
@@ -226,7 +227,7 @@ and rebuild every address without Distributed Cryptography.
 ## With a Ruby wallet
 
 A [Ruby wallet](/wallet/ruby/) can **create** the group or be one of its **signers**. Creating, accepting and
-activating are the same as above (the creator activates with the password of the wallet file; nothing is asked on
+activating are the same as above (no password is asked, and nothing on
 Ruby). To start a payment or sign one, no password is asked: the button says **Send Coins (confirm on Ruby)**, and
 you check and approve the payment on Ruby. Ruby checks that what it signs belongs to the coins of the group and holds
 its key; as the first signer, the fees are approved with **one** screen.

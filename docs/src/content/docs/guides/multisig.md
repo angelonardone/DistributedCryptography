@@ -7,7 +7,8 @@ description: What multisignature is, and how SegWit multisig, MuSig1 and MuSig2 
 This guide compares the techniques on cost, privacy and complexity. It does not weigh one more thing: a Taproot
 address shows a public key on the blockchain from its first payment, while a P2WSH address shows only a hash until it
 is spent. For that reason, from the next release the application creates its groups as **P2WSH** (the
-[Multi Signature Wallet](/groups/multisig/) and the [Delegated Multi Signature Wallet](/groups/delegated/)), and the
+[Multi Signature Wallet](/groups/multisig/), the [Delegated Multi Signature Wallet](/groups/delegated/) and the
+[Time-Encrypted Vault](/groups/vault/)), and the
 Taproot ones, MuSig2 included, are deprecated. See [Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
 :::
 
@@ -53,7 +54,7 @@ Examples:
     - **How it works**: The spending rule (e.g., “k-of-n”) is a **script** that’s revealed when you spend.
     - **Cost**: Witness size **grows with n**; typically **more expensive** than MuSig for the same policy.
     - **Privacy**: Reveals your policy (m, n, and keys) on-chain when spending.
-    - **Limits**: Script/witness size constraints make very large `n` impractical; the table below marks **X** once `n > 16`.
+    - **Limits**: Script/witness size constraints make very large `n` impractical; the table below marks **X** once `n > 16` (the limit of the library used for the test; Bitcoin allows 20 keys, and the application stops at 15: [Why 15, 14 and 12](/groups/group-sizes/#why-15-14-and-12)).
     - **Good for**: Legacy compatibility, simple committees already supported by existing tools.
 2. MuSig1 (embedded in Taproot scripts)
     - **How it works**: All combinations of signatures are created and embedded in the **tap tree**, only the final tree is approved with the **minimum** amount of participants.
@@ -84,7 +85,7 @@ The gap grows with larger policies.
 | **Simplicity (small committees)** | **P2WSH** | Straightforward and widely supported; fine when n is small and privacy isn’t critical. |
 | **Simplicity (modern setups)** | **MuSig2** | Two-round protocol; integrates well with Taproot PSBT/HSM workflows. |
 
-**Rule of thumb:** If you can, **design for Taproot + MuSig2**. Fall back to **P2WSH** for legacy tooling or small fixed committees. Prefer **MuSig2** over **MuSig1** unless you’re locked into MuSig1.
+**Rule of thumb** (on cost and privacy alone; the application chose P2WSH for the reason in the note at the top): if you can, **design for Taproot + MuSig2**. Fall back to **P2WSH** for legacy tooling or small fixed committees. Prefer **MuSig2** over **MuSig1** unless you’re locked into MuSig1.
 
 ## 6. Implementation notes (practical)
 

@@ -39,7 +39,7 @@ guess costs the thief that same time and memory, which makes guessing millions o
 
 3. Type your **phrase**, twice.
 
-4. Type the **date** (year, month and day, in numbers) and the **number**.
+4. Type the **date** (year, month and day, in numbers) and the **number**, twice too.
 
    ![The Advance Brain Wallet page with the name, the phrase, the date and the number](../../../assets/screens/wallet/30-advance-brain-form.png)
 
@@ -54,9 +54,11 @@ To open the wallet on this computer, the password is **the phrase**.
 
 - **The phrase:** five or six words that have nothing to do with each other are much stronger than a sentence
   that makes sense. Do not use a quotation, a line of a song, a saying or anything that is written somewhere.
-  It can have up to 100 characters.
-- **The date:** not your birthday, nor a date that other people connect with you.
-- **The number:** the longer the better, eight digits or more. Not your telephone or document number.
+  It needs **at least 20 characters**, with at least 8 different ones, and can have up to 100.
+- **The date:** a real date, with the year in 4 digits. Not your birthday, nor a date that other people connect
+  with you.
+- **The number:** **at least 8 digits** (zeros at the beginning do not count), and the longer the better. Not your
+  telephone or document number.
 
 The three are used **exactly as you type them**:
 
@@ -74,6 +76,12 @@ bitcoin to the wallet.
 
 Getting the wallet back is creating it again: the same page, the same phrase, date and number. Any computer
 with the application will do.
+
+:::caution[Next release: brain wallets made before it]
+From the next release this page makes BIP84 (native SegWit) wallets. A brain wallet made with version 1.025 or
+earlier is BIP86 (Taproot): the same phrase, date and number now give a wallet with **other addresses**. The old
+wallet keeps working while you have its file; move its funds to a new wallet.
+:::
 
 Use a wallet **name that is not in the list**. If a wallet with that name already exists, it is kept as it is and
 nothing new is created.
