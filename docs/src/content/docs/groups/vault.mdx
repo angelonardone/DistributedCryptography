@@ -66,7 +66,8 @@ Each restore date has its own bounty address, a native SegWit (P2WSH) script wit
 Until the bounty is spent, the address shows only a hash: nothing on the blockchain says that it is a vault, and
 the key is nowhere to be seen. In the [miniscript](https://bitcoin.sipa.be/miniscript/) language the script is
 `or_d(pk(owner),and_v(v:after(date),and_v(v:hash256(H),multi(1,bounty members))))`, where H is the hash of the key.
-The bounty group can have up to 12 members.
+The bounty group can have up to 12 members, and the restore group up to 31 votes with a minimum of 2 to 9
+([Every minimum and maximum](/groups/group-sizes/#every-minimum-and-maximum)).
 
 In this guide **Alice** creates the vault *Family vault*. **Bob** and **Carol** are the restore group (one vote
 each, minimum two) and **Dave** is the bounty group.
