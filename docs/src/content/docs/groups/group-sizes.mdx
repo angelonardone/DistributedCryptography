@@ -5,7 +5,7 @@ description: How many members the native SegWit groups take and how large their 
 
 How many people can be in a multisignature group, and how many of them must sign, depends on the type of group and
 on the wallets of its members. From the next release the bitcoin groups are [native SegWit](#the-segwit-groups):
-one script with every key, up to 16 signers. The [Taproot groups](#the-taproot-groups-deprecated) are deprecated;
+one script with every key, up to 15 signers. The [Taproot groups](#the-taproot-groups-deprecated) are deprecated;
 their limits, and the [table](#every-group-of-up-to-16-signers) of every Taproot group of up to 16 signers, are
 kept below for the groups that exist.
 
@@ -21,11 +21,18 @@ limits are simple:
 
 | Group | Members | Minimum (K) | Hardware keys |
 |---|---|---|---|
-| [Multi Signature Wallet](/groups/multisig/) | 2 to **16** signers, the owner included | 1 to all of them | Ruby (ruby-1.0.5): up to 15 signers |
-| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 1 to **16** members | 1 to all the members | Ruby (ruby-1.0.5): the owner or a member, [registered on Ruby](/groups/delegated/#with-a-ruby-wallet). Not Trezor or Jade yet |
-| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of at most 9 votes); bounty group: up to **16** | any one bounty member collects | Ruby (ruby-1.0.5): the owner and the bounty members ([With a Ruby wallet](/groups/vault/#with-a-ruby-wallet)). Not Trezor or Jade yet |
+| [Multi Signature Wallet](/groups/multisig/) | 2 to **15** signers, the owner included | 1 to all of them | Ruby (ruby-1.0.5) |
+| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 1 to **14** members | 1 to all the members | Ruby (ruby-1.0.5): the owner or a member, [registered on Ruby](/groups/delegated/#with-a-ruby-wallet). Not Trezor or Jade yet |
+| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of at most 9 votes); bounty group: up to **12** | any one bounty member collects | Ruby (ruby-1.0.5): the owner and the bounty members ([With a Ruby wallet](/groups/vault/#with-a-ruby-wallet)). Not Trezor or Jade yet |
 
-The limit of 16 is the application's; Bitcoin itself accepts up to 20 keys in one multisignature script.
+### Why 15, 14 and 12
+
+Bitcoin itself accepts up to 20 keys in one multisignature script. The limits of the application are lower so
+that **every group can be signed on a hardware key** too: [Ruby](/wallet/ruby/) (like Blockstream's Jade) signs a
+script of at most **520 bytes**, and each key takes 34 bytes of it. The Multi Signature script fits 15 keys, the
+Delegated one the owner and 14 members, and the vault's script, which also holds the date and the hash of the key,
+the owner and 12 bounty members. Trezor and Jade take at most 15 keys as well. The same limits apply to groups of
+software wallets only, so a group never has to change when one of its members moves to a hardware key.
 
 ### How large the payments are
 
@@ -42,12 +49,12 @@ wallet, and it grows with the number of keys of the group. Every coin spent carr
 **Delegated Multi Signature Wallet**, a payment that spends **3 coins**, with change (calculated, and checked on a
 test network):
 
-| Members' payment | 2 of 3 | 3 of 5 | 5 of 10 | 16 of 16 |
-|---|---:|---:|---:|---:|
-| Size (vB) | 426 | 531 | 768 | 1,515 |
+| Members' payment | 2 of 3 | 3 of 5 | 5 of 10 |
+|---|---:|---:|---:|
+| Size (vB) | 426 | 531 | 768 |
 
-The **owner paying alone** needs only one signature, but carries the whole script too: from 371 vB with 3 members to
-704 vB with 16 (3 coins, with change).
+The **owner paying alone** needs only one signature, but carries the whole script too: 371 vB with 3 members, about
+25 vB more for each additional member (3 coins, with change).
 
 **Time-Encrypted Vault**: the owner moving a bounty of 2 coins, 255 vB; a bounty member collecting a bounty of
 1 coin, 157 vB.

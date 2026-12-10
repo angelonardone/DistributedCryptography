@@ -29,7 +29,7 @@ If nobody should be able to pay alone, the owner included, use the
 |---|---|
 | Addresses | Native SegWit P2WSH (they start with `bc1q`; with `tb1q` or `bcrt1q` on the test networks) |
 | Who can pay | The owner alone, or K of the N members together |
-| Members | Up to **16** besides the owner. K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
+| Members | Up to **14** besides the owner. K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
 | Keys | From each person's own wallet; no private key ever leaves it |
 | Script | One script per address: *the owner's signature, or K signatures of the members*. In the [miniscript](https://bitcoin.sipa.be/miniscript/) language: `or_d(pk(owner),multi(K,members))` |
 | Standards | [BIP141](https://github.com/bitcoin/bips/blob/master/bip-0141.mediawiki) P2WSH, [BIP379](https://github.com/bitcoin/bips/blob/master/bip-0379.md) miniscript, [BIP380](https://github.com/bitcoin/bips/blob/master/bip-0380.mediawiki) descriptors, [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
@@ -74,7 +74,7 @@ The measured sizes are in [How large can a group be?](/groups/group-sizes/#the-s
    pay alone.
 
    The minimum can be anything from 1 (any single member can pay) to all the members. The group can have up to
-   16 members.
+   14 members.
 
    Then click **Send invitation to group members**.
 

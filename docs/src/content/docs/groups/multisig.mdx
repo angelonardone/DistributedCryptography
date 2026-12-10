@@ -28,7 +28,7 @@ be able to pay alone, use the [Delegated Multi Signature Wallet](/groups/delegat
 | | |
 |---|---|
 | Addresses | Native SegWit P2WSH (they start with `bc1q`; with `tb1q` or `bcrt1q` on the test networks). The keys stay hidden behind a hash until the group pays |
-| Members | Up to 16, the owner included (15 when a member has a Ruby wallet). K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
+| Members | Up to **15**, the owner included. K can be anything from 1 to all of them. See [How large can a group be?](/groups/group-sizes/#the-segwit-groups) |
 | Keys | [BIP48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) (script type 2, native SegWit), from each member's own wallet, sorted as in [BIP67](https://github.com/bitcoin/bips/blob/master/bip-0067.mediawiki) |
 | Descriptor | `wsh(sortedmulti(K, ...))`, shown by the app so other wallets can import the group |
 | Signing | [PSBT (BIP174)](https://github.com/bitcoin/bips/blob/master/bip-0174.mediawiki) |
