@@ -21,9 +21,9 @@ limits are simple:
 
 | Group | Members | Minimum (K) | Hardware keys |
 |---|---|---|---|
-| [Multi Signature Wallet](/groups/multisig/) | 2 to **16** signers, the owner included | 1 to all of them | Ruby: up to 15 signers. Signing the native version on devices is not confirmed yet |
-| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 1 to **16** members | 1 to all the members | software wallets only for now |
-| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of at most 9 votes); bounty group: up to **16** | any one bounty member collects | software wallets only for now (owner and bounty group) |
+| [Multi Signature Wallet](/groups/multisig/) | 2 to **16** signers, the owner included | 1 to all of them | Ruby (ruby-1.0.5): up to 15 signers |
+| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 1 to **16** members | 1 to all the members | Ruby (ruby-1.0.5): the owner or a member, [registered on Ruby](/groups/delegated/#with-a-ruby-wallet). Not Trezor or Jade yet |
+| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of at most 9 votes); bounty group: up to **16** | any one bounty member collects | Ruby (ruby-1.0.5): the owner and the bounty members ([With a Ruby wallet](/groups/vault/#with-a-ruby-wallet)). Not Trezor or Jade yet |
 
 The limit of 16 is the application's; Bitcoin itself accepts up to 20 keys in one multisignature script.
 
@@ -55,7 +55,10 @@ The **owner paying alone** needs only one signature, but carries the whole scrip
 ### Ruby
 
 How many coins of a SegWit group one payment can have on Ruby (the 17 KB message limit of the M5Stack Basic) has not
-been measured yet. The numbers of the [Taproot groups](#how-many-coins-in-one-payment-on-ruby) do not apply.
+been measured yet. The numbers of the [Taproot groups](#how-many-coins-in-one-payment-on-ruby) do not apply: for a
+native SegWit payment the application also sends Ruby the whole transaction that created each coin, so that Ruby can
+check the fee ([Fee may be higher than shown](/wallet/ruby/#fee-may-be-higher-than-shown)), and fewer coins fit in one
+message. If a payment is too large, the application says so before sending anything to Ruby: pay with fewer coins.
 
 ## The Taproot groups (deprecated)
 
