@@ -13,8 +13,8 @@ The Time-Encrypted Vault is patent pending. See [License and patents](/reference
 :::note[Next release]
 From the next release the time lock of the vault is a **native SegWit** (P2WSH) script, with bounty addresses that
 start with `bc1q`. The [Taproot vault](/groups/time-encrypted-vault/) is deprecated: existing vaults keep working,
-new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). For now the owner and the bounty group use
-**software wallets only**: see [Hardware keys](#hardware-keys).
+new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). The owner and the bounty group use software
+wallets or [Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.5); not Trezor or Jade yet.
 :::
 
 **What happens when the person with all the passwords cannot log in?**
@@ -254,12 +254,21 @@ It is the owner's wallet: the same addresses, the same bitcoin, the same user na
 If **Restore Wallet** is not there yet, the bounty has not been collected, or its payment is not on the
 blockchain yet. Go back to the wallets page and open the wallet again a little later.
 
-## Hardware keys
+## With a Ruby wallet
 
-In the next release the bounty of this vault is signed with **software wallets only**: a wallet on
-[Ruby](/wallet/ruby/), [Trezor](/hardware-keys/trezor/) or [Jade](/hardware-keys/jade/) can not move the bounty
-(as the owner) or collect it (as a bounty member) yet; the app says *A Time Encrypted Vault can not be signed on a
-device yet: use a software wallet*. Support for Ruby comes in a later update.
+A [Ruby wallet](/wallet/ruby/) (Ruby firmware **ruby-1.0.5** or later) can take every part in this vault:
+
+- **The owner.** Ruby splits its own seed when the vault is activated (the words never leave Ruby), and signs when the
+  bounty is moved to a new date or taken back: Ruby shows the payment and the fee, and you approve there.
+- **A member of the restore group.** Nothing is signed on the blockchain; the member who creates the recovered wallet
+  can put it on a new Ruby ([Restore to a Ruby](/groups/consensus-backup/#restore-to-a-ruby-members)).
+- **A member of the bounty group.** After the date Ruby signs the payment that collects the bounty; the application
+  adds the vault's KEY, which Ruby never needs to know.
+
+No password is asked for these payments: the button says **Send Coins (confirm on Ruby)**.
+
+[Trezor](/hardware-keys/trezor/) and [Jade](/hardware-keys/jade/) can not move or collect the bounty yet; the app
+says *A Time Encrypted Vault can not be signed on a Trezor or a Jade yet: use a software wallet or Ruby*.
 
 The members of the **restore group** sign nothing on the blockchain, and the member who creates the recovered
 wallet can still put it on a new Ruby, as described in

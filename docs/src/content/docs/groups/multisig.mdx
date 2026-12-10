@@ -245,9 +245,9 @@ show every address of the group, so share them only with people who may see its 
 
 ## A member with a Ruby wallet
 
-:::caution[Next release: not confirmed on devices yet]
-The screens below were taken with the P2SH-P2WSH version of this wallet. Signing the native version on Ruby, Trezor
-and Jade has not been confirmed for the next release yet. Until it is, prefer software wallets for the members.
+:::note[Next release]
+The screens below are of the native SegWit version, signed on Ruby firmware ruby-1.0.5. With Trezor and Jade the
+native version has not been confirmed yet.
 :::
 
 A [Ruby wallet](/wallet/ruby/) is a member like any other, and **it signs on Ruby**: no password is asked and no
@@ -276,7 +276,7 @@ which it then does not show.
 | | |
 |---|---|
 | ![Output 1/1](../../../assets/screens/ruby/legacy-05-ruby-output.png) | **Output 1/1**: the address paid and the amount. The change, back to the group, is not shown. **B**. |
-| ![Send Transaction, tick selected](../../../assets/screens/ruby/legacy-06-ruby-fee-confirm.png) | **Send Transaction**: the fee you chose (when Ruby gives the last signature) or the calculated fee. **X** is selected first: **C** moves to ✓, **B** approves. |
+| ![Sign Transaction](../../../assets/screens/ruby/legacy-06-ruby-fee-confirm.png) | **Sign Transaction**: the fee you chose (when Ruby gives the last signature) or the calculated fee. **X** is selected first: **C** moves to ✓, **B** approves. |
 
 **When Ruby starts a payment with a higher fee**, it signs two transactions, one per fee, but asks only **once**:
 the payment, and then one screen with both fees. Ruby sees the same screen when it gives the **last** signature and
@@ -284,7 +284,7 @@ keeps the normal fee: it signs the higher fee too, so that any member can send i
 
 | | |
 |---|---|
-| ![Sign 2 Fees](../../../assets/screens/ruby/legacy-07-ruby-sign-fees.png) | **Sign 2 Fees**: the calculated fee and the higher fee (+50 %). |
+| ![Sign 2 Fees](../../../assets/screens/ruby/legacy-07-ruby-sign-fees.png) | **Sign 2 Fees**: the calculated fee and the higher fee (here +10 %). |
 | ![Sign 2 Fees, tick selected](../../../assets/screens/ruby/legacy-08-ruby-sign-fees-confirm.png) | **C** moves to ✓, **B** approves both. Ruby signs the higher fee only if it spends the same coins and pays the same address and amount. |
 
 To decline, go to **X** (**A**) and press **B** on any of those screens: the application says *The payment was

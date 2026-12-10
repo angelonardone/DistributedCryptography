@@ -16,7 +16,7 @@ same number always give the same hot wallet.
 |---|---|
 | One backup | The words of your Ruby wallet bring back every hot wallet: see [A lost hot wallet](#a-lost-hot-wallet) |
 | A stolen hot wallet | Does not expose Ruby: its words reveal neither Ruby's words nor the other hot wallets |
-| Its words | Standard BIP39, 12 words, **no passphrase**: a normal Taproot (BIP86) wallet that other wallets can open too |
+| Its words | Standard BIP39, 12 words, **no passphrase**: a normal native SegWit (BIP84) wallet that other wallets can open too (hot wallets made before the next release are Taproot, BIP86) |
 | Where it lives | A wallet file on this computer, protected by its own password, like any software wallet |
 
 :::caution[Only small amounts]
@@ -91,7 +91,7 @@ Lost the computer, deleted the wallet, forgot its password? Create it again from
 If the old wallet is still on this computer, its number is refused: delete or rename that wallet folder first.
 
 **Without the application** any BIP85 tool brings it back from the Ruby words: choose *BIP39*, *English*,
-*12 words* and *index* = the number of the hot wallet. Then restore those 12 words as a Taproot (BIP86) wallet with
+*12 words* and *index* = the number of the hot wallet. Then restore those 12 words as a native SegWit (BIP84) wallet (Taproot, BIP86, for a hot wallet made before the next release) with
 **no passphrase**. Remember that this types the words of your Ruby wallet into that tool: do it only on a device you
 trust, and only as a last resort.
 

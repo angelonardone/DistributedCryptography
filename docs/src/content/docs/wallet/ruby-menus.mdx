@@ -254,7 +254,7 @@ Ruby:
 - **Temporary Signer.** A wallet kept only until Ruby restarts, without PIN. The application does not use it.
 
 Also since ruby-1.0.4, **the master public key of the wallet never leaves Ruby**: Ruby gives a program only the
-public key of an *account* (for example `m/86'/0'/0'`) and the 4-byte fingerprint of the wallet. Programs written for
+public key of an *account* (for example `m/84'/0'/0'`) and the 4-byte fingerprint of the wallet. Programs written for
 Jade that ask for the master public key (HWI, Sparrow and others) do not work with Ruby 1.0.4. That is deliberate:
 the master public key is the one that would expose the whole wallet if the elliptic-curve cryptography of Bitcoin is
 ever broken.

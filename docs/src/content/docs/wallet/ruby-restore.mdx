@@ -163,7 +163,7 @@ Check four things first: they decide whether the coins of the old wallet show up
 |---|---|
 | **Standard English words (BIP39).** | Ruby knows the English BIP39 list only. Other formats are refused (*Invalid recovery phrase*): a Trezor *Shamir* backup (20 or 33 words per share) or Electrum's own words. |
 | **No passphrase.** | If the old wallet used a passphrase (a "hidden wallet", a "25th word"), the words alone are another, empty wallet: Ruby has [no passphrase](/wallet/ruby/#no-bip39-passphrase). |
-| **Only the Taproot account.** | A Ruby wallet shows the addresses of the Taproot account `m/86'/0'/0'` (`bc1p…`) only. Coins on other accounts, such as Native SegWit `m/84'` (`bc1q…`, Trezor Suite's default), `m/49'`, `m/44'` or a second account, are **not shown**: they are still safe under the same words, but must be **sent** from the old wallet to an address of the Ruby wallet. |
+| **Only one account.** | A Ruby wallet shows the addresses of one account only: from the next release the native SegWit account `m/84'/0'/0'` (`bc1q…`, also Trezor Suite's default); a Ruby wallet made before, the Taproot account `m/86'/0'/0'` (`bc1p…`). Coins on other accounts, such as `m/86'` for a new wallet, `m/49'`, `m/44'` or a second account, are **not shown**: they are still safe under the same words, but must be **sent** from the old wallet to an address of the Ruby wallet. |
 | **Words that were on a computer or a phone are no longer secret.** | Moving words from one hardware key to another keeps them off the computer. If they were ever in a software wallet, make a **new** wallet on Ruby and send the coins to it instead. |
 
 The safe way to move is therefore: keep the old device, set up the Ruby wallet, check its first receiving address,

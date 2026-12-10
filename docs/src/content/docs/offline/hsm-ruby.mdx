@@ -24,7 +24,8 @@ With **the HSM on Ruby**, the keys of the HSM **never leave Ruby**:
 
 :::caution[Two different HSMs]
 The HSM on Ruby and the HSM in memory are **two different HSMs, with different keys**: on Ruby
-`m/86'/<coin>'/0'/7000'/<generation>'/<index>'`, in memory `6000'`.
+`m/<purpose>'/<coin>'/0'/7000'/<generation>'/<index>'`, in memory `6000'` (*purpose* 84 for the native SegWit Ruby
+wallets of the next release, which need Ruby firmware ruby-1.0.5; 86 for the Taproot ones).
 
 - Data encrypted with one of them **can not be decrypted by the other**. Moving the HSM to Ruby, or back to memory,
   does not move your data: `reencrypt` only works inside the same HSM.

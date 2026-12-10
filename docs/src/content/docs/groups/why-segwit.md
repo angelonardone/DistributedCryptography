@@ -95,6 +95,7 @@ You do not have to hurry: deprecated wallets and groups keep spending. When you 
 
 ## Hardware keys
 
-[Ruby](/wallet/ruby/) wallets are still Taproot in the next release: Ruby moves to BIP84 in a later update.
-The new Delegated Multi Signature Wallet and Time Encrypted Vault work with software wallets only for now.
-[Trezor](/hardware-keys/trezor/) and [Jade](/hardware-keys/jade/) can already create BIP84 wallets.
+A new [Ruby](/wallet/ruby/) wallet is BIP84 too (Ruby firmware ruby-1.0.5), and Ruby signs every native SegWit
+group: Multi Signature, Delegated and the Time Encrypted Vault. [Trezor](/hardware-keys/trezor/) and
+[Jade](/hardware-keys/jade/) can create BIP84 wallets and sign the Multi Signature Wallet; the new Delegated group and
+vault work with software wallets and Ruby only, for now.

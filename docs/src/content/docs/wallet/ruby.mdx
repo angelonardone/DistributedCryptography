@@ -18,7 +18,9 @@ soldering and no extra parts. And they are **extremely cheap**: about USD 40 and
 a commercial hardware wallet.
 
 A **Ruby wallet** is a normal wallet of the application whose words and spending keys live **on Ruby** instead of
-in the wallet file on your computer.
+in the wallet file on your computer. From the next release a new Ruby wallet is a **native SegWit (BIP84)** wallet,
+with addresses that start with `bc1q`, like every new wallet of the application ([Why SegWit](/groups/why-segwit/)).
+Ruby wallets made before are Taproot (BIP86, `bc1p`): they keep working, deprecated.
 
 - **Ruby creates the words and shows them only on its own screen.** You write them on paper; they are never typed
   into the computer.
@@ -52,7 +54,11 @@ and to test, on TestNet or with small amounts.
   With version 1.025 of the application: **ruby-1.0.3** [restores](/wallet/ruby-restore/) words of 15, 18 and
   21 words too, and **ruby-1.0.4** removes three menus and never gives out the wallet's master public key
   ([Removed from Ruby](/wallet/ruby-menus/#removed-from-ruby-ruby-104)). **Update the application before you write
-  ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4.
+  ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4. With the next release of the
+  application: **ruby-1.0.5** holds native SegWit (BIP84) Ruby wallets, signs the native SegWit
+  [Delegated](/groups/delegated/#with-a-ruby-wallet) group and [vault](/groups/vault/#with-a-ruby-wallet), and brings
+  Blockstream's latest Jade fixes, among them the check of the fee of SegWit payments
+  ([When Ruby warns](#when-ruby-warns)). A BIP84 Ruby wallet needs ruby-1.0.5.
 - A **USB cable** between the board and the computer that runs Distributed Cryptography.
 
 ### Two boards: M5Stack Basic and M5Stack FIRE
@@ -148,7 +154,7 @@ what the computer shows, not what Ruby shows.
 | | |
 |---|---|
 | ![Output 1/1](../../../assets/screens/ruby/send-01-ruby-output.png) | **Output 1/1**: the address you pay (*To:*) and the amount. The change goes back to an address of this same wallet: Ruby checks that by itself and does not show it. With several payees Ruby shows one output after the other. **B** goes on. |
-| ![Send Transaction, X selected](../../../assets/screens/ruby/send-02-ruby-fee.png) | **Send Transaction**: the fee. **X** (cancel) is selected first, on purpose. |
+| ![Sign Transaction, X selected](../../../assets/screens/ruby/sign-02-fee.png) | **Sign Transaction** (*Send Transaction* before ruby-1.0.5): the fee. **X** (cancel) is selected first, on purpose. |
 | ![Send Transaction, tick selected](../../../assets/screens/ruby/send-03-ruby-fee-confirm.png) | **C** moves to ✓ and **B** approves. Ruby signs, and the application sends the payment. |
 
 With **Send total balance** Ruby shows a single output, the balance minus the fee, and no change.
@@ -157,6 +163,27 @@ With **Send total balance** Ruby shows a single output, the balance minus the fe
 says *The payment was declined on Ruby*: nothing is sent, and the Send page stays open to fix the payment.
 
 ![X selected on Ruby](../../../assets/screens/ruby/send-04-ruby-reject.png)
+
+### When Ruby warns
+
+On the fee screen Ruby may add a **warning**. Read it on Ruby before you approve:
+
+| Warning | What it means |
+|---|---|
+| **Fee above spend** | The fee is larger than the amount you send. Usually a mistake in the fee: decline and check it. |
+| **Mixed input types** | The payment spends coins of different kinds (for example a Taproot coin and a SegWit one). Normal after moving from an old Taproot wallet; otherwise unusual. |
+| **Fee not final** | See the next section. |
+
+#### Fee may be higher than shown
+
+Since ruby-1.0.5 (Blockstream's Jade fix), Ruby checks the amount of every coin a native SegWit payment spends with
+the **whole transaction that created it**. A program that sends Ruby a payment of several SegWit coins **without**
+those transactions could lie about their amounts, and the real fee could be higher than the one on the screen. Ruby
+then shows the part of the fee it can check, with **Fee not final**, and asks once more: *Fee may be higher than shown.
+Sign anyway?*
+
+The application always sends those transactions, so with Distributed Cryptography you should **never** see this
+question. If you do, **decline**: something between the application and Ruby changed the payment.
 
 ## Smart Groups with Ruby
 
@@ -173,7 +200,9 @@ is in [How large can a group be?](/groups/group-sizes/).
 | Group | What a Ruby wallet can do |
 |---|---|
 | [Multi Signature](/groups/multisig/#a-member-with-a-ruby-wallet) | be a member, as the first signer or a following one |
-| [Delegated Multi Signature](/groups/delegated-multisignature/#with-a-ruby-wallet) | be the **owner** who pays alone, or a member who signs |
+| [Delegated Multi Signature](/groups/delegated/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | be the **owner** who pays alone, or a member who signs |
+| [Time Encrypted Vault](/groups/vault/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | everything, as in the Taproot vault below: owner, restore member, bounty member |
+| [Delegated Multi Signature (Taproot, deprecated)](/groups/delegated-multisignature/#with-a-ruby-wallet) | be the **owner** who pays alone, or a member who signs |
 | [Multi Signature](/groups/multi-signature/#with-a-ruby-wallet) | create the group or be a signer |
 | [Advanced Delegated Multi Signature](/groups/advanced-delegated-multisignature/#with-a-ruby-wallet) (MuSig2) | be the owner who pays alone, or a member in the signing rooms |
 | [Advanced Multi Signature](/groups/advanced-multi-signature/#with-a-ruby-wallet) (MuSig2) | create the group or be a signer in the signing rooms |
@@ -183,8 +212,8 @@ is in [How large can a group be?](/groups/group-sizes/).
 
 ### The first time: register the group on Ruby
 
-The first time Ruby pays with a Taproot group (Delegated, Multi Signature and the two Advanced wallets), it asks to
-**register** the group. It is done once per group and Ruby. Registered, Ruby calculates the group's addresses by
+The first time Ruby pays with a Delegated group (native SegWit or Taproot), a Taproot Multi Signature group or one of
+the two Advanced wallets, it asks to **register** the group. It is done once per group and Ruby. Registered, Ruby calculates the group's addresses by
 itself: it recognises the **change** that goes back to the group and does not show it, so you only check the payment
 and the fee. (A Legacy group is registered in the same way, with its own screens: see its
 [page](/groups/multisig/#the-first-time-register-the-group-on-ruby).)
@@ -208,7 +237,7 @@ change is registered again under a new name.
 | | |
 |---|---|
 | ![Output 1/1](../../../assets/screens/ruby/group-04-ruby-output.png) | **Output 1/1**: the address paid and the amount. The change back to the group is not shown. **B**. |
-| ![Send Transaction, X selected](../../../assets/screens/ruby/group-05-ruby-fee.png) | **Send Transaction**: the fee. **X** is selected first: **C** moves to ✓, **B** approves. |
+| ![Sign Transaction, X selected](../../../assets/screens/ruby/delegated-sw-04-fee.png) | **Sign Transaction**: the fee. **X** is selected first: **C** moves to ✓, **B** approves. |
 
 In a Delegated or Multi Signature group, **when Ruby starts a payment with a higher fee** it signs two
 transactions, one per fee, but asks only once: the payment, then one screen with both fees. Ruby sees the same screen

@@ -9,8 +9,8 @@ import YouTube from '../../../components/YouTube.astro';
 :::note[Next release]
 From the next release the Delegated Multi Signature Wallet is a **native SegWit** (P2WSH) script, with addresses
 that start with `bc1q`. The [Taproot one](/groups/delegated-multisignature/) is deprecated: existing groups keep
-working, new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). For now it works with **software
-wallets only**: Ruby, Trezor and Jade can not sign it yet.
+working, new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). It works with software wallets and with
+[Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.5); Trezor and Jade can not sign it yet.
 :::
 
 With a Delegated Multi Signature Wallet you **delegate** the spending of a wallet to a group of people you trust, without
@@ -288,13 +288,33 @@ Each descriptor has the form `wsh(or_d(pk(<owner>/*),multi(K,<member 1>/*,<membe
 Multi Signature Wallet, the members' keys are not sorted at each address: they are always in the same order, the one
 written in the descriptor. Import the descriptors exactly as the app shows them.
 
-## Hardware keys
+## With a Ruby wallet
 
-In the next release the native Delegated Multi Signature Wallet works with **software wallets only**. A wallet on
-[Ruby](/wallet/ruby/), [Trezor](/hardware-keys/trezor/) or [Jade](/hardware-keys/jade/) can not be the owner or a
-member that signs: the app says that the group *can not be signed on* the device *yet: use a software wallet*.
-Support for Ruby comes in a later update. The [Taproot Delegated](/groups/delegated-multisignature/#with-a-ruby-wallet)
-groups that already exist keep signing on Ruby.
+A [Ruby wallet](/wallet/ruby/) can be the **owner** or a **member** of this group (Ruby firmware **ruby-1.0.5** or
+later). Joining asks nothing on Ruby. When it pays, no password is asked: the button says **Send Coins (confirm on
+Ruby)**, and you check and approve the payment **on Ruby**. The keys of a Ruby wallet in the group are two branches of
+its own account, as for a software wallet; the coins never leave the group's addresses without Ruby's signature.
+
+**The first time Ruby pays for the group it asks to register it**, once per group and Ruby. Registered, Ruby
+calculates the group's addresses by itself and recognises the **change** back to the group, which it then does not
+show.
+
+| | |
+|---|---|
+| ![Register Group, a member](../../../assets/screens/ruby/delegated-sw-01-register-member.png) | **Register Group**: the name of the group, *Delegated 2 of 3* and your role, *You are a member* (or *You are the owner*). **No** is selected first: **C** moves to **Yes**, **B** registers. |
+| ![Register Group, the owner](../../../assets/screens/ruby/delegated-sw-05-register-owner.png) | The same screen when the Ruby wallet is the owner. |
+| ![Group Address 1](../../../assets/screens/ruby/delegated-sw-02-group-address.png) | **Group Address 1**: the first address of the group, calculated by Ruby. Compare it with the group's first address in the application. **C** moves to ✓, **B** confirms. |
+| ![Output 1/1](../../../assets/screens/ruby/delegated-sw-03-output.png) | **Output 1/1**: the address paid and the amount. The change, back to the group, is not shown. **B**. |
+| ![Sign Transaction](../../../assets/screens/ruby/delegated-sw-04-fee.png) | **Sign Transaction**: the fee. **X** is selected first: **C** moves to ✓, **B** approves. |
+| ![Sign 2 Fees](../../../assets/screens/ruby/delegated-sw-06-sign-fees.png) | A member who **starts** a payment with a higher fee (or gives the last signature and keeps the normal fee) approves both fees on **one** screen: **Sign 2 Fees**. |
+
+If you answer **No** to the registration, the payment goes on and Ruby shows the change as one more output (check
+that it is an address of the group). To decline a payment, go to **X** (**A**) and press **B**.
+
+[Trezor](/hardware-keys/trezor/) and [Jade](/hardware-keys/jade/) can not sign this group yet: the app says that it
+*can not be signed on* the device *yet: use a software wallet*. The
+[Taproot Delegated](/groups/delegated-multisignature/#with-a-ruby-wallet) groups that already exist keep signing on
+Ruby.
 
 ## Good to know
 
