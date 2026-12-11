@@ -10,7 +10,7 @@ are designed to hold as little as possible.
 
 These never leave your computer:
 
-- Your words, your password and your master key.
+- Your words, your password and your seed.
 - Your bitcoin keys.
 - Your encrypted notes, files, passwords and authenticator backups.
 - Your chat history.
@@ -42,9 +42,36 @@ To be clear about the limits:
 
 - It knows that a user name exists, and when it connects.
 - It knows that encrypted blobs belong to a user name, and their size.
-- To deliver a message it has to know which user name the message is for.
+- To deliver a message it has to know which user name the message is for. And because you send it while you
+  are logged in, it knows who sends it, at the moment it is sent. It cannot read what the message says.
 - Like any internet service, it sees the network address (IP) a connection comes from. Use a VPN or Tor if that
   matters to you.
+
+### The connections are not encrypted by default
+
+What you send is encrypted on your computer before it leaves: messages, contacts, groups, chat and signatures
+travel as ciphertext, and logging in is a signature, not a password. **The connections themselves are not
+encrypted by default**:
+
+| Connection | Default |
+|---|---|
+| Electrum server | TCP without TLS, port 50100 |
+| Login server | http, port 80 |
+| Nostr relays (chat) | `ws://`, port 4848 |
+
+Someone who watches your network (your internet provider, someone on the same Wi-Fi) cannot read your
+messages or take your bitcoin, but **can see which bitcoin addresses your wallet asks the Electrum server
+about** (and so your balance and payments), and when and how much you talk to the login server and the relays.
+
+To close that:
+
+- Use a server with TLS: in [Config](/wallet/servers/) tick **Secure (TLS)** for the Electrum server and
+  **Secure (https)** for the login server, with the port that server uses for TLS; for the relays, use
+  [Configure your Nostr servers](/online/#your-own-nostr-servers-optional) on the *User Info* page.
+- Or [run your own Electrum server](/wallet/servers/) next to your own bitcoin node.
+- Or connect through a VPN or Tor.
+
+Encrypted connections by default are planned.
 
 ### No account, no personal data
 
