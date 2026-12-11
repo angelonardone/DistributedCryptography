@@ -165,39 +165,6 @@ copy files in and out from the host.
 An existing file is never overwritten: a second file with the same name is called `name (2).ext` when it is
 decrypted, and `name.ext (2).dcf` when it is encrypted.
 
-## From the command line
-
-`adcfencrypt` encrypts a file of any size without opening a wallet. It works offline and only needs the
-recipient's public key, so it is useful in scripts and on servers. It is in the `bin` folder of the application.
-
-```
-adcfencrypt <publicKey> <source> <destination>
-```
-
-| Argument | Meaning |
-|---|---|
-| `publicKey` | The recipient's file-encryption public key: 66 hexadecimal characters |
-| `source` | The file to encrypt |
-| `destination` | The encrypted file to create, or an existing folder (then `<source name>.dcf` is created in it) |
-
-```
-adcfencrypt 024ca15db1720b... "D:\video.mp4" "D:\video.mp4.dcf"
-adcfencrypt 024ca15db1720b... backup.zip E:\to-send\
-```
-
-It never overwrites an existing file, and an interrupted run leaves nothing behind. Run it without arguments to
-see the help.
-
-| Exit code | Meaning |
-|---|---|
-| 0 | Done |
-| 1 | Help was shown, or arguments are missing |
-| 2 | An argument is not valid (the key, a missing file or folder) |
-| 3 | The destination already exists |
-| 4 | The encryption failed |
-
-The file it makes is opened like any other `.dcf` file, with the tabs described above.
-
 ## How the file is protected
 
 - A **new random key** is created for every file and locked with the recipient's public key. Only the
