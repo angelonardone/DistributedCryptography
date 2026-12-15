@@ -44,7 +44,7 @@ and to test, on TestNet or with small amounts.
   (PSRAM)** (about USD 50, the red one; firmware ruby-1.0.2 or later). These are the boards we test. Other ESP32 boards supported by Jade
   can run Ruby too, but we do not test each one.
 - The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
-  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`; tag `ruby-1.0.5` for the next release;
+  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`; tag `ruby-1.0.6` for the next release;
   `Dockerfile.m5basic` for the M5Stack Basic, `Dockerfile.m5fire` for the FIRE), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
@@ -55,10 +55,12 @@ and to test, on TestNet or with small amounts.
   21 words too, and **ruby-1.0.4** removes three menus and never gives out the wallet's master public key
   ([Removed from Ruby](/wallet/ruby-menus/#removed-from-ruby-ruby-104)). **Update the application before you write
   ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4. With the next release of the
-  application: **ruby-1.0.5** holds native SegWit (BIP84) Ruby wallets, signs the native SegWit
+  application: **ruby-1.0.6** holds native SegWit (BIP84) Ruby wallets, signs the native SegWit
   [Delegated](/groups/delegated/#with-a-ruby-wallet) group and [vault](/groups/vault/#with-a-ruby-wallet), and brings
   Blockstream's latest Jade fixes, among them the check of the fee of SegWit payments
-  ([When Ruby warns](#when-ruby-warns)). A BIP84 Ruby wallet needs ruby-1.0.5.
+  ([When Ruby warns](#when-ruby-warns)). It is the first **release build** of Ruby: the test commands of the
+  development builds are gone, and **one Ruby works with one kind of network** ([One Ruby, one network](#one-ruby-one-network)).
+  A BIP84 Ruby wallet needs ruby-1.0.6.
 - A **USB cable** between the board and the computer that runs Distributed Cryptography.
 
 ### Two boards: M5Stack Basic and M5Stack FIRE
@@ -82,15 +84,19 @@ reach 17 KB, but a larger group does quickly.
 | Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
 | Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
 | Personal wallet: coins in one payment ¹ | up to 89 | up to 256 |
-| A member of a Delegated or Multi Signature group of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
+| Personal BIP84 wallet (next release, ruby-1.0.6) | up to 47 | up to 256 |
+| A member of a Taproot Delegated or Multi Signature group ¹ of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
 | The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
-| A member of a group of 5 of 9 or larger | can not sign | signs (fewer coins as the group grows) |
+| A member of a Taproot group of 5 of 9 or larger ¹ | can not sign | signs (fewer coins as the group grows) |
+| A member of a native SegWit group (next release), up to 14 / 15 members | 9 to 32 coins (2 to 15 with a higher fee) | 226 to 256 coins (79 to 256 with a higher fee) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
 | Ruby firmware | ruby-1.0.2 or later (`Dockerfile.m5basic`) | ruby-1.0.2 or later (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
 | Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
 
-¹ Measured with ruby-1.0.4. From the next release (ruby-1.0.5) the application also sends Ruby the transaction that
-created each coin, so fewer coins fit in the 17 KB of the M5Stack Basic; this has not been measured yet.
+¹ Taproot (BIP86) wallets and groups, measured with ruby-1.0.4. For the native SegWit wallets and groups of the
+next release the application also sends Ruby the transaction that created each coin, so fewer coins of a personal
+wallet fit in the 17 KB of the M5Stack Basic (47), but a SegWit group fits many more than a Taproot one; measured
+with ruby-1.0.6 in [group sizes](/groups/group-sizes/#ruby).
 
 The numbers for every group, with and without a higher fee, are in
 [How many coins in one payment on Ruby](/groups/group-sizes/#how-many-coins-in-one-payment-on-ruby), with what the
@@ -103,6 +109,16 @@ application says when a payment is too large.
   The FIRE does not have that problem.
 - The extra memory holds only the payment being signed. The words and the keys stay in the ESP32's own memory, as on
   the M5Stack Basic.
+
+### One Ruby, one network
+
+From **ruby-1.0.6** (next release), the first wallet unlocked on a Ruby ties it to one kind of network: **MainNet**,
+or **TestNet and RegTest**. A wallet of the other kind is then refused before the PIN, and the application says
+*Ruby: Network type inconsistent with prior usage*. Ruby forgets the tie only when a new wallet is created or
+restored on it, or when three wrong PINs erase it.
+
+If you use one Ruby today for a MainNet wallet and a TestNet wallet, keep one of them on it and use a second Ruby
+for the other.
 
 ### Turning Ruby off
 
@@ -205,8 +221,8 @@ limits (the scripts of each member), and every group the size of one payment. Ea
 | Group | What a Ruby wallet can do |
 |---|---|
 | [Multi Signature](/groups/multisig/#a-member-with-a-ruby-wallet) | be a member, as the first signer or a following one |
-| [Delegated Multi Signature](/groups/delegated/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | be the **owner** who pays alone, or a member who signs |
-| [Time Encrypted Vault](/groups/vault/#with-a-ruby-wallet) (native SegWit, ruby-1.0.5) | everything, as in the Taproot vault below: owner, restore member, bounty member |
+| [Delegated Multi Signature](/groups/delegated/#with-a-ruby-wallet) (native SegWit, ruby-1.0.6) | be the **owner** who pays alone, or a member who signs |
+| [Time Encrypted Vault](/groups/vault/#with-a-ruby-wallet) (native SegWit, ruby-1.0.6) | everything, as in the Taproot vault below: owner, restore member, bounty member |
 | [Delegated Multi Signature (Taproot, deprecated)](/groups/delegated-multisignature/#with-a-ruby-wallet) | be the **owner** who pays alone, or a member who signs |
 | [Multi Signature (Taproot, deprecated)](/groups/multi-signature/#with-a-ruby-wallet) | create the group or be a signer |
 | [Advanced Delegated Multi Signature](/groups/advanced-delegated-multisignature/#with-a-ruby-wallet) (MuSig2, deprecated) | be the owner who pays alone, or a member in the signing rooms |
@@ -307,6 +323,15 @@ the words. Do it only as a last resort, and then move the funds to a new wallet.
 When you type the PIN, Ruby asks the oracle inside your wallet file for its half of the secret. The oracle never
 sees the PIN or the words, it counts the attempts, and after three wrong PINs it erases its record while Ruby erases
 its key. Ruby pairs with the oracle of the wallet when the wallet is created, without asking anything.
+
+A wrong PIN does not end the opening: Ruby asks again at once, and the application waits.
+
+| Ruby | |
+|---|---|
+| ![Incorrect PIN!](../../../assets/screens/ruby/pin-wrong-02-incorrect.png) | **Incorrect PIN!** **Continue** asks again. |
+| ![Two attempts remaining](../../../assets/screens/ruby/pin-wrong-03-two-remaining.png) | **Two attempts remaining**. |
+| ![Final attempt](../../../assets/screens/ruby/pin-wrong-04-final-attempt.png) | **Final attempt**: one more wrong PIN erases Ruby's key. |
+| ![Ruby erased, back to setup](../../../assets/screens/ruby/pin-wrong-05-wiped-setup.png) | After the third, Ruby restarts empty, as a new one. The words bring the wallet back: [restore](/wallet/ruby-restore/) or [replace Ruby](/wallet/ruby-replace/). |
 
 On Ruby, *Options › Blind Oracle* should stay on **Use Wallet Oracle** (the default). *Use Remote Oracle* is for an
 oracle server of your own, and Ruby accepts a new oracle only while it has no PIN: to pair a Ruby that already holds

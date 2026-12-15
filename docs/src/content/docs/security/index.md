@@ -64,11 +64,14 @@ buttons.
   when Ruby itself checks that it goes back to its own wallet, or to a group registered on it. Ruby warns when
   something is unusual, for example a fee higher than the amount sent.
 - **Only by USB**, no Bluetooth. Unplugging Ruby locks it, and so does a while without use.
+- **One network per Ruby** (ruby-1.0.6): the first wallet unlocked ties Ruby to MainNet or to TestNet; a wallet of
+  the other kind is refused before the PIN ([One Ruby, one network](/wallet/ruby/#one-ruby-one-network)).
 
 What Ruby does **not** protect against, today:
 
-- **Its firmware is a development build**: no secure boot and no flash encryption, and the board has no secure
-  element. Malware on a computer Ruby is plugged into could write other firmware to it. Until our signed firmware is
+- **No secure boot and no flash encryption yet**, and the board has no secure element. Malware on a computer Ruby
+  is plugged into could write other firmware to it. Up to ruby-1.0.4 the firmware is also a development build;
+  ruby-1.0.6 (next release) is the first release build, without the test commands. Until our signed firmware is
   out, use Ruby to learn and to test, on TestNet or with small amounts.
 - Whoever has Ruby, the wallet file **and** its password can try PINs again and again (an old copy of the file
   resets the oracle's count). Keep the password strong.

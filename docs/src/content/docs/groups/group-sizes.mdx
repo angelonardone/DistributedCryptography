@@ -21,9 +21,9 @@ limits are simple:
 
 | Group | Members | Minimum (K) | Hardware keys |
 |---|---|---|---|
-| [Multi Signature Wallet](/groups/multisig/) | 2 to **15** signers, the owner included | 1 to all of them | Ruby (ruby-1.0.5) |
-| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 2 to **14** members | 1 to all the members | Ruby (ruby-1.0.5): the owner or a member, [registered on Ruby](/groups/delegated/#with-a-ruby-wallet). Not Trezor or Jade yet |
-| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of 2 to 9 votes); bounty group: 1 to **12** | any one bounty member collects | Ruby (ruby-1.0.5): the owner and the bounty members ([With a Ruby wallet](/groups/vault/#with-a-ruby-wallet)). Not Trezor or Jade yet |
+| [Multi Signature Wallet](/groups/multisig/) | 2 to **15** signers, the owner included | 1 to all of them | Ruby (ruby-1.0.6) |
+| [Delegated Multi Signature Wallet](/groups/delegated/) | the owner + 2 to **14** members | 1 to all the members | Ruby (ruby-1.0.6): the owner or a member, [registered on Ruby](/groups/delegated/#with-a-ruby-wallet). Not Trezor or Jade yet |
+| [Time-Encrypted Vault](/groups/vault/) | restore group: up to 31 (a minimum of 2 to 9 votes); bounty group: 1 to **12** | any one bounty member collects | Ruby (ruby-1.0.6): the owner and the bounty members ([With a Ruby wallet](/groups/vault/#with-a-ruby-wallet)). Not Trezor or Jade yet |
 
 ### Every minimum and maximum
 
@@ -70,13 +70,14 @@ How many keys each one takes in one script:
 | Bitcoin (native SegWit, P2WSH) | 20 | 20 | 20 |
 | The application's bitcoin library | 16 | 16 | 16 |
 | **The application (every group)** | **15** | **14** | **12** |
-| Ruby (ruby-1.0.5) | 15 | 14 | 12 |
+| Ruby (ruby-1.0.6) | 15 | 14 | 12 |
 | Jade (Blockstream firmware) | 15 | 14 | — |
 | Trezor | 15 | can not | can not |
 
 - **The library** builds scripts of up to 16 keys; the application checks its own, lower limits first.
-- **Ruby and Jade:** 520 bytes, as above. Ruby ruby-1.0.5 still *registers* a Delegated group of 15 or 16 members,
-  but can not sign it; the application never creates one.
+- **Ruby and Jade:** 520 bytes, as above. Ruby (ruby-1.0.6) also refuses to *register* a Delegated group of more
+  than 14 members: *Too many members: Ruby signs a Delegated group of at most 14 members*. The application never
+  creates one.
 - **—:** the application does not use Jade for the vault, so it has not been tried.
 - **Jade and Trezor in the application:** they sign the Multi Signature Wallet, but not the Delegated group or the
   vault yet (the application says so). Trezor signs only plain multisignature scripts, so it can not sign the
@@ -110,11 +111,42 @@ member adds about 8.5 vB per coin.
 
 ### Ruby
 
-How many coins of a SegWit group one payment can have on Ruby (the 17 KB message limit of the M5Stack Basic) has not
-been measured yet. The numbers of the [Taproot groups](#how-many-coins-in-one-payment-on-ruby) do not apply: for a
-native SegWit payment the application also sends Ruby the whole transaction that created each coin, so that Ruby can
-check the fee ([Fee may be higher than shown](/wallet/ruby/#fee-may-be-higher-than-shown)), and fewer coins fit in one
-message. If a payment is too large, the application says so before sending anything to Ruby: pay with fewer coins.
+How many coins one payment can spend on Ruby (ruby-1.0.6), measured. Each payment comes to Ruby in one message: at
+most **17 KB** on the M5Stack Basic, **401 KB and 256 coins** on the FIRE ([Two boards](/wallet/ruby/#two-boards-m5stack-basic-and-m5stack-fire)).
+For a native SegWit payment the application also sends Ruby the whole transaction that created each coin, so that
+Ruby can check the fee ([Fee may be higher than shown](/wallet/ruby/#fee-may-be-higher-than-shown)): that takes
+about half of the message.
+
+"With a higher fee" is a group payment that also carries one higher fee for the last signer to choose. The
+first to sign sends the least; the last one also carries the signatures of the others.
+
+| Payment | M5Stack Basic | M5Stack Basic, with a higher fee | FIRE | FIRE, with a higher fee |
+|---|---:|---:|---:|---:|
+| Personal wallet (BIP84) | 47 | — | 256 | — |
+| Delegated, a member, 2 of 3 | 32 | 15 | 256 | 256 |
+| Delegated, a member, 3 of 5 | 28 | 14 | 256 | 256 |
+| Delegated, a member, 4 of 8 | 24 | 12 | 256 | 256 |
+| Delegated, a member, 14 members (any minimum) | 18 | 9 | 256 | 225 |
+| Delegated, the last to sign, 2 of 3 | 26 | 13 | 256 | 256 |
+| Delegated, the last to sign, 7 of 14 | — | 5 | — | 132 |
+| Delegated, the owner paying alone, 3 / 14 members | 32 / 18 | — | 256 | — |
+| Multi Signature, 2 of 3 | 27 | 13 | 256 | 256 |
+| Multi Signature, 3 of 5 | 20 | 10 | 256 | 249 |
+| Multi Signature, 4 of 8 | 14 | 7 | 256 | 183 |
+| Multi Signature, 15 signers (any minimum) | 9 | 4 | 226 | 113 |
+| Multi Signature, the last to sign, 8 of 15 | — | 2 | — | 79 |
+| Vault, the owner or a bounty member, 2 bounty members | 31 | — | 256 | — |
+| Vault, a bounty member, 12 bounty members | 19 | — | 256 | — |
+
+- **What counts is how many keys the group has, not its minimum**: every coin carries the whole script.
+  Delegated 2 of 14 and 14 of 14 take the same.
+- These are the **best case**: coins received in simple transactions. A coin that came in a large transaction (many
+  coins paid together) takes more room, and fewer fit.
+- The vault has one fee only.
+- If a payment is too large for the Ruby that must sign it, the application says so **before** sending anything to
+  Ruby: pay with fewer coins, or without the higher fee.
+- The native SegWit groups fit many more coins than the Taproot ones as soon as the group is larger than 2 of 3
+  (Taproot numbers: [How many coins in one payment on Ruby](#how-many-coins-in-one-payment-on-ruby)).
 
 ## The Taproot groups (deprecated)
 

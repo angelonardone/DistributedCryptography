@@ -14,7 +14,7 @@ The Time-Encrypted Vault is patent pending. See [License and patents](/reference
 From the next release the time lock of the vault is a **native SegWit** (P2WSH) script, with bounty addresses that
 start with `bc1q`. The [Taproot vault](/groups/time-encrypted-vault/) is deprecated: existing vaults keep working,
 new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). The owner and the bounty group use software
-wallets or [Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.5); not Trezor or Jade yet.
+wallets or [Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.6); not Trezor or Jade yet.
 :::
 
 **What happens when the person with all the passwords cannot log in?**
@@ -259,7 +259,7 @@ blockchain yet. Go back to the wallets page and open the wallet again a little l
 
 ## With a Ruby wallet
 
-A [Ruby wallet](/wallet/ruby/) (Ruby firmware **ruby-1.0.5** or later) can take every part in this vault:
+A [Ruby wallet](/wallet/ruby/) (Ruby firmware **ruby-1.0.6** or later) can take every part in this vault:
 
 - **The owner.** Ruby splits its own seed when the vault is activated (the words never leave Ruby), and signs when the
   bounty is moved to a new date or taken back: Ruby shows the payment and the fee, and you approve there.

@@ -10,7 +10,7 @@ import YouTube from '../../../components/YouTube.astro';
 From the next release the Delegated Multi Signature Wallet is a **native SegWit** (P2WSH) script, with addresses
 that start with `bc1q`. The [Taproot one](/groups/delegated-multisignature/) is deprecated: existing groups keep
 working, new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). It works with software wallets and with
-[Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.5); Trezor and Jade can not sign it yet.
+[Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.6); Trezor and Jade can not sign it yet.
 :::
 
 With a Delegated Multi Signature Wallet you **delegate** the spending of a wallet to a group of people you trust, without
@@ -292,7 +292,7 @@ written in the descriptor. Import the descriptors exactly as the app shows them.
 
 ## With a Ruby wallet
 
-A [Ruby wallet](/wallet/ruby/) can be the **owner** or a **member** of this group (Ruby firmware **ruby-1.0.5** or
+A [Ruby wallet](/wallet/ruby/) can be the **owner** or a **member** of this group (Ruby firmware **ruby-1.0.6** or
 later). Joining asks nothing on Ruby. When it pays, no password is asked: the button says **Send Coins (confirm on
 Ruby)**, and you check and approve the payment **on Ruby**. The keys of a Ruby wallet in the group are two branches of
 its own account, as for a software wallet. Nothing is signed with Ruby's keys without your approval on Ruby (the
