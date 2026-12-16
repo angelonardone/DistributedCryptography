@@ -159,7 +159,7 @@ namespace GeneXus.Programs.wallet.registered {
             }
             else
             {
-               if ( ( AV12group_sdt.gxTpr_Grouptype == 30 ) || ( AV12group_sdt.gxTpr_Grouptype == 80 ) )
+               if ( ( ( AV12group_sdt.gxTpr_Grouptype == 30 ) || ( AV12group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV12group_sdt.gxTpr_Grouptype == 80 ) )
                {
                   if ( AV9contacts.Count < 2 )
                   {
@@ -185,11 +185,23 @@ namespace GeneXus.Programs.wallet.registered {
                      AV19combinations = (long)(AV19combinations*(AV9contacts.Count-AV20i+1)/ (decimal)(AV20i));
                      AV20i = (short)(AV20i+1);
                   }
-                  if ( AV19combinations > AV23maxCombinations )
+                  if ( AV12group_sdt.gxTpr_Grouptype == 35 )
                   {
-                     AV10error = "This group would have " + StringUtil.Trim( StringUtil.Str( (decimal)(AV19combinations), 18, 0)) + " combinations of signers; the maximum is " + StringUtil.Trim( StringUtil.Str( (decimal)(AV23maxCombinations), 18, 0)) + ". Use fewer members, or a minimum closer to 1 or to all the members";
-                     cleanup();
-                     if (true) return;
+                     if ( AV9contacts.Count > 14 )
+                     {
+                        AV10error = "A Delegated Multi Signature group can have at most 14 members besides you";
+                        cleanup();
+                        if (true) return;
+                     }
+                  }
+                  else
+                  {
+                     if ( AV19combinations > AV23maxCombinations )
+                     {
+                        AV10error = "This group would have " + StringUtil.Trim( StringUtil.Str( (decimal)(AV19combinations), 18, 0)) + " combinations of signers; the maximum is " + StringUtil.Trim( StringUtil.Str( (decimal)(AV23maxCombinations), 18, 0)) + ". Use fewer members, or a minimum closer to 1 or to all the members";
+                        cleanup();
+                        if (true) return;
+                     }
                   }
                }
                else
@@ -200,15 +212,15 @@ namespace GeneXus.Programs.wallet.registered {
                      cleanup();
                      if (true) return;
                   }
-                  if ( AV8minimumShares > 16 )
+                  if ( AV8minimumShares > 15 )
                   {
-                     AV10error = "The \"Maximum amount of users  to approve a spend\" cannot be more than 16";
+                     AV10error = "The \"Minimum amount of users to approve a spend\" cannot be more than 15";
                      cleanup();
                      if (true) return;
                   }
-                  if ( AV9contacts.Count + 1 > 16 )
+                  if ( AV9contacts.Count + 1 > 15 )
                   {
-                     AV10error = "A Legacy multisignature group can have at most 16 signers: you and 15 other users";
+                     AV10error = "A Multi Signature group can have at most 15 signers: you and 14 other users";
                      cleanup();
                      if (true) return;
                   }

@@ -41,24 +41,27 @@ namespace GeneXus.Programs.wallet.registered {
                            string aP1_walletName ,
                            string aP2_device ,
                            string aP3_newPass ,
-                           out string aP4_error )
+                           string aP4_walletType ,
+                           out string aP5_error )
       {
          this.AV14groupId = aP0_groupId;
          this.AV23walletName = aP1_walletName;
          this.AV9device = aP2_device;
          this.AV18newPass = aP3_newPass;
+         this.AV25walletType = aP4_walletType;
          this.AV10error = "" ;
          initialize();
          ExecuteImpl();
-         aP4_error=this.AV10error;
+         aP5_error=this.AV10error;
       }
 
       public string executeUdp( Guid aP0_groupId ,
                                 string aP1_walletName ,
                                 string aP2_device ,
-                                string aP3_newPass )
+                                string aP3_newPass ,
+                                string aP4_walletType )
       {
-         execute(aP0_groupId, aP1_walletName, aP2_device, aP3_newPass, out aP4_error);
+         execute(aP0_groupId, aP1_walletName, aP2_device, aP3_newPass, aP4_walletType, out aP5_error);
          return AV10error ;
       }
 
@@ -66,15 +69,17 @@ namespace GeneXus.Programs.wallet.registered {
                                  string aP1_walletName ,
                                  string aP2_device ,
                                  string aP3_newPass ,
-                                 out string aP4_error )
+                                 string aP4_walletType ,
+                                 out string aP5_error )
       {
          this.AV14groupId = aP0_groupId;
          this.AV23walletName = aP1_walletName;
          this.AV9device = aP2_device;
          this.AV18newPass = aP3_newPass;
+         this.AV25walletType = aP4_walletType;
          this.AV10error = "" ;
          SubmitImpl();
-         aP4_error=this.AV10error;
+         aP5_error=this.AV10error;
       }
 
       protected override void ExecutePrivate( )
@@ -168,7 +173,8 @@ namespace GeneXus.Programs.wallet.registered {
             cleanup();
             if (true) return;
          }
-         AV15json = AV20rubyProcessor.getpublicinfo(StringUtil.Trim( AV9device), AV17networkTypeText);
+         AV24walletTypeText = AV25walletType;
+         AV15json = AV20rubyProcessor.getpublicinfo(StringUtil.Trim( AV9device), AV17networkTypeText, AV24walletTypeText);
          AV21rubyResult.FromJSonString(AV15json, null);
          if ( ! AV21rubyResult.gxTpr_Success )
          {
@@ -187,7 +193,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV11extendeSecretAndAuthenticator.gxTpr_Oraclekey = AV19rubyOracle.gxTpr_Oraclekey;
          AV22wallet.gxTpr_Walletname = AV23walletName;
          AV22wallet.gxTpr_Networktype = AV16networkType;
-         AV22wallet.gxTpr_Wallettype = "BIP86";
+         AV22wallet.gxTpr_Wallettype = AV25walletType;
          AV22wallet.gxTpr_Keystorage = "Ruby";
          AV22wallet.gxTpr_Rubydevice = StringUtil.Trim( AV9device);
          AV22wallet.gxTpr_Rubyfingerprint = AV21rubyResult.gxTpr_Fingerprint;
@@ -235,6 +241,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV12fingerprint = "";
          AV19rubyOracle = new GeneXus.Programs.wallet.SdtRubyResult(context);
          AV15json = "";
+         AV24walletTypeText = "";
          AV11extendeSecretAndAuthenticator = new GeneXus.Programs.wallet.SdtExtendeSecretAndAuthenticator(context);
          AV22wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_char1 = "";
@@ -244,6 +251,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       private string AV23walletName ;
       private string AV18newPass ;
+      private string AV25walletType ;
       private string AV10error ;
       private string AV16networkType ;
       private string AV12fingerprint ;
@@ -252,6 +260,7 @@ namespace GeneXus.Programs.wallet.registered {
       private string AV15json ;
       private string AV9device ;
       private string AV17networkTypeText ;
+      private string AV24walletTypeText ;
       private Guid AV14groupId ;
       private GeneXus.Programs.wallet.SdtWallet AV8currentWallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet2 ;
@@ -262,7 +271,7 @@ namespace GeneXus.Programs.wallet.registered {
       private GeneXus.Programs.wallet.SdtRubyResult AV19rubyOracle ;
       private GeneXus.Programs.wallet.SdtExtendeSecretAndAuthenticator AV11extendeSecretAndAuthenticator ;
       private GeneXus.Programs.wallet.SdtWallet AV22wallet ;
-      private string aP4_error ;
+      private string aP5_error ;
    }
 
 }

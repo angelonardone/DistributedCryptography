@@ -90,7 +90,8 @@ namespace GeneXus.Programs.wallet {
          }
          AV8device = StringUtil.Trim( AV19wallet.gxTpr_Rubydevice);
          AV13networkTypeText = AV19wallet.gxTpr_Networktype;
-         AV12json = AV14rubyProcessor.getpublicinfo(AV8device, AV13networkTypeText);
+         AV20walletTypeText = AV19wallet.gxTpr_Wallettype;
+         AV12json = AV14rubyProcessor.getpublicinfo(AV8device, AV13networkTypeText, AV20walletTypeText);
          AV15rubyPublic.FromJSonString(AV12json, null);
          if ( ! AV15rubyPublic.gxTpr_Success )
          {
@@ -105,16 +106,16 @@ namespace GeneXus.Programs.wallet {
             if (true) return;
          }
          AV18splitContacts.Clear();
-         AV21GXV1 = 1;
-         while ( AV21GXV1 <= AV10group_sdt.gxTpr_Contact.Count )
+         AV22GXV1 = 1;
+         while ( AV22GXV1 <= AV10group_sdt.gxTpr_Contact.Count )
          {
-            AV11groupContact = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem)AV10group_sdt.gxTpr_Contact.Item(AV21GXV1));
+            AV11groupContact = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem)AV10group_sdt.gxTpr_Contact.Item(AV22GXV1));
             AV17splitContact = new GeneXus.Programs.wallet.SdtRubySeedSplitContact(context);
             AV17splitContact.gxTpr_Name = StringUtil.Trim( AV11groupContact.gxTpr_Contactusername);
             AV17splitContact.gxTpr_Pubkey = StringUtil.Trim( AV11groupContact.gxTpr_Contactuserpubkey);
             AV17splitContact.gxTpr_Shares = AV11groupContact.gxTpr_Numshares;
             AV18splitContacts.Add(AV17splitContact, 0);
-            AV21GXV1 = (int)(AV21GXV1+1);
+            AV22GXV1 = (int)(AV22GXV1+1);
          }
          AV12json = AV14rubyProcessor.seedsplit(AV8device, Gx_mode, AV10group_sdt.gxTpr_Minimumshares, AV18splitContacts.ToJSonString(false));
          AV16rubySeedSplit.FromJSonString(AV12json, null);
@@ -159,6 +160,7 @@ namespace GeneXus.Programs.wallet {
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
          AV8device = "";
          AV13networkTypeText = "";
+         AV20walletTypeText = "";
          AV12json = "";
          AV14rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
          AV15rubyPublic = new GeneXus.Programs.wallet.SdtRubyResult(context);
@@ -168,12 +170,13 @@ namespace GeneXus.Programs.wallet {
          /* GeneXus formulas. */
       }
 
-      private int AV21GXV1 ;
+      private int AV22GXV1 ;
       private string Gx_mode ;
       private string AV9error ;
       private string AV12json ;
       private string AV8device ;
       private string AV13networkTypeText ;
+      private string AV20walletTypeText ;
       private GeneXus.Programs.wallet.registered.SdtGroup_SDT AV10group_sdt ;
       private GeneXus.Programs.wallet.SdtRubySeedSplit AV16rubySeedSplit ;
       private GeneXus.Programs.wallet.SdtWallet AV19wallet ;

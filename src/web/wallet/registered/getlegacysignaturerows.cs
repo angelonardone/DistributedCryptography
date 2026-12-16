@@ -139,7 +139,7 @@ namespace GeneXus.Programs.wallet.registered {
             {
                AV18row.gxTpr_Cansign = false;
             }
-            if ( ( AV12group_sdt.gxTpr_Grouptype == 30 ) && AV12group_sdt.gxTpr_Amigroupowner )
+            if ( ( ( AV12group_sdt.gxTpr_Grouptype == 30 ) || ( AV12group_sdt.gxTpr_Grouptype == 35 ) ) && AV12group_sdt.gxTpr_Amigroupowner )
             {
                AV18row.gxTpr_Cansign = false;
             }

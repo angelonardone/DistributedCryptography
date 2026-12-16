@@ -76,15 +76,15 @@ namespace GeneXus.Programs.wallet.registered {
             AV12walletInfo = GXt_SdtWalletInfo3;
             if ( StringUtil.StrCmp(AV12walletInfo.gxTpr_Networktype, "MainNet") == 0 )
             {
-               AV10keyPath = "m/48'/0'/0'/1'";
+               AV10keyPath = "m/48'/0'/0'/2'";
             }
             else if ( StringUtil.StrCmp(AV12walletInfo.gxTpr_Networktype, "TestNet") == 0 )
             {
-               AV10keyPath = "m/48'/1'/0'/1'";
+               AV10keyPath = "m/48'/1'/0'/2'";
             }
             else
             {
-               AV10keyPath = "m/48'/1'/0'/1'";
+               AV10keyPath = "m/48'/1'/0'/2'";
             }
             AV11origin = "[" + StringUtil.Lower( StringUtil.Trim( AV9fingerprint)) + StringUtil.Substring( StringUtil.Trim( AV10keyPath), 2, 100) + "]" + StringUtil.Trim( AV8extKeyInfoBIP48.gxTpr_Extended.gxTpr_Nuterpublickey);
          }

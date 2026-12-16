@@ -99,6 +99,12 @@ namespace GeneXus.Programs.wallet.registered {
                cleanup();
                if (true) return;
             }
+            if ( ( AV13group_sdt.gxTpr_Grouptype == 25 ) && ( AV10contacts.Count > 12 ) )
+            {
+               AV11error = "The bounty group can have at most 12 members";
+               cleanup();
+               if (true) return;
+            }
          }
          else
          {

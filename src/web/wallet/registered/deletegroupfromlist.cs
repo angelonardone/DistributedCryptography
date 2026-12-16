@@ -75,7 +75,7 @@ namespace GeneXus.Programs.wallet.registered {
             cleanup();
             if (true) return;
          }
-         if ( ( AV10group_sdt.gxTpr_Grouptype == 20 ) && ( AV10group_sdt.gxTpr_Subgrouptype == 10 ) )
+         if ( ( ( AV10group_sdt.gxTpr_Grouptype == 20 ) || ( AV10group_sdt.gxTpr_Grouptype == 25 ) ) && ( AV10group_sdt.gxTpr_Subgrouptype == 10 ) )
          {
             GXt_char2 = AV9error;
             new GeneXus.Programs.wallet.registered.deletegroup(context ).execute(  AV10group_sdt.gxTpr_Datagroupid, out  GXt_char2) ;
@@ -106,7 +106,7 @@ namespace GeneXus.Programs.wallet.registered {
                {
                   AV14remove = true;
                }
-               if ( ( AV10group_sdt.gxTpr_Grouptype == 20 ) && ( AV10group_sdt.gxTpr_Subgrouptype == 10 ) )
+               if ( ( ( AV10group_sdt.gxTpr_Grouptype == 20 ) || ( AV10group_sdt.gxTpr_Grouptype == 25 ) ) && ( AV10group_sdt.gxTpr_Subgrouptype == 10 ) )
                {
                   if ( ( AV13one_group.gxTpr_Groupid == AV10group_sdt.gxTpr_Datagroupid ) || ( AV13one_group.gxTpr_Groupid == AV10group_sdt.gxTpr_Bountygroupid ) )
                   {

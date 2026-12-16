@@ -148,6 +148,24 @@ namespace GeneXus.Programs.distributedcryptographylib {
          return returnsignlegacyspendwithruby ;
       }
 
+      public string signlegacyspendwithrubytx( string gxTp_bundleJson ,
+                                               string gxTp_device ,
+                                               string gxTp_receivingExtPubKey ,
+                                               string gxTp_changeExtPubKey ,
+                                               int gxTp_finalPercent ,
+                                               string gxTp_networkType ,
+                                               string gxTp_prevTxsJson )
+      {
+         string returnsignlegacyspendwithrubytx;
+         if ( DistributedCryptographyLib_GroupProcessor_externalReference == null )
+         {
+            DistributedCryptographyLib_GroupProcessor_externalReference = new DistricutedCryptographyLib.GroupProcessor();
+         }
+         returnsignlegacyspendwithrubytx = "";
+         returnsignlegacyspendwithrubytx = (string)(DistributedCryptographyLib_GroupProcessor_externalReference.SignLegacySpendWithRubyTx(gxTp_bundleJson, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_finalPercent, gxTp_networkType, gxTp_prevTxsJson));
+         return returnsignlegacyspendwithrubytx ;
+      }
+
       public string signlegacyspendwithjade( string gxTp_bundleJson ,
                                              string gxTp_device ,
                                              string gxTp_receivingExtPubKey ,

@@ -99,21 +99,21 @@ namespace GeneXus.Programs.wallet {
             else
             {
                new GeneXus.Programs.wallet.setextkey(context ).execute(  AV12extKeyInfo) ;
-               if ( StringUtil.StrCmp(AV16wallet.gxTpr_Wallettype, "BIP86") == 0 )
+               if ( ( StringUtil.StrCmp(AV16wallet.gxTpr_Wallettype, "BIP84") == 0 ) || ( StringUtil.StrCmp(AV16wallet.gxTpr_Wallettype, "BIP86") == 0 ) )
                {
                   AV18extKeyCreateBIP48.gxTpr_Createextkeytype = 50;
                   AV18extKeyCreateBIP48.gxTpr_Seed = AV10extendeSecretAndAuthenticator.gxTpr_Seed;
                   if ( StringUtil.StrCmp(AV10extendeSecretAndAuthenticator.gxTpr_Networktype, "MainNet") == 0 )
                   {
-                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/0'/0'/1'";
+                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/0'/0'/2'";
                   }
                   else if ( StringUtil.StrCmp(AV10extendeSecretAndAuthenticator.gxTpr_Networktype, "TestNet") == 0 )
                   {
-                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/1'/0'/1'";
+                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/1'/0'/2'";
                   }
                   else
                   {
-                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/1'/0'/1'";
+                     AV18extKeyCreateBIP48.gxTpr_Keypath = "m/48'/1'/0'/2'";
                   }
                   AV18extKeyCreateBIP48.gxTpr_Networktype = AV16wallet.gxTpr_Networktype;
                   GXt_char2 = AV17error1;

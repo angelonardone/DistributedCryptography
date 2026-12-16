@@ -1633,7 +1633,7 @@ namespace GeneXus.Programs.wallet.registered {
                   this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)3});
                }
             }
-            else if ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && AV10groupView.gxTpr_Amigroupowner )
+            else if ( ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 35 ) ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && AV10groupView.gxTpr_Amigroupowner )
             {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)4});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)5});
@@ -1749,7 +1749,7 @@ namespace GeneXus.Programs.wallet.registered {
                   }
                }
             }
-            else if ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && ! AV10groupView.gxTpr_Amigroupowner )
+            else if ( ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 35 ) ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && ! AV10groupView.gxTpr_Amigroupowner )
             {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)4});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)5});
@@ -1865,7 +1865,7 @@ namespace GeneXus.Programs.wallet.registered {
                   }
                }
             }
-            else if ( ( AV10groupView.gxTpr_Grouptype == 20 ) && AV10groupView.gxTpr_Amigroupowner )
+            else if ( ( ( AV10groupView.gxTpr_Grouptype == 20 ) || ( AV10groupView.gxTpr_Grouptype == 25 ) ) && AV10groupView.gxTpr_Amigroupowner )
             {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)3});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)2});
@@ -1927,7 +1927,7 @@ namespace GeneXus.Programs.wallet.registered {
                   }
                }
             }
-            else if ( ( AV10groupView.gxTpr_Grouptype == 20 ) && ! AV10groupView.gxTpr_Amigroupowner && ( AV10groupView.gxTpr_Subgrouptype == 30 ) )
+            else if ( ( ( AV10groupView.gxTpr_Grouptype == 20 ) || ( AV10groupView.gxTpr_Grouptype == 25 ) ) && ! AV10groupView.gxTpr_Amigroupowner && ( AV10groupView.gxTpr_Subgrouptype == 30 ) )
             {
                /* Object Property */
                if ( true )
@@ -1959,7 +1959,7 @@ namespace GeneXus.Programs.wallet.registered {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)5});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)6});
             }
-            else if ( ( AV10groupView.gxTpr_Grouptype == 20 ) && ! AV10groupView.gxTpr_Amigroupowner && ( AV10groupView.gxTpr_Subgrouptype == 20 ) )
+            else if ( ( ( AV10groupView.gxTpr_Grouptype == 20 ) || ( AV10groupView.gxTpr_Grouptype == 25 ) ) && ! AV10groupView.gxTpr_Amigroupowner && ( AV10groupView.gxTpr_Subgrouptype == 20 ) )
             {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)2});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)3});
@@ -2399,7 +2399,7 @@ namespace GeneXus.Programs.wallet.registered {
             {
                GX_msglist.addItem("This type of group is not implemented yet");
             }
-            if ( ! ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 50 ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && AV10groupView.gxTpr_Isactive ) )
+            if ( ! ( ( ( ( AV10groupView.gxTpr_Grouptype == 30 ) || ( AV10groupView.gxTpr_Grouptype == 35 ) ) || ( AV10groupView.gxTpr_Grouptype == 50 ) || ( AV10groupView.gxTpr_Grouptype == 60 ) || ( AV10groupView.gxTpr_Grouptype == 80 ) || ( AV10groupView.gxTpr_Grouptype == 90 ) ) && AV10groupView.gxTpr_Isactive ) )
             {
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)7});
                this.executeUsercontrolMethod("", false, "TABSContainer", "HideTab", "", new Object[] {(short)8});
@@ -2543,7 +2543,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202612813929", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517243195", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -2559,7 +2559,7 @@ namespace GeneXus.Programs.wallet.registered {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/registered/smartgroup.js", "?202612813929", false, true, false);
+         context.AddJavascriptSource("wallet/registered/smartgroup.js", "?2026121517243196", false, true, false);
          context.AddJavascriptSource("shared/HistoryManager/HistoryManager.js", "", false, true, false);
          context.AddJavascriptSource("shared/HistoryManager/rsh/json2005.js", "", false, true, false);
          context.AddJavascriptSource("shared/HistoryManager/rsh/rsh.js", "", false, true, false);
@@ -2574,14 +2574,16 @@ namespace GeneXus.Programs.wallet.registered {
          cmbavCtlgrouptype.WebTags = "";
          cmbavCtlgrouptype.addItem("0", "Select Group Type", 0);
          cmbavCtlgrouptype.addItem("10", "Wallet Backup", 0);
-         cmbavCtlgrouptype.addItem("30", "Delegated Multi Signature Wallet", 0);
+         cmbavCtlgrouptype.addItem("30", "Delegated Multi Signature Wallet (Taproot, deprecated)", 0);
+         cmbavCtlgrouptype.addItem("35", "Delegated Multi Signature Wallet", 0);
          cmbavCtlgrouptype.addItem("40", "Encrypted Passwords", 0);
-         cmbavCtlgrouptype.addItem("20", "Time Encrypted Vault", 0);
-         cmbavCtlgrouptype.addItem("50", "Legacy Multi Signature Wallet", 0);
-         cmbavCtlgrouptype.addItem("60", "Multi Signature Wallet", 0);
+         cmbavCtlgrouptype.addItem("20", "Time Encrypted Vault (Taproot, deprecated)", 0);
+         cmbavCtlgrouptype.addItem("25", "Time Encrypted Vault", 0);
+         cmbavCtlgrouptype.addItem("50", "Multi Signature Wallet", 0);
+         cmbavCtlgrouptype.addItem("60", "Multi Signature Wallet (Taproot, deprecated)", 0);
          cmbavCtlgrouptype.addItem("70", "Group Chat", 0);
-         cmbavCtlgrouptype.addItem("80", "Advanced Delegated Multi Signature Wallet", 0);
-         cmbavCtlgrouptype.addItem("90", "Advanced Multi Signature Wallet", 0);
+         cmbavCtlgrouptype.addItem("80", "Advanced Delegated Multi Signature Wallet (Taproot, deprecated)", 0);
+         cmbavCtlgrouptype.addItem("90", "Advanced Multi Signature Wallet (Taproot, deprecated)", 0);
          if ( cmbavCtlgrouptype.ItemCount > 0 )
          {
             AV10groupView.gxTpr_Grouptype = (short)(Math.Round(NumberUtil.Val( cmbavCtlgrouptype.getValidValue(StringUtil.Trim( StringUtil.Str( (decimal)(AV10groupView.gxTpr_Grouptype), 4, 0))), "."), 18, MidpointRounding.ToEven));

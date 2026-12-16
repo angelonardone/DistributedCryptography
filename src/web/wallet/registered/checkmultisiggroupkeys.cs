@@ -75,12 +75,12 @@ namespace GeneXus.Programs.wallet.registered {
          AV19names.Clear();
          AV16keys.Clear();
          AV23ownerKey = "";
-         if ( ! ( ( AV14group_sdt.gxTpr_Grouptype == 50 ) || ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) ) )
+         if ( ! ( ( AV14group_sdt.gxTpr_Grouptype == 50 ) || ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) ) )
          {
             cleanup();
             if (true) return;
          }
-         AV22ownerDistinct = (bool)(((AV14group_sdt.gxTpr_Grouptype==30)||(AV14group_sdt.gxTpr_Grouptype==80)));
+         AV22ownerDistinct = (bool)((((AV14group_sdt.gxTpr_Grouptype==30)||(AV14group_sdt.gxTpr_Grouptype==35))||(AV14group_sdt.gxTpr_Grouptype==80)));
          AV24ownerListed = false;
          AV26GXV1 = 1;
          while ( AV26GXV1 <= AV14group_sdt.gxTpr_Contact.Count )

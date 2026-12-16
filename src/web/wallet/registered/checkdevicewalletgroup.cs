@@ -100,7 +100,7 @@ namespace GeneXus.Programs.wallet.registered {
                AV11extKeyInfoBIP48 = GXt_SdtExtKeyInfo2;
                if ( String.IsNullOrEmpty(StringUtil.RTrim( AV11extKeyInfoBIP48.gxTpr_Extended.gxTpr_Nuterpublickey)) )
                {
-                  AV10error = "This " + AV9deviceName + " wallet has no Legacy Multi Signature keys (m/48') in this session: close the wallet and open it again with the " + AV9deviceName + " connected";
+                  AV10error = "This " + AV9deviceName + " wallet has no Multi Signature keys (m/48') in this session: close the wallet and open it again with the " + AV9deviceName + " connected";
                }
             }
             else if ( AV12groupType == 10 )
@@ -110,7 +110,7 @@ namespace GeneXus.Programs.wallet.registered {
                   AV10error = "A " + AV9deviceName + " wallet can not be backed up in a group: the " + AV9deviceName + " never gives its seed. Keep its recovery words safe instead (you can still keep the backup of another wallet as a member)";
                }
             }
-            else if ( AV12groupType == 20 )
+            else if ( ( AV12groupType == 20 ) || ( AV12groupType == 25 ) )
             {
                if ( AV8amIgroupOwner )
                {
@@ -126,7 +126,7 @@ namespace GeneXus.Programs.wallet.registered {
             }
             else
             {
-               AV10error = "A " + AV9deviceName + " wallet can not be in a group of type '" + StringUtil.Trim( GeneXus.Programs.wallet.gxdomaingrouptype.getDescription(context,AV12groupType)) + "': the " + AV9deviceName + " can not make its signatures. Use a Ruby or a software wallet (a " + AV9deviceName + " wallet can be in a Legacy Multi Signature Wallet)";
+               AV10error = "A " + AV9deviceName + " wallet can not be in a group of type '" + StringUtil.Trim( GeneXus.Programs.wallet.gxdomaingrouptype.getDescription(context,AV12groupType)) + "': the " + AV9deviceName + " can not make its signatures. Use a Ruby or a software wallet (a " + AV9deviceName + " wallet can be in a Multi Signature Wallet)";
             }
          }
          cleanup();

@@ -71,7 +71,7 @@ namespace GeneXus.Programs.wallet.registered {
             if ( ! AV10group_sdt.gxTpr_Othergroup.gxTpr_Invitationdeclined )
             {
                AV13show = true;
-               if ( AV10group_sdt.gxTpr_Grouptype == 20 )
+               if ( ( AV10group_sdt.gxTpr_Grouptype == 20 ) || ( AV10group_sdt.gxTpr_Grouptype == 25 ) )
                {
                   if ( ( AV10group_sdt.gxTpr_Subgrouptype == 10 ) || ( ! AV10group_sdt.gxTpr_Amigroupowner && ( AV10group_sdt.gxTpr_Subgrouptype == 30 ) ) || ( ! AV10group_sdt.gxTpr_Amigroupowner && ( AV10group_sdt.gxTpr_Subgrouptype == 20 ) ) || (0==AV10group_sdt.gxTpr_Subgrouptype) )
                   {

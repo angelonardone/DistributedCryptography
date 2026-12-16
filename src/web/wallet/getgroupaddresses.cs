@@ -78,7 +78,7 @@ namespace GeneXus.Programs.wallet {
          GXt_int1 = AV15groupType;
          new GeneXus.Programs.wallet.registered.setgroupeditwallet(context ).execute(  AV14groupId, out  GXt_int1) ;
          AV15groupType = GXt_int1;
-         if ( ( AV15groupType != 30 ) && ( AV15groupType != 50 ) && ( AV15groupType != 60 ) && ( AV15groupType != 80 ) && ( AV15groupType != 90 ) )
+         if ( ( ( AV15groupType != 30 ) && ( AV15groupType != 35 ) ) && ( AV15groupType != 50 ) && ( AV15groupType != 60 ) && ( AV15groupType != 80 ) && ( AV15groupType != 90 ) )
          {
             AV11error = "The address list is available for the multisignature groups (Legacy, Delegated, Multi Signature)";
             cleanup();

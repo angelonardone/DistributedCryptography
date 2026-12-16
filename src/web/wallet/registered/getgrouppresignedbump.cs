@@ -136,7 +136,7 @@ namespace GeneXus.Programs.wallet.registered {
             cleanup();
             if (true) return;
          }
-         if ( ( AV19group_sdt.gxTpr_Grouptype != 30 ) && ( AV19group_sdt.gxTpr_Grouptype != 60 ) && ( AV19group_sdt.gxTpr_Grouptype != 50 ) )
+         if ( ( ( AV19group_sdt.gxTpr_Grouptype != 30 ) && ( AV19group_sdt.gxTpr_Grouptype != 35 ) ) && ( AV19group_sdt.gxTpr_Grouptype != 60 ) && ( AV19group_sdt.gxTpr_Grouptype != 50 ) )
          {
             cleanup();
             if (true) return;

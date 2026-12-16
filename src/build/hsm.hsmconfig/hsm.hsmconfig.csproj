@@ -58,6 +58,7 @@
 		<Compile Include = "$(WebDirectory)\hsm\gethsmsettings.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\walletfilepath.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\getdfaultjasonkey.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\getaccountkeypath.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\setlastjasonencritpedkey.cs" />
 		<Compile Include = "$(WebDirectory)\hsm\rotatehsmkeys.cs" />
 		<Compile Include = "$(WebDirectory)\hsm\regeneratehsmapikey.cs" />

@@ -128,7 +128,11 @@ namespace GeneXus.Programs.electrum {
                      AV23I = (short)(AV23I+1);
                   }
                   AV20isActive = false;
-                  if ( ((GeneXus.Programs.electrum.SdtelectrumRespGetTransactionId_result_vinItem)AV10electrumRespGetTransactionId.gxTpr_Result.gxTpr_Vin.Item(1)).gxTpr_Txinwitness.Count > 1 )
+                  if ( ((GeneXus.Programs.electrum.SdtelectrumRespGetTransactionId_result_vinItem)AV10electrumRespGetTransactionId.gxTpr_Result.gxTpr_Vin.Item(1)).gxTpr_Txinwitness.Count == 5 )
+                  {
+                     AV19secret = StringUtil.Trim( ((string)((GeneXus.Programs.electrum.SdtelectrumRespGetTransactionId_result_vinItem)AV10electrumRespGetTransactionId.gxTpr_Result.gxTpr_Vin.Item(1)).gxTpr_Txinwitness.Item(3)));
+                  }
+                  else if ( ((GeneXus.Programs.electrum.SdtelectrumRespGetTransactionId_result_vinItem)AV10electrumRespGetTransactionId.gxTpr_Result.gxTpr_Vin.Item(1)).gxTpr_Txinwitness.Count == 4 )
                   {
                      AV19secret = StringUtil.Trim( ((string)((GeneXus.Programs.electrum.SdtelectrumRespGetTransactionId_result_vinItem)AV10electrumRespGetTransactionId.gxTpr_Result.gxTpr_Vin.Item(1)).gxTpr_Txinwitness.Item(2)));
                   }

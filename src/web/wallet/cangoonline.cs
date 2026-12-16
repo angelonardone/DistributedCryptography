@@ -65,7 +65,7 @@ namespace GeneXus.Programs.wallet {
          GXt_SdtWallet1 = AV9wallet;
          new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
          AV9wallet = GXt_SdtWallet1;
-         AV8canGoOnline = (bool)((StringUtil.StrCmp(AV9wallet.gxTpr_Wallettype, "BIP86")==0)||(StringUtil.StrCmp(AV9wallet.gxTpr_Keystorage, "Trezor")==0)||(StringUtil.StrCmp(AV9wallet.gxTpr_Keystorage, "Jade")==0));
+         AV8canGoOnline = (bool)((StringUtil.StrCmp(AV9wallet.gxTpr_Wallettype, "BIP84")==0)||(StringUtil.StrCmp(AV9wallet.gxTpr_Wallettype, "BIP86")==0)||(StringUtil.StrCmp(AV9wallet.gxTpr_Keystorage, "Trezor")==0)||(StringUtil.StrCmp(AV9wallet.gxTpr_Keystorage, "Jade")==0));
          cleanup();
       }
 

@@ -87,7 +87,7 @@ namespace GeneXus.Programs.wallet.registered {
          GXt_SdtGroup_SDT1 = AV15group_sdt;
          new GeneXus.Programs.wallet.registered.getlocalgroupbyid(context ).execute(  AV16groupId, out  GXt_SdtGroup_SDT1) ;
          AV15group_sdt = GXt_SdtGroup_SDT1;
-         if ( (Guid.Empty==AV15group_sdt.gxTpr_Groupid) || ! AV15group_sdt.gxTpr_Amigroupowner || ! ( AV15group_sdt.gxTpr_Grouptype == 20 ) )
+         if ( (Guid.Empty==AV15group_sdt.gxTpr_Groupid) || ! AV15group_sdt.gxTpr_Amigroupowner || ! ( ( AV15group_sdt.gxTpr_Grouptype == 20 ) || ( AV15group_sdt.gxTpr_Grouptype == 25 ) ) )
          {
             AV13error = "Only the owner of the Time Encrypted Vault can activate it";
             cleanup();

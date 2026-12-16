@@ -74,7 +74,8 @@ namespace GeneXus.Programs.distributedcryptographylib {
       }
 
       public string signwithruby( string gxTp_device ,
-                                  string gxTp_planJson )
+                                  string gxTp_planJson ,
+                                  string gxTp_walletType )
       {
          string returnsignwithruby;
          if ( DistributedCryptographyLib_WalletSpend_externalReference == null )
@@ -82,7 +83,7 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_WalletSpend_externalReference = new DistricutedCryptographyLib.WalletSpend();
          }
          returnsignwithruby = "";
-         returnsignwithruby = (string)(DistributedCryptographyLib_WalletSpend_externalReference.SignWithRuby(gxTp_device, gxTp_planJson));
+         returnsignwithruby = (string)(DistributedCryptographyLib_WalletSpend_externalReference.SignWithRuby(gxTp_device, gxTp_planJson, gxTp_walletType));
          return returnsignwithruby ;
       }
 

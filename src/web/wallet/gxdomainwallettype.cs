@@ -28,7 +28,7 @@ namespace GeneXus.Programs.wallet {
          domain["BIP44"] = "BIP44 (Legacy)";
          domain["BIP49"] = "BIP49 (SegwitP2SH)";
          domain["BIP84"] = "BIP84 (native Segwit)";
-         domain["BIP86"] = "BIP86 (Taproot P2TR)";
+         domain["BIP86"] = "BIP86 (Taproot, deprecated)";
       }
 
       public static string getDescription( IGxContext context ,

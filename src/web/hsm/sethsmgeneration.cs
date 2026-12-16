@@ -94,7 +94,8 @@ namespace GeneXus.Programs.hsm {
                   GXt_SdtWallet1 = AV13wallet;
                   new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
                   AV13wallet = GXt_SdtWallet1;
-                  AV15rubyResult.FromJSonString(AV14rubyProcessor.hsmsetgeneration(StringUtil.Trim( AV13wallet.gxTpr_Rubydevice), 7000, AV11generation, ""), null);
+                  AV16walletTypeText = AV13wallet.gxTpr_Wallettype;
+                  AV15rubyResult.FromJSonString(AV14rubyProcessor.hsmsetgeneration(StringUtil.Trim( AV13wallet.gxTpr_Rubydevice), 7000, AV11generation, "", AV16walletTypeText), null);
                   if ( ! AV15rubyResult.gxTpr_Success )
                   {
                      AV8error = "Ruby: " + StringUtil.Trim( AV15rubyResult.gxTpr_Error);
@@ -173,6 +174,7 @@ namespace GeneXus.Programs.hsm {
          AV12HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
          AV13wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
+         AV16walletTypeText = "";
          AV15rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
          AV14rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
          GXt_char2 = "";
@@ -184,6 +186,7 @@ namespace GeneXus.Programs.hsm {
       private string AV10findPubKey ;
       private string AV8error ;
       private string GXt_char2 ;
+      private string AV16walletTypeText ;
       private GeneXus.Programs.hsm.SdtHSMconfigSDT AV12HSMconfigSDT ;
       private GeneXus.Programs.wallet.SdtWallet AV13wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;

@@ -117,7 +117,7 @@ namespace GeneXus.Programs.wallet.registered {
                }
                else
                {
-                  if ( AV11group_sdt.gxTpr_Isactive && ! ( AV11group_sdt.gxTpr_Grouptype == 30 ) && ! ( AV11group_sdt.gxTpr_Grouptype == 80 ) )
+                  if ( AV11group_sdt.gxTpr_Isactive && ! ( ( AV11group_sdt.gxTpr_Grouptype == 30 ) || ( AV11group_sdt.gxTpr_Grouptype == 35 ) ) && ! ( AV11group_sdt.gxTpr_Grouptype == 80 ) )
                   {
                      AV16viewContact.gxTpr_Contactprivatename = "me";
                      AV15view.gxTpr_Contact.Add(AV16viewContact, 0);
@@ -136,7 +136,7 @@ namespace GeneXus.Programs.wallet.registered {
                   new GeneXus.Programs.wallet.registered.getmemberdisplayname(context ).execute(  AV12groupContact.gxTpr_Contactusername, out  GXt_char3) ;
                   AV16viewContact.gxTpr_Contactprivatename = GXt_char3;
                }
-               if ( ! ( ( ( AV11group_sdt.gxTpr_Grouptype == 30 ) || ( AV11group_sdt.gxTpr_Grouptype == 80 ) ) && ( AV12groupContact.gxTpr_Contactid == AV12groupContact.gxTpr_Contactgroupid ) ) )
+               if ( ! ( ( ( ( AV11group_sdt.gxTpr_Grouptype == 30 ) || ( AV11group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV11group_sdt.gxTpr_Grouptype == 80 ) ) && ( AV12groupContact.gxTpr_Contactid == AV12groupContact.gxTpr_Contactgroupid ) ) )
                {
                   AV15view.gxTpr_Contact.Add(AV16viewContact, 0);
                }

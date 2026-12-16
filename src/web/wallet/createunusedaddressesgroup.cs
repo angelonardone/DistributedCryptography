@@ -93,7 +93,7 @@ namespace GeneXus.Programs.wallet {
          AV32group_sdt.FromJSonString(AV33websession.Get("Group_EDIT_WALLET"), null);
          AV54transactionFileName = StringUtil.Trim( AV32group_sdt.gxTpr_Groupid.ToString()) + ".gtrn";
          AV24StoredTransactions.FromJSonString(new GeneXus.Programs.wallet.readjsonencfile(context).executeUdp(  AV54transactionFileName, out  AV11error), null);
-         if ( ( AV32group_sdt.gxTpr_Grouptype == 30 ) || ( AV32group_sdt.gxTpr_Grouptype == 60 ) || ( AV32group_sdt.gxTpr_Grouptype == 80 ) || ( AV32group_sdt.gxTpr_Grouptype == 90 ) )
+         if ( ( ( AV32group_sdt.gxTpr_Grouptype == 30 ) || ( AV32group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV32group_sdt.gxTpr_Grouptype == 60 ) || ( AV32group_sdt.gxTpr_Grouptype == 80 ) || ( AV32group_sdt.gxTpr_Grouptype == 90 ) )
          {
             GXt_objcol_char3 = AV68reserved;
             new GeneXus.Programs.wallet.getreservedaddresses(context ).execute(  AV32group_sdt.gxTpr_Groupid, out  GXt_objcol_char3) ;
@@ -120,7 +120,7 @@ namespace GeneXus.Programs.wallet {
                }
             }
          }
-         else if ( AV32group_sdt.gxTpr_Grouptype == 20 )
+         else if ( ( AV32group_sdt.gxTpr_Grouptype == 20 ) || ( AV32group_sdt.gxTpr_Grouptype == 25 ) )
          {
             if ( AV32group_sdt.gxTpr_Subgrouptype == 10 )
             {

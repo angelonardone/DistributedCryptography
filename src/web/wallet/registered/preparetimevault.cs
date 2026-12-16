@@ -119,12 +119,12 @@ namespace GeneXus.Programs.wallet.registered {
             cleanup();
             if (true) return;
          }
-         if ( ( AV16group_sdt.gxTpr_Grouptype == 20 ) && AV16group_sdt.gxTpr_Amigroupowner && (0==AV16group_sdt.gxTpr_Subgrouptype) )
+         if ( ( ( AV16group_sdt.gxTpr_Grouptype == 20 ) || ( AV16group_sdt.gxTpr_Grouptype == 25 ) ) && AV16group_sdt.gxTpr_Amigroupowner && (0==AV16group_sdt.gxTpr_Subgrouptype) )
          {
             AV12data_group_sdt = new GeneXus.Programs.wallet.registered.SdtGroup_SDT(context);
             AV12data_group_sdt.gxTpr_Groupname = StringUtil.Trim( AV16group_sdt.gxTpr_Groupname);
             AV12data_group_sdt.gxTpr_Amigroupowner = true;
-            AV12data_group_sdt.gxTpr_Grouptype = 20;
+            AV12data_group_sdt.gxTpr_Grouptype = AV16group_sdt.gxTpr_Grouptype;
             AV12data_group_sdt.gxTpr_Subgrouptype = 30;
             GXt_char2 = AV15error;
             new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV12data_group_sdt, out  AV18grpupId, out  GXt_char2) ;
@@ -157,7 +157,7 @@ namespace GeneXus.Programs.wallet.registered {
             AV8bount_group_sdt = new GeneXus.Programs.wallet.registered.SdtGroup_SDT(context);
             AV8bount_group_sdt.gxTpr_Groupname = StringUtil.Trim( AV16group_sdt.gxTpr_Groupname);
             AV8bount_group_sdt.gxTpr_Amigroupowner = true;
-            AV8bount_group_sdt.gxTpr_Grouptype = 20;
+            AV8bount_group_sdt.gxTpr_Grouptype = AV16group_sdt.gxTpr_Grouptype;
             AV8bount_group_sdt.gxTpr_Subgrouptype = 20;
             GXt_char2 = AV15error;
             new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV8bount_group_sdt, out  AV18grpupId, out  GXt_char2) ;

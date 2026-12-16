@@ -166,6 +166,7 @@
  	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtNotificationTarget.cs" />
  	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtProcessedMessage.cs" />
  	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtQueuedNostrEvent.cs" />
+ 	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtTimeVaultSpendInputs_TimeVaultSpendInput.cs" />
  	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtWalletBackupView.cs" />
  	<Compile Include="$(WebDirectory)\wallet\registered\type_SdtWalletBackupView_ContactItem.cs" />
  	<Compile Include="$(WebDirectory)\wallet\type_SdtRubyChildMnemonic.cs" />

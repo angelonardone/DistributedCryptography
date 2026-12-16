@@ -97,7 +97,7 @@ namespace GeneXus.Programs.wallet.registered {
          GXt_SdtGroup_SDT1 = AV13group_sdt;
          new GeneXus.Programs.wallet.registered.getlocalgroupbyid(context ).execute(  AV14groupId, out  GXt_SdtGroup_SDT1) ;
          AV13group_sdt = GXt_SdtGroup_SDT1;
-         if ( (Guid.Empty==AV13group_sdt.gxTpr_Groupid) || ! ( AV13group_sdt.gxTpr_Grouptype == 20 ) || ! ( AV13group_sdt.gxTpr_Subgrouptype == 20 ) )
+         if ( (Guid.Empty==AV13group_sdt.gxTpr_Groupid) || ! ( ( AV13group_sdt.gxTpr_Grouptype == 20 ) || ( AV13group_sdt.gxTpr_Grouptype == 25 ) ) || ! ( AV13group_sdt.gxTpr_Subgrouptype == 20 ) )
          {
             AV12error = "This should be a Bounty Group";
             cleanup();

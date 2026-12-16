@@ -1217,24 +1217,29 @@ namespace GeneXus.Programs.wallet.registered {
          GXt_SdtGroupListItem1 = AV33groupView;
          new GeneXus.Programs.wallet.registered.getgroupeditview(context ).execute( out  GXt_SdtGroupListItem1) ;
          AV33groupView = GXt_SdtGroupListItem1;
-         if ( AV33groupView.gxTpr_Grouptype == 30 )
+         if ( AV33groupView.gxTpr_Grouptype == 35 )
          {
-            lblMsgtoowner_Caption = "Delegated Multi Signature Wallet (Taproot): you, the owner, can always spend alone. The members you pick can also spend without you, when the minimum number of them sign. Pick the members and that minimum.";
+            lblMsgtoowner_Caption = "Delegated Multi Signature Wallet (SegWit native P2WSH): you, the owner, can always spend alone. The members you pick can also spend without you, when the minimum number of them sign (at most 14 members). Pick the members and that minimum.";
+            AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
+         }
+         else if ( AV33groupView.gxTpr_Grouptype == 30 )
+         {
+            lblMsgtoowner_Caption = "Delegated Multi Signature Wallet (Taproot, deprecated): you, the owner, can always spend alone. The members you pick can also spend without you, when the minimum number of them sign. Pick the members and that minimum.";
             AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
          }
          else if ( AV33groupView.gxTpr_Grouptype == 60 )
          {
-            lblMsgtoowner_Caption = "Multi Signature Wallet (Taproot): every member, including you, is an equal signer and nobody can spend alone. Pick the members and the minimum number of signatures needed to spend: you count as one of the signers.";
+            lblMsgtoowner_Caption = "Multi Signature Wallet (Taproot, deprecated): every member, including you, is an equal signer and nobody can spend alone. Pick the members and the minimum number of signatures needed to spend: you count as one of the signers.";
             AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
          }
          else if ( AV33groupView.gxTpr_Grouptype == 80 )
          {
-            lblMsgtoowner_Caption = "Advanced Delegated Multi Signature Wallet (Taproot, MuSig2): you, the owner, can always spend alone. The members you pick can also spend without you: the minimum number of them sign online at the same time, each from their own wallet wherever they are (a virtual signing room), and the payment carries one single signature. Pick the members and that minimum (at least 2).";
+            lblMsgtoowner_Caption = "Advanced Delegated Multi Signature Wallet (Taproot, MuSig2, deprecated): you, the owner, can always spend alone. The members you pick can also spend without you: the minimum number of them sign online at the same time, each from their own wallet wherever they are (a virtual signing room), and the payment carries one single signature. Pick the members and that minimum (at least 2).";
             AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
          }
          else if ( AV33groupView.gxTpr_Grouptype == 90 )
          {
-            lblMsgtoowner_Caption = "Advanced Multi Signature Wallet (Taproot, MuSig2): every member, including you, is an equal signer and nobody can spend alone. The minimum number of signers sign online at the same time, each from their own wallet wherever they are (a virtual signing room); when all of you join it the payment is the cheapest and most private one. Pick the members and the minimum (at least 2): you count as one of the signers.";
+            lblMsgtoowner_Caption = "Advanced Multi Signature Wallet (Taproot, MuSig2, deprecated): every member, including you, is an equal signer and nobody can spend alone. The minimum number of signers sign online at the same time, each from their own wallet wherever they are (a virtual signing room); when all of you join it the payment is the cheapest and most private one. Pick the members and the minimum (at least 2): you count as one of the signers.";
             AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
          }
          else if ( AV33groupView.gxTpr_Grouptype == 70 )
@@ -1246,7 +1251,7 @@ namespace GeneXus.Programs.wallet.registered {
          }
          else
          {
-            lblMsgtoowner_Caption = "Legacy Multi Signature Wallet (SegWit P2SH-P2WSH N-of-M): every member, including you, is an equal signer. Pick the members and the minimum number of signatures needed to spend.";
+            lblMsgtoowner_Caption = "Multi Signature Wallet (SegWit native P2WSH, N-of-M): every member, including you, is an equal signer (at most 15, you included). Pick the members and the minimum number of signatures needed to spend.";
             AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
          }
          GXt_char2 = AV9error;
@@ -1264,7 +1269,7 @@ namespace GeneXus.Programs.wallet.registered {
                lblMsgtoowner_Caption = "This group is active: its wallet is in the Wallet Balance tab and its payments are made in the Signatures tab (signed online at the same time, each member from his own wallet); the members and the minimum do not change any more.";
                AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
             }
-            else if ( AV33groupView.gxTpr_Grouptype == 30 )
+            else if ( ( AV33groupView.gxTpr_Grouptype == 30 ) || ( AV33groupView.gxTpr_Grouptype == 35 ) )
             {
                lblMsgtoowner_Caption = "This group is active: the owner can spend alone and the minimum of the members below can spend together. Its wallet is in the Wallet Balance and Signatures tabs; the members and the minimum do not change any more.";
                AssignProp(sPrefix, false, lblMsgtoowner_Internalname, "Caption", lblMsgtoowner_Caption, true);
@@ -1727,7 +1732,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281362388", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517222560", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1743,7 +1748,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       protected void include_jscripts( )
       {
-         context.AddJavascriptSource("wallet/registered/legacymultisignature.js", "?20261281362388", false, true, false);
+         context.AddJavascriptSource("wallet/registered/legacymultisignature.js", "?2026121517222560", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }

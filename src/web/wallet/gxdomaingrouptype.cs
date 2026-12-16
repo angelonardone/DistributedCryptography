@@ -24,14 +24,16 @@ namespace GeneXus.Programs.wallet {
       {
          domain[(short)0] = "Select Group Type";
          domain[(short)10] = "Wallet Backup";
-         domain[(short)30] = "Delegated Multi Signature Wallet";
+         domain[(short)30] = "Delegated Multi Signature Wallet (Taproot, deprecated)";
+         domain[(short)35] = "Delegated Multi Signature Wallet";
          domain[(short)40] = "Encrypted Passwords";
-         domain[(short)20] = "Time Encrypted Vault";
-         domain[(short)50] = "Legacy Multi Signature Wallet";
-         domain[(short)60] = "Multi Signature Wallet";
+         domain[(short)20] = "Time Encrypted Vault (Taproot, deprecated)";
+         domain[(short)25] = "Time Encrypted Vault";
+         domain[(short)50] = "Multi Signature Wallet";
+         domain[(short)60] = "Multi Signature Wallet (Taproot, deprecated)";
          domain[(short)70] = "Group Chat";
-         domain[(short)80] = "Advanced Delegated Multi Signature Wallet";
-         domain[(short)90] = "Advanced Multi Signature Wallet";
+         domain[(short)80] = "Advanced Delegated Multi Signature Wallet (Taproot, deprecated)";
+         domain[(short)90] = "Advanced Multi Signature Wallet (Taproot, deprecated)";
       }
 
       public static string getDescription( IGxContext context ,
@@ -62,8 +64,10 @@ namespace GeneXus.Programs.wallet {
             domainMap["SelectGroupType"] = (short)0;
             domainMap["WalletBackup"] = (short)10;
             domainMap["DelegationMultiSignature"] = (short)30;
+            domainMap["DelegatedMultiSignatureSegWit"] = (short)35;
             domainMap["EncryptedPasswords"] = (short)40;
             domainMap["TimeEncryptedVault"] = (short)20;
+            domainMap["TimeEncryptedVaultSegWit"] = (short)25;
             domainMap["LegacyMultiSignature"] = (short)50;
             domainMap["MultiSignature"] = (short)60;
             domainMap["GroupChat"] = (short)70;

@@ -104,7 +104,7 @@ namespace GeneXus.Programs.wallet.registered {
          /* User Code */
           int witnessPerInput = 1 + 1 + M * 73 + scriptPushPrefix + witnessScript;
          /* User Code */
-          int baseBytes = 10 + 76 * nIn + 34 * nOut;
+          int baseBytes = 10 + 41 * nIn + 43 * nOut;
          /* User Code */
           int witnessBytes = 2 + nIn * witnessPerInput;
          /* User Code */

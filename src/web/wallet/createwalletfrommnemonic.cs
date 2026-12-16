@@ -114,7 +114,7 @@ namespace GeneXus.Programs.wallet {
             AV10extendeSecretAndAuthenticator.gxTpr_Authenticatorbase32 = StringUtil.Trim( AV8authenticatorBase32);
             AV17wallet.gxTpr_Walletname = AV18walletName;
             AV17wallet.gxTpr_Networktype = AV15networkType;
-            AV17wallet.gxTpr_Wallettype = "BIP86";
+            AV17wallet.gxTpr_Wallettype = "BIP84";
             AV17wallet.gxTpr_Useauthenticator = (bool)(!String.IsNullOrEmpty(StringUtil.RTrim( AV8authenticatorBase32)));
             GXt_char1 = AV9error;
             GXt_char2 = AV17wallet.gxTpr_Encryptedsecret;

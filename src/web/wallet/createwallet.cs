@@ -1615,13 +1615,13 @@ namespace GeneXus.Programs.wallet {
          /* 'TREZOR TYPES' Routine */
          returnInSub = false;
          cmbavTrezorwallettype.removeAllItems();
-         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
-         cmbavTrezorwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavTrezorwallettype.addItem("BIP84", "BIP84 (native SegWit, the default)", 0);
+         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          cmbavTrezorwallettype.addItem("BIP49", "BIP49 (Segwit P2SH)", 0);
          cmbavTrezorwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV43trezorWalletType)) )
          {
-            AV43trezorWalletType = "BIP86";
+            AV43trezorWalletType = "BIP84";
             AssignAttri("", false, "AV43trezorWalletType", AV43trezorWalletType);
          }
       }
@@ -1631,13 +1631,13 @@ namespace GeneXus.Programs.wallet {
          /* 'JADE TYPES' Routine */
          returnInSub = false;
          cmbavJadewallettype.removeAllItems();
-         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
-         cmbavJadewallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
+         cmbavJadewallettype.addItem("BIP84", "BIP84 (native SegWit, the default)", 0);
+         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          cmbavJadewallettype.addItem("BIP49", "BIP49 (Segwit P2SH)", 0);
          cmbavJadewallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV56jadeWalletType)) )
          {
-            AV56jadeWalletType = "BIP86";
+            AV56jadeWalletType = "BIP84";
             AssignAttri("", false, "AV56jadeWalletType", AV56jadeWalletType);
          }
          cmbavJadeoraclemode.removeAllItems();
@@ -2156,7 +2156,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281385895", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517242868", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -2172,7 +2172,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/createwallet.js", "?20261281385896", false, true, false);
+         context.AddJavascriptSource("wallet/createwallet.js", "?2026121517242870", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -2216,7 +2216,7 @@ namespace GeneXus.Programs.wallet {
          cmbavTrezorwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          cmbavTrezorwallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
          cmbavTrezorwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
-         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavTrezorwallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          if ( cmbavTrezorwallettype.ItemCount > 0 )
          {
             AV43trezorWalletType = cmbavTrezorwallettype.getValidValue(AV43trezorWalletType);
@@ -2237,7 +2237,7 @@ namespace GeneXus.Programs.wallet {
          cmbavJadewallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          cmbavJadewallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
          cmbavJadewallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
-         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavJadewallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          if ( cmbavJadewallettype.ItemCount > 0 )
          {
             AV56jadeWalletType = cmbavJadewallettype.getValidValue(AV56jadeWalletType);

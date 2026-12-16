@@ -120,8 +120,9 @@ namespace GeneXus.Programs.wallet {
             GXt_SdtWallet2 = AV18wallet;
             new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet2) ;
             AV18wallet = GXt_SdtWallet2;
+            AV21walletTypeText = AV18wallet.gxTpr_Wallettype;
             AV13networkTypeText = AV18wallet.gxTpr_Networktype;
-            AV11json = AV16rubyProcessor.hsmenter(StringUtil.Trim( AV18wallet.gxTpr_Rubydevice), AV13networkTypeText, AV10HSMconfigSDT.gxTpr_Apikey);
+            AV11json = AV16rubyProcessor.hsmenter(StringUtil.Trim( AV18wallet.gxTpr_Rubydevice), AV13networkTypeText, AV10HSMconfigSDT.gxTpr_Apikey, AV21walletTypeText);
             AV17rubyResult.FromJSonString(AV11json, null);
             if ( AV17rubyResult.gxTpr_Success )
             {
@@ -163,6 +164,7 @@ namespace GeneXus.Programs.wallet {
          AV15readError = "";
          AV18wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet2 = new GeneXus.Programs.wallet.SdtWallet(context);
+         AV21walletTypeText = "";
          AV13networkTypeText = "";
          AV11json = "";
          AV16rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
@@ -177,6 +179,7 @@ namespace GeneXus.Programs.wallet {
       private string AV11json ;
       private string AV9error ;
       private string AV12message ;
+      private string AV21walletTypeText ;
       private string AV13networkTypeText ;
       private GeneXus.Programs.wallet.SdtWalletInfo AV19walletInfo ;
       private GeneXus.Programs.wallet.SdtWalletInfo GXt_SdtWalletInfo1 ;

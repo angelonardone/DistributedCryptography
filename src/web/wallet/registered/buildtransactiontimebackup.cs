@@ -119,6 +119,12 @@ namespace GeneXus.Programs.wallet.registered {
       {
          /* GeneXus formulas */
          /* Output device settings */
+         if ( AV19group_sdt.gxTpr_Grouptype == 25 )
+         {
+            new GeneXus.Programs.wallet.registered.buildtransactiontimevaultsegwit(context ).execute(  AV19group_sdt,  AV108estimateOnly,  AV66transactionFee,  AV25networkType,  AV22inSendCoins,  AV56sendTo, ref  AV67transactionsToSend, out  AV69virtualSize, out  AV20hexTransaction, out  AV68verified, out  AV12error) ;
+            cleanup();
+            if (true) return;
+         }
          /* User Code */
           NBitcoin.Network network;
          /* User Code */
@@ -236,7 +242,7 @@ namespace GeneXus.Programs.wallet.registered {
                while ( AV119GXV3 <= AV19group_sdt.gxTpr_Contact.Count )
                {
                   AV35oneContact = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem)AV19group_sdt.gxTpr_Contact.Item(AV119GXV3));
-                  if ( ( AV19group_sdt.gxTpr_Grouptype == 20 ) && ! ( AV35oneContact.gxTpr_Contactid == AV35oneContact.gxTpr_Contactgroupid ) )
+                  if ( ( ( AV19group_sdt.gxTpr_Grouptype == 20 ) || ( AV19group_sdt.gxTpr_Grouptype == 25 ) ) && ! ( AV35oneContact.gxTpr_Contactid == AV35oneContact.gxTpr_Contactgroupid ) )
                   {
                      if ( (Convert.ToDecimal( AV18generatedType ) == NumberUtil.Val( "4", ".") ) )
                      {

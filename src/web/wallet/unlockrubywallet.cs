@@ -105,6 +105,7 @@ namespace GeneXus.Programs.wallet {
          }
          AV11device = StringUtil.Trim( AV23wallet.gxTpr_Rubydevice);
          AV16networkTypeText = AV23wallet.gxTpr_Networktype;
+         AV24walletTypeText = AV23wallet.gxTpr_Wallettype;
          AV15json = AV19rubyProcessor.unlock(AV11device, AV16networkTypeText, StringUtil.Trim( AV13extendeSecretAndAuthenticator.gxTpr_Oraclekey), AV23wallet.gxTpr_Encryptedoracle);
          AV13extendeSecretAndAuthenticator.gxTpr_Oraclekey = "";
          AV21rubyResult.FromJSonString(AV15json, null);
@@ -134,7 +135,7 @@ namespace GeneXus.Programs.wallet {
             cleanup();
             if (true) return;
          }
-         AV15json = AV19rubyProcessor.getpublicinfo(AV11device, AV16networkTypeText);
+         AV15json = AV19rubyProcessor.getpublicinfo(AV11device, AV16networkTypeText, AV24walletTypeText);
          AV20rubyPublic.FromJSonString(AV15json, null);
          if ( ! AV20rubyPublic.gxTpr_Success )
          {
@@ -148,7 +149,7 @@ namespace GeneXus.Programs.wallet {
             cleanup();
             if (true) return;
          }
-         AV15json = AV19rubyProcessor.getutilitykeys(AV11device, AV16networkTypeText);
+         AV15json = AV19rubyProcessor.getutilitykeys(AV11device, AV16networkTypeText, AV24walletTypeText);
          AV18rubyKeys.FromJSonString(AV15json, null);
          AV15json = "";
          if ( ! AV18rubyKeys.gxTpr_Success )
@@ -184,6 +185,7 @@ namespace GeneXus.Programs.wallet {
          AV22TwoFactorAuthenticator = new GeneXus.Programs.googleauthenticator.SdtTwoFactorAuthenticator(context);
          AV11device = "";
          AV16networkTypeText = "";
+         AV24walletTypeText = "";
          AV15json = "";
          AV19rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
          AV21rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
@@ -204,6 +206,7 @@ namespace GeneXus.Programs.wallet {
       private string AV12error ;
       private string AV11device ;
       private string AV16networkTypeText ;
+      private string AV24walletTypeText ;
       private GeneXus.Programs.wallet.SdtWallet AV23wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;
       private GeneXus.Programs.wallet.SdtExtendeSecretAndAuthenticator AV13extendeSecretAndAuthenticator ;

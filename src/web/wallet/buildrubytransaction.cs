@@ -121,7 +121,8 @@ namespace GeneXus.Programs.wallet {
             cleanup();
             if (true) return;
          }
-         AV34result.FromJSonString(AV35walletSpend.signwithruby(StringUtil.Trim( AV32wallet.gxTpr_Rubydevice), AV33plan), null);
+         AV36walletTypeText = AV32wallet.gxTpr_Wallettype;
+         AV34result.FromJSonString(AV35walletSpend.signwithruby(StringUtil.Trim( AV32wallet.gxTpr_Rubydevice), AV33plan, AV36walletTypeText), null);
          if ( AV34result.gxTpr_Success )
          {
             AV13hexTransaction = AV34result.gxTpr_Hextransaction;
@@ -156,6 +157,7 @@ namespace GeneXus.Programs.wallet {
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_char2 = "";
          AV33plan = "";
+         AV36walletTypeText = "";
          AV34result = new GeneXus.Programs.wallet.SdtWalletSpendResult(context);
          AV35walletSpend = new GeneXus.Programs.distributedcryptographylib.SdtWalletSpend(context);
          /* GeneXus formulas. */
@@ -172,6 +174,7 @@ namespace GeneXus.Programs.wallet {
       private bool AV27sendAllCoins ;
       private string AV13hexTransaction ;
       private string AV33plan ;
+      private string AV36walletTypeText ;
       private GXBaseCollection<GeneXus.Programs.wallet.SdtSDTAddressHistory> AV30transactionsToSend ;
       private GeneXus.Programs.wallet.SdtWallet AV32wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;

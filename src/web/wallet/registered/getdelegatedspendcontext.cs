@@ -150,7 +150,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV29walletInfo = GXt_SdtWalletInfo1;
          AV18networkType = AV29walletInfo.gxTpr_Networktype;
          AV13group_sdt.FromJSonString(AV30websession.Get("Group_EDIT_WALLET"), null);
-         AV8amIgroupOwner = (bool)(AV13group_sdt.gxTpr_Amigroupowner&&(AV13group_sdt.gxTpr_Grouptype==30));
+         AV8amIgroupOwner = (bool)(AV13group_sdt.gxTpr_Amigroupowner&&((AV13group_sdt.gxTpr_Grouptype==30)||(AV13group_sdt.gxTpr_Grouptype==35)));
          AV17minSig = AV13group_sdt.gxTpr_Minimumshares;
          AV19numMembers = 0;
          AV31GXV1 = 1;

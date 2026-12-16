@@ -73,7 +73,7 @@ namespace GeneXus.Programs.distcrypt {
          }
          if ( ! new GeneXus.Programs.wallet.cangoonline(context).executeUdp( ) )
          {
-            AV9error = "Only BIP86 wallets, and Trezor or Jade wallets of any type, can log in to the server";
+            AV9error = "Only BIP84 and BIP86 wallets, and Trezor or Jade wallets of any type, can log in to the server";
             cleanup();
             if (true) return;
          }

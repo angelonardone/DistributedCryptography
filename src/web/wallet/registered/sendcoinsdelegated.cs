@@ -347,7 +347,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override string GetPgmdesc( )
       {
-         return "Send Coins from a Taproot multisignature group" ;
+         return "Send Coins from a multisignature group" ;
       }
 
       protected void WB3I0( )
@@ -655,7 +655,7 @@ namespace GeneXus.Programs.wallet.registered {
                Form.Meta.addItem("generator", "GeneXus .NET 18_0_16-189595", 0) ;
             }
          }
-         Form.Meta.addItem("description", "Send Coins from a Taproot multisignature group", 0) ;
+         Form.Meta.addItem("description", "Send Coins from a multisignature group", 0) ;
          context.wjLoc = "";
          context.nUserReturn = 0;
          context.wbHandled = 0;
@@ -1597,7 +1597,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281391591", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517244570", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1614,7 +1614,7 @@ namespace GeneXus.Programs.wallet.registered {
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
          context.AddJavascriptSource("gxdec.js", "?"+context.GetBuildNumber( 1450520), false, true, false);
-         context.AddJavascriptSource("wallet/registered/sendcoinsdelegated.js", "?20261281391591", false, true, false);
+         context.AddJavascriptSource("wallet/registered/sendcoinsdelegated.js", "?2026121517244570", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }
@@ -1732,7 +1732,7 @@ namespace GeneXus.Programs.wallet.registered {
          Form.Background = "";
          Form.Textcolor = 0;
          Form.Backcolor = (int)(0xFFFFFF);
-         Form.Caption = "Send Coins from a Taproot multisignature group";
+         Form.Caption = "Send Coins from a multisignature group";
          if ( context.isSpaRequest( ) )
          {
             enableJsOutput();

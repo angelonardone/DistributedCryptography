@@ -122,16 +122,16 @@ namespace GeneXus.Programs.wallet.registered {
                if (true) return;
             }
             AV11found = false;
-            AV42GXV1 = 1;
-            while ( AV42GXV1 <= AV18StoredTransactions.gxTpr_Transaction.Count )
+            AV46GXV1 = 1;
+            while ( AV46GXV1 <= AV18StoredTransactions.gxTpr_Transaction.Count )
             {
-               AV19TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV18StoredTransactions.gxTpr_Transaction.Item(AV42GXV1));
+               AV19TransactionItem = ((GeneXus.Programs.wallet.SdtStoredTransactions_TransactionItem)AV18StoredTransactions.gxTpr_Transaction.Item(AV46GXV1));
                if ( StringUtil.StrCmp(StringUtil.Trim( AV19TransactionItem.gxTpr_Scriptpubkey_address), StringUtil.Trim( AV15oneAddress.gxTpr_Address)) == 0 )
                {
                   AV11found = true;
                   if (true) break;
                }
-               AV42GXV1 = (int)(AV42GXV1+1);
+               AV46GXV1 = (int)(AV46GXV1+1);
             }
             if ( ! AV11found )
             {
@@ -148,11 +148,11 @@ namespace GeneXus.Programs.wallet.registered {
          /* 'GENERATE ONE ADDRESS' Routine */
          returnInSub = false;
          AV27items = (GxSimpleCollection<string>)(new GxSimpleCollection<string>());
-         AV43GXV2 = 1;
-         while ( AV43GXV2 <= AV13group_sdt.gxTpr_Contact.Count )
+         AV47GXV2 = 1;
+         while ( AV47GXV2 <= AV13group_sdt.gxTpr_Contact.Count )
          {
-            AV32oneContact = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem)AV13group_sdt.gxTpr_Contact.Item(AV43GXV2));
-            if ( ( AV13group_sdt.gxTpr_Grouptype == 20 ) && ! ( AV32oneContact.gxTpr_Contactid == AV32oneContact.gxTpr_Contactgroupid ) )
+            AV32oneContact = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem)AV13group_sdt.gxTpr_Contact.Item(AV47GXV2));
+            if ( ( ( AV13group_sdt.gxTpr_Grouptype == 20 ) || ( AV13group_sdt.gxTpr_Grouptype == 25 ) ) && ! ( AV32oneContact.gxTpr_Contactid == AV32oneContact.gxTpr_Contactgroupid ) )
             {
                if ( (Convert.ToDecimal( AV12generatedType ) == NumberUtil.Val( "4", ".") ) )
                {
@@ -177,7 +177,7 @@ namespace GeneXus.Programs.wallet.registered {
                   if (true) break;
                }
             }
-            AV43GXV2 = (int)(AV43GXV2+1);
+            AV47GXV2 = (int)(AV47GXV2+1);
          }
          GXt_char1 = AV10error;
          new GeneXus.Programs.nbitcoin.createexpubtkey(context ).execute(  AV34ownerPublicKey,  AV14networkType,  AV20base_char+StringUtil.Trim( StringUtil.Str( (decimal)(AV17sequence), 10, 0)), out  AV23extPubKeyInfo, out  GXt_char1) ;
@@ -191,19 +191,39 @@ namespace GeneXus.Programs.wallet.registered {
             returnInSub = true;
             if (true) return;
          }
-         AV44GXV3 = 1;
-         while ( AV44GXV3 <= AV13group_sdt.gxTpr_Timeconstrain.Count )
+         AV48GXV3 = 1;
+         while ( AV48GXV3 <= AV13group_sdt.gxTpr_Timeconstrain.Count )
          {
-            AV41oneTimeConstrain = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_TimeConstrainItem)AV13group_sdt.gxTpr_Timeconstrain.Item(AV44GXV3));
+            AV41oneTimeConstrain = ((GeneXus.Programs.wallet.registered.SdtGroup_SDT_TimeConstrainItem)AV13group_sdt.gxTpr_Timeconstrain.Item(AV48GXV3));
             if ( AV41oneTimeConstrain.gxTpr_Sequence == AV17sequence )
             {
                AV38bountyRestoreDate = AV41oneTimeConstrain.gxTpr_Date;
             }
-            AV44GXV3 = (int)(AV44GXV3+1);
+            AV48GXV3 = (int)(AV48GXV3+1);
          }
-         GXt_char1 = AV10error;
-         new GeneXus.Programs.wallet.registered.deroneaddressfortimebounty(context ).execute(  AV27items,  AV34ownerPublicKey,  AV14networkType,  AV38bountyRestoreDate,  AV39secret, out  AV31one_address, out  GXt_char1) ;
-         AV10error = GXt_char1;
+         if ( AV13group_sdt.gxTpr_Grouptype == 25 )
+         {
+            GXt_int2 = AV43bountyResotreUnixTime;
+            GXt_dtime3 = DateTimeUtil.ResetTime( AV38bountyRestoreDate ) ;
+            new GeneXus.Programs.distributedcrypto.datetimetounixtime(context ).execute(  GXt_dtime3, out  GXt_int2) ;
+            AV43bountyResotreUnixTime = GXt_int2;
+            AV44jsonText = AV45timeVaultProcessor.createaddress(StringUtil.Trim( AV34ownerPublicKey), AV27items.ToJSonString(false), AV43bountyResotreUnixTime, StringUtil.Trim( AV39secret), AV14networkType);
+            AV42addressResult.FromJSonString(AV44jsonText, null);
+            if ( AV42addressResult.gxTpr_Success )
+            {
+               AV31one_address = AV42addressResult.gxTpr_Address;
+            }
+            else
+            {
+               AV10error = AV42addressResult.gxTpr_Error;
+            }
+         }
+         else
+         {
+            GXt_char1 = AV10error;
+            new GeneXus.Programs.wallet.registered.deroneaddressfortimebounty(context ).execute(  AV27items,  AV34ownerPublicKey,  AV14networkType,  AV38bountyRestoreDate,  AV39secret, out  AV31one_address, out  GXt_char1) ;
+            AV10error = GXt_char1;
+         }
          if ( String.IsNullOrEmpty(StringUtil.RTrim( AV10error)) )
          {
             AV15oneAddress = new GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem(context);
@@ -238,29 +258,37 @@ namespace GeneXus.Programs.wallet.registered {
          AV23extPubKeyInfo = new GeneXus.Programs.nbitcoin.SdtExtPubKeyInfo(context);
          AV41oneTimeConstrain = new GeneXus.Programs.wallet.registered.SdtGroup_SDT_TimeConstrainItem(context);
          AV38bountyRestoreDate = DateTime.MinValue;
-         GXt_char1 = "";
+         GXt_dtime3 = (DateTime)(DateTime.MinValue);
+         AV44jsonText = "";
+         AV45timeVaultProcessor = new GeneXus.Programs.distributedcryptographylib.SdtTimeVaultProcessor(context);
+         AV42addressResult = new GeneXus.Programs.wallet.registered.SdtDelegatedAddressResult(context);
          AV31one_address = "";
+         GXt_char1 = "";
          /* GeneXus formulas. */
       }
 
       private short AV9cuantity ;
       private short AV12generatedType ;
-      private int AV42GXV1 ;
-      private int AV43GXV2 ;
-      private int AV44GXV3 ;
+      private int AV46GXV1 ;
+      private int AV47GXV2 ;
+      private int AV48GXV3 ;
       private long AV17sequence ;
       private long AV8countNotFound ;
+      private long AV43bountyResotreUnixTime ;
+      private long GXt_int2 ;
       private string AV14networkType ;
       private string AV39secret ;
       private string AV10error ;
       private string AV20base_char ;
       private string AV22extendedPublicKey ;
       private string AV34ownerPublicKey ;
-      private string GXt_char1 ;
       private string AV31one_address ;
+      private string GXt_char1 ;
+      private DateTime GXt_dtime3 ;
       private DateTime AV38bountyRestoreDate ;
       private bool returnInSub ;
       private bool AV11found ;
+      private string AV44jsonText ;
       private GeneXus.Programs.wallet.SdtStoredTransactions AV18StoredTransactions ;
       private GeneXus.Programs.wallet.registered.SdtGroup_SDT AV13group_sdt ;
       private GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem> AV16sdt_addressess ;
@@ -270,6 +298,8 @@ namespace GeneXus.Programs.wallet.registered {
       private GeneXus.Programs.wallet.registered.SdtGroup_SDT_ContactItem AV32oneContact ;
       private GeneXus.Programs.nbitcoin.SdtExtPubKeyInfo AV23extPubKeyInfo ;
       private GeneXus.Programs.wallet.registered.SdtGroup_SDT_TimeConstrainItem AV41oneTimeConstrain ;
+      private GeneXus.Programs.distributedcryptographylib.SdtTimeVaultProcessor AV45timeVaultProcessor ;
+      private GeneXus.Programs.wallet.registered.SdtDelegatedAddressResult AV42addressResult ;
       private GXBaseCollection<GeneXus.Programs.nbitcoin.SdtSDT_Addressess_SDT_AddressessItem> aP6_sdt_addressess ;
       private string aP7_error ;
    }

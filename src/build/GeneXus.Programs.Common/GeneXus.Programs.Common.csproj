@@ -42,7 +42,7 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\gxdomainnetworktype.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\gxdomainconstants.cs" />
 		<Compile Include = "$(WebDirectory)\wallet\gxdomainmessagetype.cs" />
-		<Compile Include = "$(WebDirectory)\wallet\gxdomainintconstants.cs" />
+		<Compile Include = "$(WebDirectory)\distributedcryptographylib\type_SdtTimeVaultProcessor.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\type_SdtCodex32Processor.cs" />
 		<Compile Include = "$(WebDirectory)\nostr\gxdomainkindtype.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\type_SdtWalletSpend.cs" />
@@ -69,6 +69,7 @@
 		<Compile Include = "$(WebDirectory)\nbitcoin\gxdomainkeypaths.cs" />
 		<Compile Include = "$(WebDirectory)\hsm\type_SdtHsmManager.cs" />
 		<Compile Include = "$(WebDirectory)\gxdomainswipedirection.cs" />
+		<Compile Include = "$(WebDirectory)\wallet\gxdomainintconstants.cs" />
 		<Compile Include = "$(WebDirectory)\gxdomaintoastrtype.cs" />
 		<Compile Include = "$(WebDirectory)\GxFullTextSearchReindexer.cs" />
 		<Compile Include = "$(WebDirectory)\distributedcryptographylib\type_SdtTrezorProcessor.cs" />

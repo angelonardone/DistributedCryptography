@@ -75,7 +75,8 @@ namespace GeneXus.Programs.hsm {
             GXt_SdtWallet1 = AV11wallet;
             new GeneXus.Programs.wallet.getwallet(context ).execute( out  GXt_SdtWallet1) ;
             AV11wallet = GXt_SdtWallet1;
-            AV13rubyResult.FromJSonString(AV12rubyProcessor.hsmrotate(StringUtil.Trim( AV11wallet.gxTpr_Rubydevice), 7000), null);
+            AV14walletTypeText = AV11wallet.gxTpr_Wallettype;
+            AV13rubyResult.FromJSonString(AV12rubyProcessor.hsmrotate(StringUtil.Trim( AV11wallet.gxTpr_Rubydevice), 7000, AV14walletTypeText), null);
             if ( AV13rubyResult.gxTpr_Success )
             {
                AV10newGeneration = AV13rubyResult.gxTpr_Current;
@@ -139,6 +140,7 @@ namespace GeneXus.Programs.hsm {
          AV9HSMconfigSDT = new GeneXus.Programs.hsm.SdtHSMconfigSDT(context);
          AV11wallet = new GeneXus.Programs.wallet.SdtWallet(context);
          GXt_SdtWallet1 = new GeneXus.Programs.wallet.SdtWallet(context);
+         AV14walletTypeText = "";
          AV13rubyResult = new GeneXus.Programs.wallet.SdtRubyResult(context);
          AV12rubyProcessor = new GeneXus.Programs.distributedcryptographylib.SdtRubyProcessor(context);
          GXt_char2 = "";
@@ -148,6 +150,7 @@ namespace GeneXus.Programs.hsm {
       private int AV10newGeneration ;
       private string AV8error ;
       private string GXt_char2 ;
+      private string AV14walletTypeText ;
       private GeneXus.Programs.hsm.SdtHSMconfigSDT AV9HSMconfigSDT ;
       private GeneXus.Programs.wallet.SdtWallet AV11wallet ;
       private GeneXus.Programs.wallet.SdtWallet GXt_SdtWallet1 ;

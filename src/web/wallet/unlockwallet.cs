@@ -203,15 +203,15 @@ namespace GeneXus.Programs.wallet {
                      AV9clearText = "";
                      if ( StringUtil.StrCmp(AV14extendeSecretAndAuthenticator.gxTpr_Networktype, "MainNet") == 0 )
                      {
-                        AV25kpBIP48 = "m/48'/0'/0'/1'";
+                        AV25kpBIP48 = "m/48'/0'/0'/2'";
                      }
                      else if ( StringUtil.StrCmp(AV14extendeSecretAndAuthenticator.gxTpr_Networktype, "TestNet") == 0 )
                      {
-                        AV25kpBIP48 = "m/48'/1'/0'/1'";
+                        AV25kpBIP48 = "m/48'/1'/0'/2'";
                      }
                      else
                      {
-                        AV25kpBIP48 = "m/48'/1'/0'/1'";
+                        AV25kpBIP48 = "m/48'/1'/0'/2'";
                      }
                      AV16extKeyCreate.gxTpr_Seed = AV14extendeSecretAndAuthenticator.gxTpr_Seed;
                      GXt_char6 = "";
@@ -271,7 +271,7 @@ namespace GeneXus.Programs.wallet {
                         else
                         {
                            new GeneXus.Programs.wallet.setextkey(context ).execute(  AV18extKeyInfo) ;
-                           if ( StringUtil.StrCmp(AV29wallet.gxTpr_Wallettype, "BIP86") == 0 )
+                           if ( ( StringUtil.StrCmp(AV29wallet.gxTpr_Wallettype, "BIP84") == 0 ) || ( StringUtil.StrCmp(AV29wallet.gxTpr_Wallettype, "BIP86") == 0 ) )
                            {
                               AV17extKeyCreateBIP48.gxTpr_Seed = AV14extendeSecretAndAuthenticator.gxTpr_Seed;
                               AV17extKeyCreateBIP48.gxTpr_Keypath = AV25kpBIP48;

@@ -160,6 +160,24 @@ namespace GeneXus.Programs.distributedcryptographylib {
          return returnsignspendwithruby ;
       }
 
+      public string signspendwithrubytx( string gxTp_bundleJson ,
+                                         string gxTp_device ,
+                                         string gxTp_receivingExtPubKey ,
+                                         string gxTp_changeExtPubKey ,
+                                         int gxTp_finalPercent ,
+                                         string gxTp_networkType ,
+                                         string gxTp_prevTxsJson )
+      {
+         string returnsignspendwithrubytx;
+         if ( DistributedCryptographyLib_DelegatedProcessor_externalReference == null )
+         {
+            DistributedCryptographyLib_DelegatedProcessor_externalReference = new DistricutedCryptographyLib.DelegatedProcessor();
+         }
+         returnsignspendwithrubytx = "";
+         returnsignspendwithrubytx = (string)(DistributedCryptographyLib_DelegatedProcessor_externalReference.SignSpendWithRubyTx(gxTp_bundleJson, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_finalPercent, gxTp_networkType, gxTp_prevTxsJson));
+         return returnsignspendwithrubytx ;
+      }
+
       public string finalizespend( string gxTp_bundleJson ,
                                    int gxTp_percent ,
                                    string gxTp_networkType )
@@ -228,6 +246,28 @@ namespace GeneXus.Programs.distributedcryptographylib {
          returnownerspendwithruby = "";
          returnownerspendwithruby = (string)(DistributedCryptographyLib_DelegatedProcessor_externalReference.OwnerSpendWithRuby(gxTp_utxosJson, gxTp_sendTo, gxTp_amountBtc, gxTp_changeAddr, gxTp_feeBtc, gxTp_sendAll, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_networkType));
          return returnownerspendwithruby ;
+      }
+
+      public string ownerspendwithrubytx( string gxTp_utxosJson ,
+                                          string gxTp_sendTo ,
+                                          string gxTp_amountBtc ,
+                                          string gxTp_changeAddr ,
+                                          string gxTp_feeBtc ,
+                                          bool gxTp_sendAll ,
+                                          string gxTp_device ,
+                                          string gxTp_receivingExtPubKey ,
+                                          string gxTp_changeExtPubKey ,
+                                          string gxTp_networkType ,
+                                          string gxTp_prevTxsJson )
+      {
+         string returnownerspendwithrubytx;
+         if ( DistributedCryptographyLib_DelegatedProcessor_externalReference == null )
+         {
+            DistributedCryptographyLib_DelegatedProcessor_externalReference = new DistricutedCryptographyLib.DelegatedProcessor();
+         }
+         returnownerspendwithrubytx = "";
+         returnownerspendwithrubytx = (string)(DistributedCryptographyLib_DelegatedProcessor_externalReference.OwnerSpendWithRubyTx(gxTp_utxosJson, gxTp_sendTo, gxTp_amountBtc, gxTp_changeAddr, gxTp_feeBtc, gxTp_sendAll, gxTp_device, gxTp_receivingExtPubKey, gxTp_changeExtPubKey, gxTp_networkType, gxTp_prevTxsJson));
+         return returnownerspendwithrubytx ;
       }
 
       public Object ExternalInstance

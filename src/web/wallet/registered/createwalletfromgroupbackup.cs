@@ -40,36 +40,41 @@ namespace GeneXus.Programs.wallet.registered {
       public void execute( Guid aP0_groupId ,
                            string aP1_walletName ,
                            string aP2_newPass ,
-                           out string aP3_error )
+                           string aP3_walletType ,
+                           out string aP4_error )
       {
          this.AV14groupId = aP0_groupId;
          this.AV18walletName = aP1_walletName;
          this.AV16newPass = aP2_newPass;
+         this.AV19walletType = aP3_walletType;
          this.AV9error = "" ;
          initialize();
          ExecuteImpl();
-         aP3_error=this.AV9error;
+         aP4_error=this.AV9error;
       }
 
       public string executeUdp( Guid aP0_groupId ,
                                 string aP1_walletName ,
-                                string aP2_newPass )
+                                string aP2_newPass ,
+                                string aP3_walletType )
       {
-         execute(aP0_groupId, aP1_walletName, aP2_newPass, out aP3_error);
+         execute(aP0_groupId, aP1_walletName, aP2_newPass, aP3_walletType, out aP4_error);
          return AV9error ;
       }
 
       public void executeSubmit( Guid aP0_groupId ,
                                  string aP1_walletName ,
                                  string aP2_newPass ,
-                                 out string aP3_error )
+                                 string aP3_walletType ,
+                                 out string aP4_error )
       {
          this.AV14groupId = aP0_groupId;
          this.AV18walletName = aP1_walletName;
          this.AV16newPass = aP2_newPass;
+         this.AV19walletType = aP3_walletType;
          this.AV9error = "" ;
          SubmitImpl();
-         aP3_error=this.AV9error;
+         aP4_error=this.AV9error;
       }
 
       protected override void ExecutePrivate( )
@@ -110,7 +115,14 @@ namespace GeneXus.Programs.wallet.registered {
             AV9error = GXt_char1;
             if ( String.IsNullOrEmpty(StringUtil.RTrim( AV9error)) )
             {
-               AV17wallet.gxTpr_Wallettype = "BIP86";
+               if ( StringUtil.StrCmp(AV19walletType, "BIP86") == 0 )
+               {
+                  AV17wallet.gxTpr_Wallettype = "BIP86";
+               }
+               else
+               {
+                  AV17wallet.gxTpr_Wallettype = "BIP84";
+               }
                AV17wallet.gxTpr_Networktype = AV15networkType;
                AV17wallet.gxTpr_Walletname = AV18walletName;
                new GeneXus.Programs.wallet.createwalletfiles(context ).execute(  AV17wallet) ;
@@ -148,6 +160,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       private string AV18walletName ;
       private string AV16newPass ;
+      private string AV19walletType ;
       private string AV9error ;
       private string AV15networkType ;
       private string GXt_char1 ;
@@ -161,7 +174,7 @@ namespace GeneXus.Programs.wallet.registered {
       private GeneXus.Programs.nbitcoin.SdtExtKeyInfo AV12extKeyInfo ;
       private GeneXus.Programs.wallet.SdtExtendeSecretAndAuthenticator AV10extendeSecretAndAuthenticator ;
       private GeneXus.Programs.wallet.SdtWallet AV17wallet ;
-      private string aP3_error ;
+      private string aP4_error ;
    }
 
 }

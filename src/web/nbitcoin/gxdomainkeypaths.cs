@@ -37,6 +37,9 @@ namespace GeneXus.Programs.nbitcoin {
          domain["m/48'/0'/0'/1'"] = "BIP48 P2SH-P2WSH Main Net";
          domain["m/48'/1'/0'/1'"] = "BIP48 P2SH-P2WSH Test Net";
          domain["m/48'/1'/0'/1'"] = "BIP48 P2SH-P2WSH Reg Test";
+         domain["m/48'/0'/0'/2'"] = "BIP48 P2WSH Main Net";
+         domain["m/48'/1'/0'/2'"] = "BIP48 P2WSH Test Net";
+         domain["m/48'/1'/0'/2'"] = "BIP48 P2WSH Reg Test";
          domain["0"] = "Receiving";
          domain["1"] = "Change";
          domain["2"] = "Multi Signature";
@@ -92,6 +95,9 @@ namespace GeneXus.Programs.nbitcoin {
             domainMap["BIP48_P2SHP2WSH_MainNet"] = "m/48'/0'/0'/1'";
             domainMap["BIP48_P2SHP2WSH_TestNet"] = "m/48'/1'/0'/1'";
             domainMap["BIP48_P2SHP2WSH_RegTest"] = "m/48'/1'/0'/1'";
+            domainMap["BIP48_P2WSH_MainNet"] = "m/48'/0'/0'/2'";
+            domainMap["BIP48_P2WSH_TestNet"] = "m/48'/1'/0'/2'";
+            domainMap["BIP48_P2WSH_RegTest"] = "m/48'/1'/0'/2'";
             domainMap["Receiving"] = "0";
             domainMap["Change"] = "1";
             domainMap["MiuSigReceiving"] = "2";

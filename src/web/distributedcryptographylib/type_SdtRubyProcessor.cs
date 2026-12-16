@@ -114,7 +114,8 @@ namespace GeneXus.Programs.distributedcryptographylib {
       }
 
       public string getpublicinfo( string gxTp_device ,
-                                   string gxTp_networkType )
+                                   string gxTp_networkType ,
+                                   string gxTp_walletType )
       {
          string returngetpublicinfo;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -122,12 +123,13 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returngetpublicinfo = "";
-         returngetpublicinfo = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.GetPublicInfo(gxTp_device, gxTp_networkType));
+         returngetpublicinfo = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.GetPublicInfo(gxTp_device, gxTp_networkType, gxTp_walletType));
          return returngetpublicinfo ;
       }
 
       public string getutilitykeys( string gxTp_device ,
-                                    string gxTp_networkType )
+                                    string gxTp_networkType ,
+                                    string gxTp_walletType )
       {
          string returngetutilitykeys;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -135,7 +137,7 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returngetutilitykeys = "";
-         returngetutilitykeys = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.GetUtilityKeys(gxTp_device, gxTp_networkType));
+         returngetutilitykeys = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.GetUtilityKeys(gxTp_device, gxTp_networkType, gxTp_walletType));
          return returngetutilitykeys ;
       }
 
@@ -209,7 +211,8 @@ namespace GeneXus.Programs.distributedcryptographylib {
       }
 
       public string hsmgenerations( string gxTp_device ,
-                                    int gxTp_branch )
+                                    int gxTp_branch ,
+                                    string gxTp_walletType )
       {
          string returnhsmgenerations;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -217,12 +220,13 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmgenerations = "";
-         returnhsmgenerations = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmGenerations(gxTp_device, gxTp_branch));
+         returnhsmgenerations = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmGenerations(gxTp_device, gxTp_branch, gxTp_walletType));
          return returnhsmgenerations ;
       }
 
       public string hsmrotate( string gxTp_device ,
-                               int gxTp_branch )
+                               int gxTp_branch ,
+                               string gxTp_walletType )
       {
          string returnhsmrotate;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -230,13 +234,14 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmrotate = "";
-         returnhsmrotate = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmRotate(gxTp_device, gxTp_branch));
+         returnhsmrotate = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmRotate(gxTp_device, gxTp_branch, gxTp_walletType));
          return returnhsmrotate ;
       }
 
       public string hsmfinish( string gxTp_device ,
                                int gxTp_branch ,
-                               int gxTp_generation )
+                               int gxTp_generation ,
+                               string gxTp_walletType )
       {
          string returnhsmfinish;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -244,14 +249,15 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmfinish = "";
-         returnhsmfinish = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmFinish(gxTp_device, gxTp_branch, gxTp_generation));
+         returnhsmfinish = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmFinish(gxTp_device, gxTp_branch, gxTp_generation, gxTp_walletType));
          return returnhsmfinish ;
       }
 
       public string hsmsetgeneration( string gxTp_device ,
                                       int gxTp_branch ,
                                       int gxTp_current ,
-                                      string gxTp_decryptOnly )
+                                      string gxTp_decryptOnly ,
+                                      string gxTp_walletType )
       {
          string returnhsmsetgeneration;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -259,14 +265,15 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmsetgeneration = "";
-         returnhsmsetgeneration = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmSetGeneration(gxTp_device, gxTp_branch, gxTp_current, gxTp_decryptOnly));
+         returnhsmsetgeneration = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmSetGeneration(gxTp_device, gxTp_branch, gxTp_current, gxTp_decryptOnly, gxTp_walletType));
          return returnhsmsetgeneration ;
       }
 
       public string hsmgetpubkey( string gxTp_device ,
                                   string gxTp_networkType ,
                                   int gxTp_index ,
-                                  int gxTp_generation )
+                                  int gxTp_generation ,
+                                  string gxTp_walletType )
       {
          string returnhsmgetpubkey;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -274,13 +281,14 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmgetpubkey = "";
-         returnhsmgetpubkey = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmGetPubKey(gxTp_device, gxTp_networkType, gxTp_index, gxTp_generation));
+         returnhsmgetpubkey = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmGetPubKey(gxTp_device, gxTp_networkType, gxTp_index, gxTp_generation, gxTp_walletType));
          return returnhsmgetpubkey ;
       }
 
       public string hsmenter( string gxTp_device ,
                               string gxTp_networkType ,
-                              string gxTp_apiKey )
+                              string gxTp_apiKey ,
+                              string gxTp_walletType )
       {
          string returnhsmenter;
          if ( DistributedCryptographyLib_RubyProcessor_externalReference == null )
@@ -288,7 +296,7 @@ namespace GeneXus.Programs.distributedcryptographylib {
             DistributedCryptographyLib_RubyProcessor_externalReference = new DistricutedCryptographyLib.RubyProcessor();
          }
          returnhsmenter = "";
-         returnhsmenter = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmEnter(gxTp_device, gxTp_networkType, gxTp_apiKey));
+         returnhsmenter = (string)(DistributedCryptographyLib_RubyProcessor_externalReference.HsmEnter(gxTp_device, gxTp_networkType, gxTp_apiKey, gxTp_walletType));
          return returnhsmenter ;
       }
 

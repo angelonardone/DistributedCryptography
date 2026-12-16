@@ -116,7 +116,8 @@ namespace GeneXus.Programs.wallet {
          }
          if ( StringUtil.StrCmp(AV27wallet.gxTpr_Keystorage, "Ruby") == 0 )
          {
-            AV23signResult.FromJSonString(AV28walletSpend.signwithruby(StringUtil.Trim( AV27wallet.gxTpr_Rubydevice), AV22result.gxTpr_Plan), null);
+            AV29walletTypeText = AV27wallet.gxTpr_Wallettype;
+            AV23signResult.FromJSonString(AV28walletSpend.signwithruby(StringUtil.Trim( AV27wallet.gxTpr_Rubydevice), AV22result.gxTpr_Plan, AV29walletTypeText), null);
          }
          else
          {
@@ -236,9 +237,9 @@ namespace GeneXus.Programs.wallet {
          AV12coins = new GXBaseCollection<GeneXus.Programs.wallet.SdtSDTAddressHistory>( context, "SDTAddressHistory", "distributedcryptography");
          AV20planInput = new GeneXus.Programs.wallet.SdtWalletSpendResult_inputsItem(context);
          AV24spentOutpoints = new GxSimpleCollection<string>();
+         AV29walletTypeText = "";
          AV23signResult = new GeneXus.Programs.wallet.SdtWalletSpendResult(context);
          AV28walletSpend = new GeneXus.Programs.distributedcryptographylib.SdtWalletSpend(context);
-         AV29walletTypeText = "";
          AV11coin = new GeneXus.Programs.wallet.SdtSDTAddressHistory(context);
          AV21privateKey = "";
          AV16keys = new GxSimpleCollection<string>();

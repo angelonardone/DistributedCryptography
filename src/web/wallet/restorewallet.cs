@@ -1305,7 +1305,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026128138522", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517242217", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1321,7 +1321,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/restorewallet.js", "?2026128138522", false, true, false);
+         context.AddJavascriptSource("wallet/restorewallet.js", "?2026121517242218", false, true, false);
          context.AddJavascriptSource("FileUpload/fileupload.min.js", "", false, true, false);
          /* End function include_jscripts */
       }
@@ -1346,7 +1346,7 @@ namespace GeneXus.Programs.wallet {
          cmbavWallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          cmbavWallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
          cmbavWallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
-         cmbavWallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavWallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          if ( cmbavWallettype.ItemCount > 0 )
          {
             AV18walletType = cmbavWallettype.getValidValue(AV18walletType);

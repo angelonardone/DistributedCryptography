@@ -1038,7 +1038,7 @@ namespace GeneXus.Programs.wallet {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281384860", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202612151724192", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1054,7 +1054,7 @@ namespace GeneXus.Programs.wallet {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/wallets.js", "?20261281384860", false, true, false);
+         context.AddJavascriptSource("wallet/wallets.js", "?202612151724192", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -1188,7 +1188,7 @@ namespace GeneXus.Programs.wallet {
             cmbavCtlwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
             cmbavCtlwallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
             cmbavCtlwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
-            cmbavCtlwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+            cmbavCtlwallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
             if ( cmbavCtlwallettype.ItemCount > 0 )
             {
                if ( ( AV11GXV1 > 0 ) && ( AV10walletList.Count >= AV11GXV1 ) && String.IsNullOrEmpty(StringUtil.RTrim( ((GeneXus.Programs.wallet.SdtWalletInfo)AV10walletList.Item(AV11GXV1)).gxTpr_Wallettype)) )
@@ -1233,7 +1233,7 @@ namespace GeneXus.Programs.wallet {
          cmbavCtlwallettype.addItem("BIP44", "BIP44 (Legacy)", 0);
          cmbavCtlwallettype.addItem("BIP49", "BIP49 (SegwitP2SH)", 0);
          cmbavCtlwallettype.addItem("BIP84", "BIP84 (native Segwit)", 0);
-         cmbavCtlwallettype.addItem("BIP86", "BIP86 (Taproot P2TR)", 0);
+         cmbavCtlwallettype.addItem("BIP86", "BIP86 (Taproot, deprecated)", 0);
          if ( cmbavCtlwallettype.ItemCount > 0 )
          {
             if ( ( AV11GXV1 > 0 ) && ( AV10walletList.Count >= AV11GXV1 ) && String.IsNullOrEmpty(StringUtil.RTrim( ((GeneXus.Programs.wallet.SdtWalletInfo)AV10walletList.Item(AV11GXV1)).gxTpr_Wallettype)) )

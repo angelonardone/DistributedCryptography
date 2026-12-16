@@ -1118,25 +1118,10 @@ namespace GeneXus.Programs.hsm {
          AssignProp("", false, bttCancel_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(bttCancel_Visible), 5, 0), true);
          divApikeytable_Visible = 0;
          AssignProp("", false, divApikeytable_Internalname, "Visible", StringUtil.LTrimStr( (decimal)(divApikeytable_Visible), 5, 0), true);
-         if ( StringUtil.StrCmp(AV11wallet.gxTpr_Networktype, "MainNet") == 0 )
-         {
-            AV5hsmDerivationPath = "m/86'/0'/0'" + "/" + "6000'";
-            AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
-         }
-         else if ( StringUtil.StrCmp(AV11wallet.gxTpr_Networktype, "TestNet") == 0 )
-         {
-            AV5hsmDerivationPath = "m/86'/1'/0'" + "/" + "6000'";
-            AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
-         }
-         else if ( StringUtil.StrCmp(AV11wallet.gxTpr_Networktype, "RegTest") == 0 )
-         {
-            AV5hsmDerivationPath = "m/86'/1'/0'" + "/" + "6000'";
-            AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
-         }
-         else
-         {
-            AV13error = "Network Type not sopported";
-         }
+         new GeneXus.Programs.wallet.getaccountkeypath(context ).execute(  AV11wallet.gxTpr_Wallettype,  AV11wallet.gxTpr_Networktype, out  AV5hsmDerivationPath) ;
+         AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
+         AV5hsmDerivationPath = StringUtil.Trim( AV5hsmDerivationPath) + "/" + "6000'";
+         AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
          AV5hsmDerivationPath = StringUtil.Trim( AV5hsmDerivationPath) + "/<generation>'/<index>'";
          AssignAttri("", false, "AV5hsmDerivationPath", AV5hsmDerivationPath);
          AV40isRubyWallet = false;
@@ -1547,7 +1532,7 @@ namespace GeneXus.Programs.hsm {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281391286", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517244227", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1563,7 +1548,7 @@ namespace GeneXus.Programs.hsm {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("hsm/hsmconfig.js", "?20261281391286", false, true, false);
+         context.AddJavascriptSource("hsm/hsmconfig.js", "?2026121517244227", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          context.AddJavascriptSource("UserControls/Wallet.UC_Clipboard_v1Render.js", "", false, true, false);
          /* End function include_jscripts */

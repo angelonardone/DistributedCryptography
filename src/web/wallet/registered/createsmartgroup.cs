@@ -680,6 +680,16 @@ namespace GeneXus.Programs.wallet.registered {
       {
          /* Start Routine */
          returnInSub = false;
+         cmbavGrouptype.removeAllItems();
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(0), 4, 0)), "Select Group Type", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(50), 4, 0)), "Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(35), 4, 0)), "Delegated Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(25), 4, 0)), "Time Encrypted Vault", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(10), 4, 0)), "Wallet Backup", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(40), 4, 0)), "Encrypted Passwords", 0);
+         cmbavGrouptype.addItem(StringUtil.Trim( StringUtil.Str( (decimal)(70), 4, 0)), "Group Chat", 0);
+         AV9groupType = 0;
+         AssignAttri("", false, "AV9groupType", StringUtil.LTrimStr( (decimal)(AV9groupType), 4, 0));
       }
 
       protected void E121I2( )
@@ -694,60 +704,71 @@ namespace GeneXus.Programs.wallet.registered {
          }
          else
          {
-            if ( String.IsNullOrEmpty(StringUtil.RTrim( AV8groupName)) )
+            if ( ( AV9groupType == 20 ) || ( AV9groupType == 30 ) || ( AV9groupType == 60 ) || ( AV9groupType == 80 ) || ( AV9groupType == 90 ) )
             {
-               GX_msglist.addItem("Please, add a name for the group");
+               GX_msglist.addItem("This group type uses Taproot and is deprecated: create a Multi Signature group");
             }
             else
             {
-               new GeneXus.Programs.wallet.registered.checkdevicewalletgroup(context ).execute(  AV9groupType,  AV14subGroupType,  true, out  AV6error) ;
-               AssignAttri("", false, "AV6error", AV6error);
-               if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+               if ( String.IsNullOrEmpty(StringUtil.RTrim( AV8groupName)) )
                {
-                  GX_msglist.addItem(AV6error);
+                  GX_msglist.addItem("Please, add a name for the group");
                }
                else
                {
-                  AV7group_sdt.gxTpr_Grouptype = AV9groupType;
-                  if ( AV9groupType == 40 )
+                  new GeneXus.Programs.wallet.registered.checkdevicewalletgroup(context ).execute(  AV9groupType,  AV14subGroupType,  true, out  AV6error) ;
+                  AssignAttri("", false, "AV6error", AV6error);
+                  if ( ! String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
                   {
-                     AV7group_sdt.gxTpr_Isactive = true;
-                     GXt_char1 = AV6error;
-                     GXt_char2 = AV7group_sdt.gxTpr_Encpassword;
-                     GXt_char3 = AV7group_sdt.gxTpr_Encryptedtextshare;
-                     new GeneXus.Programs.distributedcryptographylib.encryptjson(context ).execute(  "_empty_",  "", out  GXt_char2, out  GXt_char3, out  GXt_char1) ;
-                     AV7group_sdt.gxTpr_Encpassword = GXt_char2;
-                     AV7group_sdt.gxTpr_Encryptedtextshare = GXt_char3;
-                     AV6error = GXt_char1;
-                     AssignAttri("", false, "AV6error", AV6error);
+                     GX_msglist.addItem(AV6error);
                   }
-                  AV7group_sdt.gxTpr_Groupname = StringUtil.Trim( AV8groupName);
-                  AV7group_sdt.gxTpr_Amigroupowner = true;
-                  if ( (Guid.Empty==AV7group_sdt.gxTpr_Groupid) )
+                  else
                   {
-                     GXt_char3 = AV6error;
-                     new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV7group_sdt, out  AV10grpupId, out  GXt_char3) ;
-                     AV6error = GXt_char3;
-                     AssignAttri("", false, "AV6error", AV6error);
-                     GXt_char3 = AV13encryptionKey;
-                     new GeneXus.Programs.wallet.getlastjasonencritionkey(context ).execute( out  GXt_char3) ;
-                     AV13encryptionKey = GXt_char3;
-                     if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+                     AV7group_sdt.gxTpr_Grouptype = AV9groupType;
+                     if ( AV9groupType == 40 )
                      {
-                        AV7group_sdt.gxTpr_Groupid = AV10grpupId;
-                        AV7group_sdt.gxTpr_Othergroup.gxTpr_Referencegroupid = AV10grpupId;
-                        AV7group_sdt.gxTpr_Othergroup.gxTpr_Encpassword = AV13encryptionKey;
-                        AV5all_groups_sdt.Add(AV7group_sdt, 0);
-                        new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  "gropus.enc",  AV5all_groups_sdt.ToJSonString(false), out  AV6error) ;
+                        AV7group_sdt.gxTpr_Isactive = true;
+                        GXt_char1 = AV6error;
+                        GXt_char2 = AV7group_sdt.gxTpr_Encpassword;
+                        GXt_char3 = AV7group_sdt.gxTpr_Encryptedtextshare;
+                        new GeneXus.Programs.distributedcryptographylib.encryptjson(context ).execute(  "_empty_",  "", out  GXt_char2, out  GXt_char3, out  GXt_char1) ;
+                        AV7group_sdt.gxTpr_Encpassword = GXt_char2;
+                        AV7group_sdt.gxTpr_Encryptedtextshare = GXt_char3;
+                        AV6error = GXt_char1;
                         AssignAttri("", false, "AV6error", AV6error);
+                     }
+                     AV7group_sdt.gxTpr_Groupname = StringUtil.Trim( AV8groupName);
+                     AV7group_sdt.gxTpr_Amigroupowner = true;
+                     if ( (Guid.Empty==AV7group_sdt.gxTpr_Groupid) )
+                     {
+                        GXt_char3 = AV6error;
+                        new GeneXus.Programs.wallet.registered.creategroup(context ).execute(  AV7group_sdt, out  AV10grpupId, out  GXt_char3) ;
+                        AV6error = GXt_char3;
+                        AssignAttri("", false, "AV6error", AV6error);
+                        GXt_char3 = AV13encryptionKey;
+                        new GeneXus.Programs.wallet.getlastjasonencritionkey(context ).execute( out  GXt_char3) ;
+                        AV13encryptionKey = GXt_char3;
                         if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
                         {
-                           context.setWebReturnParms(new Object[] {});
-                           context.setWebReturnParmsMetadata(new Object[] {});
-                           context.wjLocDisableFrm = 1;
-                           context.nUserReturn = 1;
-                           returnInSub = true;
-                           if (true) return;
+                           AV7group_sdt.gxTpr_Groupid = AV10grpupId;
+                           AV7group_sdt.gxTpr_Othergroup.gxTpr_Referencegroupid = AV10grpupId;
+                           AV7group_sdt.gxTpr_Othergroup.gxTpr_Encpassword = AV13encryptionKey;
+                           AV5all_groups_sdt.Add(AV7group_sdt, 0);
+                           new GeneXus.Programs.wallet.savejsonencfile(context ).execute(  "gropus.enc",  AV5all_groups_sdt.ToJSonString(false), out  AV6error) ;
+                           AssignAttri("", false, "AV6error", AV6error);
+                           if ( String.IsNullOrEmpty(StringUtil.RTrim( AV6error)) )
+                           {
+                              context.setWebReturnParms(new Object[] {});
+                              context.setWebReturnParmsMetadata(new Object[] {});
+                              context.wjLocDisableFrm = 1;
+                              context.nUserReturn = 1;
+                              returnInSub = true;
+                              if (true) return;
+                           }
+                           else
+                           {
+                              GX_msglist.addItem(AV6error);
+                           }
                         }
                         else
                         {
@@ -756,12 +777,8 @@ namespace GeneXus.Programs.wallet.registered {
                      }
                      else
                      {
-                        GX_msglist.addItem(AV6error);
+                        GX_msglist.addItem("unexpected error");
                      }
-                  }
-                  else
-                  {
-                     GX_msglist.addItem("unexpected error");
                   }
                }
             }
@@ -830,7 +847,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?202612813915", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517243216", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -846,7 +863,7 @@ namespace GeneXus.Programs.wallet.registered {
       protected void include_jscripts( )
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
-         context.AddJavascriptSource("wallet/registered/createsmartgroup.js", "?202612813915", false, true, false);
+         context.AddJavascriptSource("wallet/registered/createsmartgroup.js", "?2026121517243216", false, true, false);
          /* End function include_jscripts */
       }
 
@@ -856,14 +873,16 @@ namespace GeneXus.Programs.wallet.registered {
          cmbavGrouptype.WebTags = "";
          cmbavGrouptype.addItem("0", "Select Group Type", 0);
          cmbavGrouptype.addItem("10", "Wallet Backup", 0);
-         cmbavGrouptype.addItem("30", "Delegated Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem("30", "Delegated Multi Signature Wallet (Taproot, deprecated)", 0);
+         cmbavGrouptype.addItem("35", "Delegated Multi Signature Wallet", 0);
          cmbavGrouptype.addItem("40", "Encrypted Passwords", 0);
-         cmbavGrouptype.addItem("20", "Time Encrypted Vault", 0);
-         cmbavGrouptype.addItem("50", "Legacy Multi Signature Wallet", 0);
-         cmbavGrouptype.addItem("60", "Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem("20", "Time Encrypted Vault (Taproot, deprecated)", 0);
+         cmbavGrouptype.addItem("25", "Time Encrypted Vault", 0);
+         cmbavGrouptype.addItem("50", "Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem("60", "Multi Signature Wallet (Taproot, deprecated)", 0);
          cmbavGrouptype.addItem("70", "Group Chat", 0);
-         cmbavGrouptype.addItem("80", "Advanced Delegated Multi Signature Wallet", 0);
-         cmbavGrouptype.addItem("90", "Advanced Multi Signature Wallet", 0);
+         cmbavGrouptype.addItem("80", "Advanced Delegated Multi Signature Wallet (Taproot, deprecated)", 0);
+         cmbavGrouptype.addItem("90", "Advanced Multi Signature Wallet (Taproot, deprecated)", 0);
          if ( cmbavGrouptype.ItemCount > 0 )
          {
             AV9groupType = (short)(Math.Round(NumberUtil.Val( cmbavGrouptype.getValidValue(StringUtil.Trim( StringUtil.Str( (decimal)(AV9groupType), 4, 0))), "."), 18, MidpointRounding.ToEven));

@@ -92,7 +92,7 @@ namespace GeneXus.Programs.wallet.registered {
          }
          else
          {
-            if ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
+            if ( ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
             {
                GXt_SdtExtKeyInfo4 = AV24extKeyInfoRoot;
                new GeneXus.Programs.wallet.getextkey(context ).execute( out  GXt_SdtExtKeyInfo4) ;
@@ -146,20 +146,20 @@ namespace GeneXus.Programs.wallet.registered {
                   }
                   else
                   {
-                     AV9error = "We couldn't create the Change Extended Public Key for the Legacy multisignature: " + AV9error;
+                     AV9error = "We couldn't create the Change Extended Public Key for the Multi Signature group: " + AV9error;
                      cleanup();
                      if (true) return;
                   }
                }
                else
                {
-                  AV9error = "We couldn't create the Receiving Extended Public Key for the Legacy multisignature: " + AV9error;
+                  AV9error = "We couldn't create the Receiving Extended Public Key for the Multi Signature group: " + AV9error;
                   cleanup();
                   if (true) return;
                }
             }
          }
-         if ( ( AV14group_sdt.gxTpr_Grouptype == 50 ) || ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
+         if ( ( AV14group_sdt.gxTpr_Grouptype == 50 ) || ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
          {
             GXt_char5 = AV9error;
             new GeneXus.Programs.wallet.registered.checkmultisiggroupkeys(context ).execute(  AV14group_sdt,  true, out  GXt_char5) ;
@@ -175,7 +175,7 @@ namespace GeneXus.Programs.wallet.registered {
          AV14group_sdt.gxTpr_Othergroup.gxTpr_Extpubkeymultisigchange = AV14group_sdt.gxTpr_Extpubkeymultisigchange;
          AV14group_sdt.gxTpr_Othergroup.gxTpr_Extpubkeymultisigaccount = AV14group_sdt.gxTpr_Extpubkeymultisigaccount;
          AV14group_sdt.gxTpr_Othergroup.gxTpr_Referenceusernname = StringUtil.Trim( AV10externalUserPublic.gxTpr_Userinfo.gxTpr_Username);
-         if ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
+         if ( ( ( AV14group_sdt.gxTpr_Grouptype == 30 ) || ( AV14group_sdt.gxTpr_Grouptype == 35 ) ) || ( AV14group_sdt.gxTpr_Grouptype == 60 ) || ( AV14group_sdt.gxTpr_Grouptype == 80 ) || ( AV14group_sdt.gxTpr_Grouptype == 90 ) )
          {
             GXt_SdtDelegatedAddressResult6 = AV23addressResult;
             new GeneXus.Programs.wallet.registered.deriveaddressdelegated(context ).execute(  AV14group_sdt,  AV22walletInfo.gxTpr_Networktype,  0,  false, out  GXt_SdtDelegatedAddressResult6) ;

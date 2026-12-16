@@ -355,7 +355,7 @@ namespace GeneXus.Programs.wallet.registered {
 
       public override string GetPgmdesc( )
       {
-         return "Send Coins from a Legacy multisignature group" ;
+         return "Send Coins from a Multi Signature group" ;
       }
 
       protected void WB3C0( )
@@ -663,7 +663,7 @@ namespace GeneXus.Programs.wallet.registered {
                Form.Meta.addItem("generator", "GeneXus .NET 18_0_16-189595", 0) ;
             }
          }
-         Form.Meta.addItem("description", "Send Coins from a Legacy multisignature group", 0) ;
+         Form.Meta.addItem("description", "Send Coins from a Multi Signature group", 0) ;
          context.wjLoc = "";
          context.nUserReturn = 0;
          context.wbHandled = 0;
@@ -1635,7 +1635,7 @@ namespace GeneXus.Programs.wallet.registered {
          idxLst = 1;
          while ( idxLst <= Form.Jscriptsrc.Count )
          {
-            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?20261281391498", true, true, false);
+            context.AddJavascriptSource(StringUtil.RTrim( ((string)Form.Jscriptsrc.Item(idxLst))), "?2026121517244463", true, true, false);
             idxLst = (int)(idxLst+1);
          }
          if ( ! outputEnabled )
@@ -1652,7 +1652,7 @@ namespace GeneXus.Programs.wallet.registered {
       {
          context.AddJavascriptSource("messages.eng.js", "?"+GetCacheInvalidationToken( ), false, true, false);
          context.AddJavascriptSource("gxdec.js", "?"+context.GetBuildNumber( 1450520), false, true, false);
-         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?20261281391499", false, true, false);
+         context.AddJavascriptSource("wallet/registered/sendcoinslegacy.js", "?2026121517244463", false, true, false);
          context.AddJavascriptSource("web-extension/gx-web-extensions.js", "", false, true, false);
          /* End function include_jscripts */
       }
@@ -1770,7 +1770,7 @@ namespace GeneXus.Programs.wallet.registered {
          Form.Background = "";
          Form.Textcolor = 0;
          Form.Backcolor = (int)(0xFFFFFF);
-         Form.Caption = "Send Coins from a Legacy multisignature group";
+         Form.Caption = "Send Coins from a Multi Signature group";
          if ( context.isSpaRequest( ) )
          {
             enableJsOutput();
