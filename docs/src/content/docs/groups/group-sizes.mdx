@@ -140,13 +140,27 @@ first to sign sends the least; the last one also carries the signatures of the o
 
 - **What counts is how many keys the group has, not its minimum**: every coin carries the whole script.
   Delegated 2 of 14 and 14 of 14 take the same.
-- These are the **best case**: coins received in simple transactions. A coin that came in a large transaction (many
-  coins paid together) takes more room, and fewer fit.
+- These are the **best case**: coins received in ordinary transactions (one input, two outputs). A coin that came in a
+  large transaction takes more room, and fewer fit (next table).
 - The vault has one fee only.
 - If a payment is too large for the Ruby that must sign it, the application says so **before** sending anything to
   Ruby: pay with fewer coins, or without the higher fee.
 - The native SegWit groups fit many more coins than the Taproot ones as soon as the group is larger than 2 of 3
   (Taproot numbers: [How many coins in one payment on Ruby](#how-many-coins-in-one-payment-on-ruby)).
+
+#### Coins received in a large transaction
+
+Ruby receives the **whole transaction that created each coin**. An exchange withdrawal (a *batch payout*) pays many
+people in one transaction, so every coin received that way brings the whole payout with it:
+
+| Payment | M5Stack Basic | FIRE |
+|---|---:|---:|
+| Personal wallet, each coin from a payout of 20 / 100 / 250 / 500 outputs | 18 / 5 / 2 / 1 | 256 / 120 / 50 / 25 |
+| Delegated 2 of 3, a member, each coin from a payout of 20 / 100 / 250 / 500 outputs | 15 / 4 / 2 / 1 | 256 / 114 / 49 / 25 |
+| One coin alone, the largest transaction it can come from | 547 outputs (a Delegated member: 538) or 114 inputs | any standard transaction |
+
+A coin received in a transaction of more than about 540 outputs **can not be spent with an M5Stack Basic**, not even
+alone: spend it with a FIRE, or restore the same words in a software wallet.
 
 ## The Taproot groups (deprecated)
 

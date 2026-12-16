@@ -73,34 +73,45 @@ screen on these pages is the same on both. What changes is **how large a payment
 |---|---|
 | ![Ruby on an M5Stack Basic: the home screen says Ready and Initialized](../../../assets/screens/ruby/ruby-m5stack-basic.jpg) | ![Ruby on an M5Stack FIRE: a new Ruby, the home screen says Set Up Ruby](../../../assets/screens/ruby/ruby-m5stack-fire.jpg) |
 
-Each payment comes to Ruby in **one message** with everything Ruby must check: every coin spent and, in a Delegated
-or Multi Signature group, every script the member signs for each coin. On the M5Stack Basic that message can have
-at most **17 KB**; on the FIRE, **401 KB** and at most **256 coins**. A personal wallet and a small group rarely
-reach 17 KB, but a larger group does quickly.
+Each payment comes to Ruby in **one message** with everything Ruby must check: every coin spent, the whole
+transaction that created each coin (so that Ruby can check the amount and the fee itself), and, in a Delegated or
+Multi Signature group, the script of each coin. On the M5Stack Basic that message can have at most **17 KB**; on the
+FIRE, **401 KB** and at most **256 coins**. What fills the 17 KB of the M5Stack Basic is **many coins**, or **coins
+received in large transactions** (an exchange that pays many withdrawals in one transaction); the size of the group
+matters much less.
 
-| | M5Stack Basic | M5Stack FIRE |
+| | M5Stack Basic (black) | M5Stack FIRE (red) |
 |---|---|---|
 | Price (M5Stack's store) | about USD 40 | about USD 50 |
 | Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
 | Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
-| Personal wallet: coins in one payment ¹ | up to 89 | up to 256 |
-| Personal BIP84 wallet (version 1.030, ruby-1.0.6) | up to 47 | up to 256 |
-| A member of a Taproot Delegated or Multi Signature group ¹ of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
-| The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
-| A member of a Taproot group of 5 of 9 or larger ¹ | can not sign | signs (fewer coins as the group grows) |
-| A member of a native SegWit group (version 1.030), up to 14 / 15 members | 9 to 32 coins (2 to 15 with a higher fee) | 226 to 256 coins (79 to 256 with a higher fee) |
-| Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
-| Ruby firmware | ruby-1.0.2 or later (`Dockerfile.m5basic`) | ruby-1.0.2 or later (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
-| Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
+| **Personal wallet**, coins received in ordinary payments ¹ | **47** | **256** |
+| Personal wallet, each coin received in an exchange payout of 20 / 100 / 250 / 500 outputs ² | 18 / 5 / 2 / 1 | 256 / 120 / 50 / 25 |
+| **Delegated**, a member, 2 of 3 / 3 of 5 / 4 of 8 / 14 members | 32 / 28 / 24 / 18 | 256 / 256 / 256 / 256 |
+| The same, with a higher fee | 15 / 14 / 12 / 9 | 256 / 256 / 256 / 225 |
+| Delegated 2 of 3, a member, each coin received in a payout of 20 / 100 / 250 / 500 outputs ² | 15 / 4 / 2 / 1 | 256 / 114 / 49 / 25 |
+| **Multi Signature**, 2 of 3 / 3 of 5 / 4 of 8 / 15 signers | 27 / 20 / 14 / 9 | 256 / 256 / 256 / 226 |
+| The same, with a higher fee | 13 / 10 / 7 / 4 | 256 / 249 / 183 / 113 |
+| **Vault**, the owner or a bounty member, 2 / 12 bounty members | 31 / 19 | 256 / 256 |
+| **One coin** received in one very large transaction ³ | from a transaction of at most **547 outputs** (a Delegated member: 538) or **114 inputs** | from **any standard transaction** |
+| Ruby firmware | ruby-1.0.6 (`Dockerfile.m5basic`) | ruby-1.0.6 (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
+| Best for | a personal wallet, and groups paying with a few coins received in ordinary payments | many coins, groups paying with the higher fee, and coins received from exchanges or other batch payouts |
 
-¹ Taproot (BIP86) wallets and groups, measured with ruby-1.0.4. For the native SegWit wallets and groups of
-version 1.030 the application also sends Ruby the transaction that created each coin, so fewer coins of a personal
-wallet fit in the 17 KB of the M5Stack Basic (47), but a SegWit group fits many more than a Taproot one; measured
-with ruby-1.0.6 in [group sizes](/groups/group-sizes/#ruby).
+The numbers are the most coins Ruby signs in **one payment** (version 1.030, ruby-1.0.6, native SegWit), measured.
+"With a higher fee" is a group payment that also carries the higher fee the last signer can choose.
 
-The numbers for every group, with and without a higher fee, are in
-[How many coins in one payment on Ruby](/groups/group-sizes/#how-many-coins-in-one-payment-on-ruby), with what the
-application says when a payment is too large.
+- ¹ A coin received in an ordinary payment: a transaction with one input and two outputs (your coin and the
+  payer's change).
+- ² An exchange withdrawal (a *batch payout*) pays many people in one transaction, and Ruby receives that **whole
+  transaction for each coin** it gave you. An exchange can put tens or hundreds of withdrawals in one transaction.
+- ³ A coin whose transaction alone does not fit in the 17 KB **can not be spent with an M5Stack Basic**, not even
+  alone: spend it with a FIRE, or restore the same words in a software wallet. The FIRE takes any standard Bitcoin
+  transaction (a standard transaction has at most about 3 200 outputs or 1 470 inputs; the FIRE takes 13 231 / 2 753).
+  The application refuses such a payment before sending it to Ruby.
+
+Every group, the last signer and the owner paying alone are in [group sizes](/groups/group-sizes/#ruby), with what
+the application says when a payment is too large. The Taproot wallets and groups (deprecated, measured with
+ruby-1.0.4) are in [How many coins in one payment on Ruby](/groups/group-sizes/#how-many-coins-in-one-payment-on-ruby).
 
 - **Each board needs its own firmware.** A FIRE firmware does not start on an M5Stack Basic (it looks for the extra
   memory).
