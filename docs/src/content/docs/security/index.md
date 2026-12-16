@@ -71,7 +71,7 @@ What Ruby does **not** protect against, today:
 
 - **No secure boot and no flash encryption yet**, and the board has no secure element. Malware on a computer Ruby
   is plugged into could write other firmware to it. Up to ruby-1.0.4 the firmware is also a development build;
-  ruby-1.0.6 (next release) is the first release build, without the test commands. Until our signed firmware is
+  ruby-1.0.6 (version 1.030) is the first release build, without the test commands. Until our signed firmware is
   out, use Ruby to learn and to test, on TestNet or with small amounts.
 - Whoever has Ruby, the wallet file **and** its password can try PINs again and again (an old copy of the file
   resets the oracle's count). Keep the password strong.
@@ -100,7 +100,7 @@ the number, and from nothing else:
   date and the number are the salt of that calculation.
 - The result, together with the date and the number, is hashed with SHA-512 into a 512-bit seed. That seed makes
   a standard BIP 32 master key, and the wallet is a normal BIP 84 (native SegWit) wallet (BIP 86, Taproot, for a
-  wallet created before the next release).
+  wallet created before version 1.030).
 
 Nothing random takes part: the same three things always give the same wallet. That is what lets you build it
 again from memory, and it is also why the wallet is exactly as strong as what you chose.

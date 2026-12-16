@@ -10,8 +10,8 @@ import { Steps } from '@astrojs/starlight/components';
 The Time-Encrypted Vault is patent pending. See [License and patents](/reference/license/#patent-pending).
 :::
 
-:::note[Next release]
-From the next release the time lock of the vault is a **native SegWit** (P2WSH) script, with bounty addresses that
+:::note[Version 1.030]
+Since version 1.030 the time lock of the vault is a **native SegWit** (P2WSH) script, with bounty addresses that
 start with `bc1q`. The [Taproot vault](/groups/time-encrypted-vault/) is deprecated: existing vaults keep working,
 new ones are of this type. Why: [Why SegWit](/groups/why-segwit/). The owner and the bounty group use software
 wallets or [Ruby](#with-a-ruby-wallet) (firmware ruby-1.0.6); not Trezor or Jade yet.
@@ -239,7 +239,7 @@ rejects this payment, so there is nothing to collect early.
    You also choose where the keys live: **Software**, or a new
    [Ruby](/groups/consensus-backup/#restore-to-a-ruby-members). For a software wallet choose the **Wallet type**
    of the owner's wallet: **BIP84** (the default) or **BIP86 (Taproot, deprecated)** for a wallet created before
-   the next release.
+   version 1.030.
 
    ![The name and the new password of the recovered wallet](../../../assets/screens/tev/19-recovered-wallet-form.png)
 

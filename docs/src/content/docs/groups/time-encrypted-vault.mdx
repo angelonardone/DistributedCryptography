@@ -7,7 +7,7 @@ import YouTube from '../../../components/YouTube.astro';
 import { Steps } from '@astrojs/starlight/components';
 
 :::caution[Deprecated]
-From the next release this Taproot group is **deprecated**: it can no longer be created. Groups that already
+Since version 1.030 this Taproot group is **deprecated**: it can no longer be created. Groups that already
 exist keep working: they open, receive and spend, so their members can move the funds. For a new group use the
 [Time-Encrypted Vault](/groups/vault/) in native SegWit, and pay the balance of this group to it when you are ready. Why:
 [Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
@@ -66,7 +66,7 @@ each, minimum two) and **Dave** is the bounty group.
 <Steps>
 
 1. :::note
-   Version 1.025 and earlier. From the next release **Create Group** no longer offers this type: the name *Time Encrypted Vault* now creates the [native SegWit vault](/groups/vault/).
+   Version 1.025 and earlier. Since version 1.030 **Create Group** no longer offers this type: the name *Time Encrypted Vault* now creates the [native SegWit vault](/groups/vault/).
    :::
 
    Open **Online → Smart Groups** and click **Create Group**. Choose the type **Time Encrypted Vault**, type a
@@ -227,7 +227,7 @@ Before the restore date the bitcoin network rejects this payment, so there is no
 4. Type a **name** for the recovered wallet and a **new password**, twice. Click **Restore Wallet**.
    You also choose where the keys live: **Software**, or a new
    [Ruby](/groups/consensus-backup/#restore-to-a-ruby-members). For **Software**, choose the **Wallet type**
-   **BIP86 (Taproot, deprecated)**: a Taproot vault protects a wallet made before the next release, and with BIP84
+   **BIP86 (Taproot, deprecated)**: a Taproot vault protects a wallet made before version 1.030, and with BIP84
    the recovered wallet would be empty. A Ruby restores only BIP84.
 
    ![The name and the new password of the recovered wallet](../../../assets/screens/tev/19-recovered-wallet-form.png)

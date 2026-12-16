@@ -5,14 +5,14 @@ description: The classic K-of-N bitcoin multisignature wallet in native SegWit (
 
 import { Steps } from '@astrojs/starlight/components';
 
-:::note[Next release]
-From the next release this is **the** Multi Signature Wallet of the application, in **native SegWit** (addresses
+:::note[Version 1.030]
+Since version 1.030 this is **the** Multi Signature Wallet of the application, in **native SegWit** (addresses
 `bc1q…`). It was called *Legacy Multi Signature Wallet* and used P2SH-P2WSH addresses (starting with `3`). The
 Taproot one is [deprecated](/groups/multi-signature/). Why: [Why SegWit](/groups/why-segwit/).
 :::
 
 :::caution[A Legacy group of an earlier version changes its addresses]
-The group keeps its members and its minimum, but in the next release its addresses are the native ones
+The group keeps its members and its minimum, but in version 1.030 its addresses are the native ones
 (`bc1q…`), calculated from other keys. **Before you update, move the coins of a Legacy Multi Signature group** to
 another wallet; after the update, pay them back to the group's new address.
 :::
@@ -247,7 +247,7 @@ show every address of the group, so share them only with people who may see its 
 
 ## A member with a Ruby wallet
 
-:::note[Next release]
+:::note[Version 1.030]
 The screens below are of the native SegWit version, signed on Ruby firmware ruby-1.0.5. With Trezor and Jade the
 native version has not been confirmed yet.
 :::

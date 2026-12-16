@@ -12,7 +12,7 @@ const nextRelease = { text: 'Next release', variant: 'tip' };
 export default defineConfig({
 	site: 'https://distributedcryptography.com',
 	// the MuSig2 page of 0.925 became the two Advanced pages (2026-11-02)
-	// the Legacy Multi Signature Wallet became the native SegWit Multi Signature Wallet (next release, 2026-12-09)
+	// the Legacy Multi Signature Wallet became the native SegWit Multi Signature Wallet (version 1.030, 2026-12-09)
 	redirects: {
 		'/groups/musig2/': '/groups/advanced-delegated-multisignature/',
 		'/groups/legacy-multisignature/': '/groups/multisig/',
@@ -104,11 +104,11 @@ export default defineConfig({
 					label: 'Smart Groups',
 					items: [
 						{ label: 'What is a Smart Group?', slug: 'groups' },
-						{ label: 'Why SegWit, and why Taproot is deprecated', slug: 'groups/why-segwit', badge: nextRelease },
+						{ label: 'Why SegWit, and why Taproot is deprecated', slug: 'groups/why-segwit' },
 						{ label: 'Consensus Backup', slug: 'groups/consensus-backup' },
-						{ label: 'Multi Signature Wallet', slug: 'groups/multisig', badge: nextRelease },
-						{ label: 'Delegated Multi Signature Wallet', slug: 'groups/delegated', badge: nextRelease },
-						{ label: 'Time-Encrypted Vault', slug: 'groups/vault', badge: nextRelease },
+						{ label: 'Multi Signature Wallet', slug: 'groups/multisig' },
+						{ label: 'Delegated Multi Signature Wallet', slug: 'groups/delegated' },
+						{ label: 'Time-Encrypted Vault', slug: 'groups/vault' },
 						{ label: 'How large can a group be?', slug: 'groups/group-sizes' },
 						{ label: 'Shared passwords', slug: 'groups/shared-passwords' },
 						{ label: 'Group Chat', slug: 'groups/group-chat' },

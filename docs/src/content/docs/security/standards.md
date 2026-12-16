@@ -12,11 +12,11 @@ your backups and your group wallets can be opened by other wallets that follow t
 |---|---|---|
 | [BIP 32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) | Hierarchical deterministic wallets | Every key of a wallet comes from one seed. The wallet file keeps only that seed, encrypted |
 | [BIP 39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) | The list of words (mnemonic) that creates the keys | Create and restore a wallet, in English or Spanish; the optional password is the BIP39 passphrase |
-| [BIP 84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki) | Native SegWit (P2WPKH) accounts | **Our default** wallet type, from the next release ([why](/groups/why-segwit/)) |
-| [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki) | Taproot single-key accounts | The default until the next release; deprecated (restore only) |
+| [BIP 84](https://github.com/bitcoin/bips/blob/master/bip-0084.mediawiki) | Native SegWit (P2WPKH) accounts | **Our default** wallet type, since version 1.030 ([why](/groups/why-segwit/)) |
+| [BIP 86](https://github.com/bitcoin/bips/blob/master/bip-0086.mediawiki) | Taproot single-key accounts | The default up to version 1.025; deprecated (restore only) |
 | [BIP 49](https://github.com/bitcoin/bips/blob/master/bip-0049.mediawiki) | SegWit nested in P2SH accounts | Wallet type |
 | [BIP 44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) | The legacy format of deterministic wallets | Wallet type |
-| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Multi Signature Wallet](/groups/multisig/) (script type 2, native SegWit, from the next release; script type 1 before) |
+| [BIP 48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) | Keys for multisignature wallets | The keys of each member of a [Multi Signature Wallet](/groups/multisig/) (script type 2, native SegWit, since version 1.030; script type 1 before) |
 | [BIP 85](https://github.com/bitcoin/bips/blob/master/bip-0085.mediawiki) | Child seeds made from a master seed | [Hot wallets](/wallet/ruby-hot-wallets/) made by Ruby from its words; the utility keys of a [Jade wallet](/hardware-keys/jade/) |
 | [SLIP-132](https://github.com/satoshilabs/slips/blob/master/slip-0132.md) | `ypub` / `zpub` key formats | The extended keys of BIP49 and BIP84 wallets |
 | [SLIP-11](https://github.com/satoshilabs/slips/blob/master/slip-0011.md) | Symmetric encryption of values on a hardware wallet | The utility keys of a [Trezor wallet](/hardware-keys/trezor/), computed by the Trezor when the wallet is opened |
@@ -62,7 +62,7 @@ How each group wallet uses them:
 - **[Time-Encrypted Vault](/groups/vault/)**: the bounty is a P2WSH script, the miniscript
   `or_d(pk(owner),and_v(v:after(date),and_v(v:hash256(H),multi(1,members))))`.
 
-The Taproot groups (deprecated from the next release):
+The Taproot groups (deprecated since version 1.030):
 
 - **[Delegated Multi Signature Wallet (Taproot)](/groups/delegated-multisignature/)**: the owner's key is the Taproot key
   path, so the owner pays alone; each combination of K members is one script of the tree, a `sortedmulti_a`.

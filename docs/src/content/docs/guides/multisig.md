@@ -3,10 +3,10 @@ title: "Bitcoin multisignature: a practical guide"
 description: What multisignature is, and how SegWit multisig, MuSig1 and MuSig2 compare in cost, privacy and complexity, with measured transaction sizes.
 ---
 
-:::note[Next release: what the application chose]
+:::note[Since version 1.030: what the application chose]
 This guide compares the techniques on cost, privacy and complexity. It does not weigh one more thing: a Taproot
 address shows a public key on the blockchain from its first payment, while a P2WSH address shows only a hash until it
-is spent. For that reason, from the next release the application creates its groups as **P2WSH** (the
+is spent. For that reason, since version 1.030 the application creates its groups as **P2WSH** (the
 [Multi Signature Wallet](/groups/multisig/), the [Delegated Multi Signature Wallet](/groups/delegated/) and the
 [Time-Encrypted Vault](/groups/vault/)), and the
 Taproot ones, MuSig2 included, are deprecated. See [Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).

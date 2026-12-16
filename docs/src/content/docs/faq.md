@@ -65,7 +65,7 @@ What you can do depends on what you prepared:
 Because a software wallet is made from **your words and your password together**. In the restore page, the field
 *passphrase* must contain the password the wallet had when it was created (leave it empty for the words of a
 [Ruby](/wallet/ruby/#no-bip39-passphrase), Trezor or Jade wallet), and the wallet type must be the one it had
-(BIP86 for a wallet created before the next release). With another password you get a
+(BIP86 for a wallet created before version 1.030). With another password you get a
 valid, but different and empty, wallet. See [Restore a wallet](/wallet/restore/).
 
 ### What exactly do I need to keep safe?
@@ -81,7 +81,7 @@ The first two bring back your bitcoin and your identity. The third brings back t
 
 Yes. It is a standard wallet: BIP 39 words, with your password as the BIP 39 passphrase (none in a Ruby, Trezor or
 Jade wallet), and BIP 84 (native
-SegWit) addresses; a wallet created before the next release has BIP 86 (Taproot) addresses. Software that supports
+SegWit) addresses; a wallet created before version 1.030 has BIP 86 (Taproot) addresses. Software that supports
 those standards can restore it. See [Bitcoin standards](/security/standards/).
 
 ### My computer broke. What did I lose?
@@ -129,7 +129,7 @@ pay together.
 Use the [Multi Signature Wallet](/groups/multisig/) when **nobody** should pay alone, you included. It is the
 classic format that other wallets and tools understand.
 
-From the next release both are native SegWit (P2WSH); their Taproot versions are deprecated. See
+Since version 1.030 both are native SegWit (P2WSH); their Taproot versions are deprecated. See
 [Why SegWit, and why Taproot is deprecated](/groups/why-segwit/).
 
 ### Can I see my multisignature group in another wallet?

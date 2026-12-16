@@ -18,7 +18,7 @@ soldering and no extra parts. And they are **extremely cheap**: about USD 40 and
 a commercial hardware wallet.
 
 A **Ruby wallet** is a normal wallet of the application whose words and spending keys live **on Ruby** instead of
-in the wallet file on your computer. From the next release a new Ruby wallet is a **native SegWit (BIP84)** wallet,
+in the wallet file on your computer. Since version 1.030 a new Ruby wallet is a **native SegWit (BIP84)** wallet,
 with addresses that start with `bc1q`, like every new wallet of the application ([Why SegWit](/groups/why-segwit/)).
 Ruby wallets made before are Taproot (BIP86, `bc1p`): they keep working, deprecated.
 
@@ -44,7 +44,7 @@ and to test, on TestNet or with small amounts.
   (PSRAM)** (about USD 50, the red one; firmware ruby-1.0.2 or later). These are the boards we test. Other ESP32 boards supported by Jade
   can run Ruby too, but we do not test each one.
 - The **Ruby firmware** for your board, written to it. Today it is built from its source code, published at
-  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.4`; tag `ruby-1.0.6` for the next release;
+  [github.com/angelonardone/Ruby](https://github.com/angelonardone/Ruby) (branch `master`, tag `ruby-1.0.6` for version 1.030 of the application;
   `Dockerfile.m5basic` for the M5Stack Basic, `Dockerfile.m5fire` for the FIRE), and written to
   the board over USB with Espressif's `esptool`. A ready-made firmware and writing it from the application are
   planned. Ruby has its own version numbers since **ruby-1.0.0** (the first one that keeps the wallet's seed, needed
@@ -54,7 +54,7 @@ and to test, on TestNet or with small amounts.
   With version 1.025 of the application: **ruby-1.0.3** [restores](/wallet/ruby-restore/) words of 15, 18 and
   21 words too, and **ruby-1.0.4** removes three menus and never gives out the wallet's master public key
   ([Removed from Ruby](/wallet/ruby-menus/#removed-from-ruby-ruby-104)). **Update the application before you write
-  ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4. With the next release of the
+  ruby-1.0.4 to Ruby**: an older application can not open a wallet on a Ruby 1.0.4. With version 1.030 of the
   application: **ruby-1.0.6** holds native SegWit (BIP84) Ruby wallets, signs the native SegWit
   [Delegated](/groups/delegated/#with-a-ruby-wallet) group and [vault](/groups/vault/#with-a-ruby-wallet), and brings
   Blockstream's latest Jade fixes, among them the check of the fee of SegWit payments
@@ -84,17 +84,17 @@ reach 17 KB, but a larger group does quickly.
 | Extra memory (PSRAM) | none | 8 MB (Ruby uses 4 MB) |
 | Largest payment Ruby takes | one message of 17 KB | one message of 401 KB, at most 256 coins |
 | Personal wallet: coins in one payment ¹ | up to 89 | up to 256 |
-| Personal BIP84 wallet (next release, ruby-1.0.6) | up to 47 | up to 256 |
+| Personal BIP84 wallet (version 1.030, ruby-1.0.6) | up to 47 | up to 256 |
 | A member of a Taproot Delegated or Multi Signature group ¹ of 2 of 3 / 3 of 5 / 4 of 8 | 30 / 9 / 1 coins | 256 / 220 / 28 coins |
 | The same, when the payment also carries a higher fee | 16 / 4 / 0 coins | 256 / 110 / 14 coins |
 | A member of a Taproot group of 5 of 9 or larger ¹ | can not sign | signs (fewer coins as the group grows) |
-| A member of a native SegWit group (next release), up to 14 / 15 members | 9 to 32 coins (2 to 15 with a higher fee) | 226 to 256 coins (79 to 256 with a higher fee) |
+| A member of a native SegWit group (version 1.030), up to 14 / 15 members | 9 to 32 coins (2 to 15 with a higher fee) | 226 to 256 coins (79 to 256 with a higher fee) |
 | Advanced (MuSig2) groups | 15 to 22 coins | 32 coins |
 | Ruby firmware | ruby-1.0.2 or later (`Dockerfile.m5basic`) | ruby-1.0.2 or later (`Dockerfile.m5fire`: the same firmware built with PSRAM) |
 | Best for | a personal wallet, and small groups paying with few coins | Smart Groups, and wallets with many coins |
 
-¹ Taproot (BIP86) wallets and groups, measured with ruby-1.0.4. For the native SegWit wallets and groups of the
-next release the application also sends Ruby the transaction that created each coin, so fewer coins of a personal
+¹ Taproot (BIP86) wallets and groups, measured with ruby-1.0.4. For the native SegWit wallets and groups of
+version 1.030 the application also sends Ruby the transaction that created each coin, so fewer coins of a personal
 wallet fit in the 17 KB of the M5Stack Basic (47), but a SegWit group fits many more than a Taproot one; measured
 with ruby-1.0.6 in [group sizes](/groups/group-sizes/#ruby).
 
@@ -112,7 +112,7 @@ application says when a payment is too large.
 
 ### One Ruby, one network
 
-From **ruby-1.0.6** (next release), the first wallet unlocked on a Ruby ties it to one kind of network: **MainNet**,
+From **ruby-1.0.6** (version 1.030), the first wallet unlocked on a Ruby ties it to one kind of network: **MainNet**,
 or **TestNet and RegTest**. A wallet of the other kind is then refused before the PIN, and the application says
 *Ruby: Network type inconsistent with prior usage*. Ruby forgets the tie only when a new wallet is created or
 restored on it, or when three wrong PINs erase it.

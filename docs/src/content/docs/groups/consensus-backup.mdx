@@ -142,8 +142,8 @@ codex32 sets two limits: the **minimum** can be at most **9** votes, and all the
 4. When the **minimum** has been reached, the button **Create recovered wallet** appears. A member clicks it,
    types a name and a new password, and the wallet is restored on that member's computer.
 
-   *Next release:* for a software wallet the member also chooses the **Wallet type**: **BIP84** (the default, every
-   wallet created from the next release on) or **BIP86 (Taproot, deprecated)** for a wallet created before. The
+   *Since version 1.030:* for a software wallet the member also chooses the **Wallet type**: **BIP84** (the default, every
+   wallet created from version 1.030 on) or **BIP86 (Taproot, deprecated)** for a wallet created before. The
    backup keeps the seed, not the type: with the wrong type the recovered wallet is valid but empty. See
    [Why SegWit](/groups/why-segwit/).
 
@@ -204,7 +204,7 @@ The owner's wallet does not need to be a Ruby wallet for this: any backed-up wal
 
 4. Ruby is **Active**, with the same fingerprint, and the recovered wallet is in the list of wallets. It is the
    owner's wallet, now with its keys on Ruby: open it with the password and the PIN. Ruby restores it as a BIP84
-   wallet: a wallet made before the next release (BIP86, Taproot) has its coins on other addresses, so restore it
+   wallet: a wallet made before version 1.030 (BIP86, Taproot) has its coins on other addresses, so restore it
    to a **Software** wallet with the type **BIP86** instead.
 
    ![Ruby active, with the fingerprint of the recovered wallet](../../../assets/screens/ruby/backup-05-ruby-active.png)

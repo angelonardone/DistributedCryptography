@@ -1,15 +1,15 @@
 ---
 title: Why SegWit, and why Taproot is deprecated
-description: From the next release new wallets are BIP84 (native SegWit, bc1q) and the groups are native P2WSH scripts. Why, what happens to Taproot wallets and groups, and how to move their funds.
+description: Since version 1.030 new wallets are BIP84 (native SegWit, bc1q) and the groups are native P2WSH scripts. Why, what happens to Taproot wallets and groups, and how to move their funds.
 ---
 
-:::note[Next release]
-Everything on this page comes with the next release of the application.
+:::note[Version 1.030]
+Everything on this page comes with version 1.030 of the application.
 :::
 
 ## What changes
 
-| | Until now | From the next release |
+| | Up to version 1.025 | Since version 1.030 |
 |---|---|---|
 | A new wallet | BIP86, Taproot (addresses `bc1p…`) | **BIP84, native SegWit** (addresses `bc1q…`, keys `m/84'/…`) |
 | [Multi Signature Wallet](/groups/multisig/) | the Taproot one, or the Legacy one (P2SH-P2WSH, addresses `3…`) | **native P2WSH** (addresses `bc1q…`), the classic multisignature of the [BIP48](https://github.com/bitcoin/bips/blob/master/bip-0048.mediawiki) standard |
