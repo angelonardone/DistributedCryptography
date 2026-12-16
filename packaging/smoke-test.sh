@@ -60,7 +60,10 @@ fail() {
 
 echo "Unpacking $PACKAGE"
 case "$PACKAGE" in
-    *.zip)    unzip -q "$PACKAGE" -d "$WORK/app" || fail "cannot unzip" ;;
+    *.zip)    # The Windows runners have no unzip in Git Bash since 2026-12 (release 1.030): Expand-Archive there
+              if command -v unzip > /dev/null 2>&1; then unzip -q "$PACKAGE" -d "$WORK/app"
+              else powershell -NoProfile -Command "Expand-Archive -LiteralPath '$(cygpath -w "$PACKAGE")' -DestinationPath '$(cygpath -w "$WORK/app")'"
+              fi || fail "cannot unzip" ;;
     *.tar.gz) mkdir "$WORK/app" && tar -xzf "$PACKAGE" -C "$WORK/app" || fail "cannot untar" ;;
     *.dmg)    MOUNT="$WORK/mnt"; mkdir "$MOUNT" "$WORK/app"
               hdiutil attach "$PACKAGE" -nobrowse -readonly -mountpoint "$MOUNT" -quiet || fail "cannot open the dmg"
